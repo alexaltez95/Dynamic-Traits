@@ -1,6 +1,6 @@
 function DTincreasePoison(player, chance, poison)
-    print("Chance: " .. chance);
-    print("Poison: " .. poison);
+    --print("Chance: " .. chance);
+    --print("Poison: " .. poison);
     --print("DT Logger: running DTincreasePoison function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
