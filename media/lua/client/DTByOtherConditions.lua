@@ -1,5 +1,3 @@
-require "TimedActions/ISBaseTimedAction"
-
 -- OUTDOORSMAN TRAIT
 function outdoorsmanTrait(player)
     --print("DT Logger: running outdoorsmanTrait function");
