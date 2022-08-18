@@ -558,7 +558,7 @@ G) Code improvements for Pills related traits (doesn't change how it works). Fil
 H) Code improvements for Fitness related traits (doesn't change how it works). File affected: DTexpandedActionsEffects.lua
 
 Not on steam yet:
-A) Moodles: File affected: DTnewMechanics.lua, DTPillsTrait.lua, DTRecipeCode.lua, DTMainFile.lua.
+A) Moodles: File affected: DTnewMechanics.lua, DTPillsTrait.lua, DTRecipeCode.lua, DTMainFile.lua. Moodle API files alto added to the project. Thanks to everyone who did that API and Konijima for explaining it to me.
    - New Moodle for the Overdose that has three levels. Lv2: > 25 and <= 50; Lv3: > 50 and <= 75; Lv4: > 75 and <= 100.
    - The poison from overdose is now given at Lv4 of the Moodle.
    - Moodle Lv2: increases stress in a chance of 1/7 and wetness in a chance of 1/7 every ten minutes.
