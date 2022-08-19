@@ -386,43 +386,6 @@ DTBaseGameCharacterDetails.DoTraits = function()
 	    TraitFactory.setMutualExclusive("Lightfooted", "Clumsy");
     end
 
-    --[[ -- SNAKE ALICE BACKPACK COMPATIBILITY
-    if getActivatedMods():contains("AliceSPack") then
-        print("DT Logger: AliceSPack detected, running DoTrait function");
-        ABSBaseGameCharacterDetails.DoTraits();
-    end
-    -- SNAKE AMMO MAKER COMPATIBILITY
-    if getActivatedMods():contains("AmmoMaker") then
-        print("DT Logger: AmmoMaker detected, running DoTrait function");
-        AMBaseGameCharacterDetails.DoTraits();
-    end
-    -- SNAKE LE GOURMET REVOLUTION COMPATIBILITY
-    if getActivatedMods():contains("LeGourmetRevolution") then
-        print("DT Logger: LeGourmetRevolution detected, running DoTrait function");
-        LGBaseGameCharacterDetails.DoTraits();
-    end
-    -- SNAKE TABLE SAW COMPATIBILITY
-    if getActivatedMods():contains("TableSaw") then
-        print("DT Logger: TableSaw detected, running DoTrait function");
-        TSBaseGameCharacterDetails.DoTraits();
-    end
-    -- SNAKE TALLER MECANICO COMPATIBILITY
-    if getActivatedMods():contains("TallerMecanico") then
-        print("DT Logger: TallerMecanico detected, running DoTrait function");
-        PMRMBaseGameCharacterDetails.DoTraits();
-    end
-    -- SNAKE TABLE SAW COMPATIBILITY
-    if getActivatedMods():contains("WPA") then
-        print("DT Logger: WPA detected, running DoTrait function");
-        WPABaseGameCharacterDetails.DoTraits();
-    end ]]
-
-    --[[ -- MORE SIMPLE TRAITS COMPATIBILITY
-    if MSTBaseGameCharacterDetails then
-        print("DT Logger: MoreSimpleTraits detected, running DoTrait function");
-        MSTBaseGameCharacterDetails.DoTraits();
-    end ]]
-
     local traitList = TraitFactory.getTraits()
     for i = 1, traitList:size() do
         local trait = traitList:get(i - 1)
@@ -820,21 +783,6 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         print("DT Logger: AmmoMaker detected, running DoProfessions function");
         AMBaseGameCharacterDetails.DoProfessions();
     end
-    --[[ -- SNAKE LE GOURMET REVOLUTION COMPATIBILITY
-    if getActivatedMods():contains("LeGourmetRevolution") then
-        print("DT Logger: LeGourmetRevolution detected, running DoProfessions function");
-        LGBaseGameCharacterDetails.DoProfessions();
-    end
-    -- SNAKE TABLE SAW COMPATIBILITY
-    if getActivatedMods():contains("TableSaw") then
-        print("DT Logger: TableSaw detected, running DoProfessions function");
-        TSBaseGameCharacterDetails.DoProfessions();
-    end
-    -- SNAKE TABLE SAW COMPATIBILITY
-    if getActivatedMods():contains("WPA") then
-        print("DT Logger: WPA detected, running DoProfessions function");
-        WPABaseGameCharacterDetails.DoProfessions();
-    end ]]
 
     local profList = ProfessionFactory.getProfessions()
     for i = 1, profList:size() do

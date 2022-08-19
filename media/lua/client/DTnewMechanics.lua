@@ -108,7 +108,7 @@ DTOverdose.overdoseMoodleLv2 = function(player)
 	--print("DT Logger: running overdoseMoodleLv2 function");
 	if player:getModData().DTOverdose > 25 then
 		DTincreaseStress(player, ZombRand(7), 0.10);
-		DTincreaseWetness(player, ZombRand(7), 15);
+		DTincreaseWetness(player, ZombRand(7), 10);
 	end
 end
 
