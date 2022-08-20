@@ -2,21 +2,21 @@ local MoodleAPI = require("MoodleAPI/MoodleAPIClient");
 
 local function getDTOverdoseMoodleValue2()
     local player = getPlayer();
-    if player:getModData().DTOverdose > 25 and player:getModData().DTOverdose <= 50 then
+    if player:getModData().DTOverdose > 50 and player:getModData().DTOverdose <= 70 then
         return 2;
     end
     return 0;
 end
 local function getDTOverdoseMoodleValue3()
     local player = getPlayer();
-    if player:getModData().DTOverdose > 50 and player:getModData().DTOverdose <= 75 then
+    if player:getModData().DTOverdose > 70 and player:getModData().DTOverdose <= 85 then
         return 3;
     end
     return 0;
 end
 local function getDTOverdoseMoodleValue4()
     local player = getPlayer();
-    if player:getModData().DTOverdose > 75 and player:getModData().DTOverdose <= 100 then
+    if player:getModData().DTOverdose > 85 and player:getModData().DTOverdose <= 100 then
         return 4;
     end
     return 0;
