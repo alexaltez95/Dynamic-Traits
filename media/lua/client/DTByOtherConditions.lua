@@ -544,6 +544,8 @@ function alcoholicTrait(player)
         end
         -- If the player has the Alcoholic trait and haven't drinked for the latest 48 hours the effects starts.
         if player:HasTrait("Alcoholic") and player:getModData().DThoursSinceLastDrink >= 48 then
+            -- ANGER
+            DTincreaseAnger(player, ZombRand(3), 0.30);
             -- STRESS
             DTincreaseStress(player, ZombRand(3), 0.30);
             -- UNHAPPYNESS
