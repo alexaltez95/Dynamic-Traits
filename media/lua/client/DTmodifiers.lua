@@ -305,3 +305,13 @@ function DTincreaseAnger(player, chance, anger)
         end
     end
 end
+
+function DTdecreaseAnger(player, anger)
+    --print("DT Logger: running DTdecreaseAnger function");
+    --print("DT Logger: anger: " .. anger);
+    local currentAnger = player:getStats():getAnger();
+    player:getStats():setAnger(currentAnger - anger);
+    if player:getStats():getAnger() < 0 then
+        player:getStats():setAnger(0);
+    end
+end
