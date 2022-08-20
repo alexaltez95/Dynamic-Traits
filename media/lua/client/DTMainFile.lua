@@ -171,3 +171,11 @@ function DTOnWeaponSwingHitPointMain(player, weapon)
     tweaksToSwingWeapon(player, weapon);
 end
 Events.OnWeaponSwingHitPoint.Add(DTOnWeaponSwingHitPointMain);
+
+-- OnWeaponHitCharacter Method to call others
+function DTOnWeaponHitCharacterMain(player, target, weapon, damage)
+
+    -- CALL TO OTHER METHODS THAT RUNS BASED ON THE onPlayerHittingAZombie EVENT
+    onPlayerHittingAZombie(player, target, weapon, damage);
+end
+Events.OnWeaponHitCharacter.Add(DTOnWeaponHitCharacterMain);
