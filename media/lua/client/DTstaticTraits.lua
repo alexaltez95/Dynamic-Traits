@@ -32,9 +32,11 @@ function bloodlustTrait(player)
                 -- STRESS
                 DTincreaseStress(player, 0, 0.15);
                 -- BOREDOM
-                DTincreaseBoredom(player, 15);
+                DTincreaseBoredom(player, 0, 15);
                 -- UNHAPPYNESS
                 DTincreaseUnhappyness(player, 0, 5);
+                -- ANGER
+                DTincreaseAnger(player, 0, 0.25);
             end
         else
             -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 24 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
@@ -43,9 +45,11 @@ function bloodlustTrait(player)
                 -- STRESS
                 DTincreaseStress(player, 0, 0.15);
                 -- BOREDOM
-                DTincreaseBoredom(player, 15);
+                DTincreaseBoredom(player, 0, 15);
                 -- UNHAPPYNESS
                 DTincreaseUnhappyness(player, 0, 5);
+                -- ANGER
+                DTincreaseAnger(player, 0, 0.25);
             end
         end
     end
@@ -67,12 +71,12 @@ function bloodlustTraitSounds(player)
         player:getModData().DTboredomIntelligence == true then
             -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE PLAYER WILL START TO HEAR RANDOM SOUNDS
             if player:getModData().DTtimesinceLastKill > 72 then
-                DTPlaySound(player, ZombRand(3), randomSoundToPlay[ZombRand(1,63)]);
+                DTPlaySound(player, ZombRand(60), randomSoundToPlay[ZombRand(1,63)]);
             end
         else
             -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 24 HOURS, THEN THE PLAYER WILL START TO HEAR RANDOM SOUNDS
             if player:getModData().DTtimesinceLastKill > 24 then
-                DTPlaySound(player, ZombRand(3), randomSoundToPlay[ZombRand(1,63)]);
+                DTPlaySound(player, ZombRand(60), randomSoundToPlay[ZombRand(1,63)]);
             end
         end
     end
