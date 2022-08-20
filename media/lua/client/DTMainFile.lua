@@ -39,6 +39,10 @@ function DTEveryOneMinuteMain()
             outdoorsmanTrait(player);
         end
         increaseClothingWetnessUnderRain(player);
+
+        if player:HasTrait("Bloodlust") then
+            bloodlustTraitSounds(player)
+        end
     end
 end
 Events.EveryOneMinute.Add(DTEveryOneMinuteMain);
@@ -72,10 +76,6 @@ function DTEveryTenMinutesMain()
 
         if player:HasTrait("Smoker") then
             smokerCough(player);
-        end
-
-        if player:HasTrait("Bloodlust") then
-            bloodlustTraitSounds(player)
         end
 
         -- MORE TRAITS COMPATIBILITY EVENTS CALL
