@@ -92,11 +92,11 @@ end
 DTOverdose.overdoseDecrease = function(player)
 	--print("DT Logger: running pillsOverdoseDecrease function");
 	if player:HasTrait("IronGut") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (-3.5 * 1.3);
+		player:getModData().DTOverdose = player:getModData().DTOverdose + (-4 * 1.3);
 	elseif player:HasTrait("WeakStomach") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (-3.5 * 0.7);
+		player:getModData().DTOverdose = player:getModData().DTOverdose + (-4 * 0.7);
 	else
-		player:getModData().DTOverdose = player:getModData().DTOverdose + -3.5;
+		player:getModData().DTOverdose = player:getModData().DTOverdose + -4;
 	end
 	if player:getModData().DTOverdose < 0 then
 		player:getModData().DTOverdose = 0;
@@ -106,7 +106,7 @@ end
 
 DTOverdose.overdoseMoodleLv2 = function(player)
 	--print("DT Logger: running overdoseMoodleLv2 function");
-	if player:getModData().DTOverdose > 25 then
+	if player:getModData().DTOverdose > 50 then
 		DTincreaseStress(player, ZombRand(7), 0.10);
 		DTincreaseWetness(player, ZombRand(7), 10);
 	end
@@ -114,14 +114,14 @@ end
 
 DTOverdose.overdoseMoodleLv3 = function(player)
 	--print("DT Logger: running overdoseMoodleLv3 function");
-	if player:getModData().DTOverdose > 50 then
+	if player:getModData().DTOverdose > 70 then
 		DTincreaseFatigue(player, ZombRand(5), 0.07);
 	end
 end
 
 DTOverdose.overdoseMoodleLv4 = function(player)
 	--print("DT Logger: running overdoseMoodleLv4 function");
-	if player:getModData().DTOverdose > 75 then
+	if player:getModData().DTOverdose > 85 then
 		DTincreasePoison(player, ZombRand(5), (ZombRand(player:getModData().DTOverdose) / 2));
 	end
 end
