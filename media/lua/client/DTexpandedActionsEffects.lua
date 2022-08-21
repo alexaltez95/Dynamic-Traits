@@ -14,7 +14,8 @@ function tweaksToOnHitTree(player, weapon)
 	if player:HasTrait("PhysicallyActive") then
 		DTdecreaseStress(player, 0.03);
         DTdecreaseStressFromCigarettes(player, 0.03);
-        DTdecreaseUnhappyness(player, 0.3);
+        DTdecreaseBoredom(player, 3);
+        DTdecreaseUnhappyness(player, 3);
         DTdecreaseAnger(player, 0.03);
 	-- If the player has the trait "Sedentary" little pain is given to the player when chopping trees
 	elseif player:HasTrait("Sedentary") then
@@ -90,10 +91,11 @@ function tweaksToSwingWeapon(player, weapon)
 	end
 	-- If the player has the trait "Active" the negative moods are reduced when when fighting
 	if player:HasTrait("PhysicallyActive") then
-		DTdecreaseStress(player, 0.03);
-        DTdecreaseStressFromCigarettes(player, 0.03);
-        DTdecreaseUnhappyness(player, 0.3);
-        DTdecreaseAnger(player, 0.03);
+		DTdecreaseStress(player, 0.01);
+        DTdecreaseStressFromCigarettes(player, 0.01);
+        DTdecreaseBoredom(player, 1);
+        DTdecreaseUnhappyness(player, 1);
+        DTdecreaseAnger(player, 0.01);
 	end
 	if player:getModData().DTObtainLoseActiveSedentary > 70000 then
 		player:getModData().DTObtainLoseActiveSedentary = 70000;
