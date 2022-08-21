@@ -298,7 +298,7 @@ function DTincreaseAnger(player, chance, anger)
         if not player:isAsleep() then
             --print("DT Logger: player is not sleeping, increasing anger");
             local currentAnger = player:getStats():getAnger();
-            player:getStats():setAnger(anger);
+            player:getStats():setAnger(currentAnger + anger);
             if player:getStats():getAnger() > 1 then
                 player:getStats():setAnger(1);
             end

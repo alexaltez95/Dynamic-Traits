@@ -102,40 +102,47 @@ function tweaksToSwingWeapon(player, weapon)
 end
 
 function onPlayerHittingAZombie(player, target, weapon, damage)
-    print("DT Logger: running onPlayerHittingAZombie function");
+    --print("DT Logger: running onPlayerHittingAZombie function");
     if target:isZombie() then
-        print("DT Logger: target is a zombie");
-        --print("DT Logger: damage: " .. damage);
-        local currentTargetHealth = target:getHealth();
-        --print("DT Logger: current target health: " .. currentTargetHealth);
-        local additionalDamageToDeal = (damage * player:getStats():getAnger()) / 2;
-        --print("DT Logger: additionalDamageToDeal: " .. additionalDamageToDeal);
-        target:setHealth(currentTargetHealth - additionalDamageToDeal);
-        --print("DT Logger: new target health: " .. target:getHealth());
-        if target:getHealth() <= 0 then
-			target:update();
-		end
-        if player:getMoodles():getMoodleLevel(MoodleType.Angry) ~= 0 then
-            local currentWeaponCondition = weapon:getCondition();
-            print("DT Logger: current weapon condition: " .. currentWeaponCondition);
-            local range = 0;
-            if player:getMoodles():getMoodleLevel(MoodleType.Angry) == 1 then
-                range = range + 40;
-            elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 2 then
-                range = range + 30;
-            elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 3 then
-                range = range + 20;
-            elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 4 then
-                range = range + 10;
+        --print("DT Logger: target is a zombie");
+        if not weapon:getCategories():contains("Unarmed") then
+            --print("DT Logger: using a weapon");
+            --print("DT Logger: damage: " .. damage);
+            local currentTargetHealth = target:getHealth();
+            --print("DT Logger: current target health: " .. currentTargetHealth);
+            local additionalDamageToDeal = (damage * player:getStats():getAnger()) / 2;
+            --print("DT Logger: additionalDamageToDeal: " .. additionalDamageToDeal);
+            target:setHealth(currentTargetHealth - additionalDamageToDeal);
+            --print("DT Logger: new target health: " .. target:getHealth());
+            if target:getHealth() <= 0 then
+			    target:update();
+		    end
+            if player:getMoodles():getMoodleLevel(MoodleType.Angry) ~= 0 then
+                local currentWeaponCondition = weapon:getCondition();
+                --print("DT Logger: current weapon condition: " .. currentWeaponCondition);
+                local range = 0;
+                if player:getMoodles():getMoodleLevel(MoodleType.Angry) == 1 then
+                    range = 40;
+                elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 2 then
+                    range = 30;
+                elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 3 then
+                    range = 20;
+                elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 4 then
+                    range = 10;
+                end
+                range = range + player:getPerkLevel(Perks.Maintenance) + weapon:getConditionLowerChance() + DTluckyUnluckyModifier(player, 15);
+                --print("DT Logger: range: " .. range);
+                if ZombRand(range) == 0 then
+                    --print("DT Logger: reducing weapon condition");
+                    weapon:setCondition(currentWeaponCondition - 1);
+                    --print("DT Logger: new weapon condition: " .. weapon:getCondition());
+                    DTincreaseAnger(player, 0, 0.15);
+                end
+                if weapon:getCondition() <= 0 then
+                    --print("DT Logger: weapon broke, increasing anger");
+                    DTincreaseAnger(player, 0, 0.50);
+                end
             end
-            range = range + player:getPerkLevel(Perks.Maintenance) + weapon:getConditionLowerChance() + DTluckyUnluckyModifier(player, 15);
-            print("DT Logger: range: " .. range);
-            if ZombRand(range) == 0 then
-                print("DT Logger: reducing weapon condition");
-                weapon:setCondition(currentWeaponCondition - 1);
-                print("DT Logger: new weapon condition: " .. weapon:getCondition());
-            end
-            
         end
     end
 end
