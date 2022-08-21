@@ -23,40 +23,45 @@ function bloodlustTrait(player)
     --print("DT Logger: running bloodlustTrait function");
     if not player:isAsleep() then
         player:getModData().DTtimesinceLastKill = player:getModData().DTtimesinceLastKill + 1;
-        -- CHECKS IF THE PLAYER READ ALL THE BOOKS TO LEARN HOW TO CONTROL THE EMOTIONS
-        if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and 
-        player:getModData().DTboredomIntelligence == true then
-            -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
-            if player:getModData().DTtimesinceLastKill > 72 then
-                --print("DT Logger: All the books were read");
-                -- STRESS
-                DTincreaseStress(player, 0, 0.15);
-                -- BOREDOM
-                DTincreaseBoredom(player, 0, 15);
-                -- UNHAPPYNESS
-                DTincreaseUnhappyness(player, 0, 5);
-                -- ANGER
-                DTincreaseAnger(player, 0, 0.25);
-            end
-        else
-            -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 24 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
-            if player:getModData().DTtimesinceLastKill > 24 then
-                --print("DT Logger: All the books were not read");
-                -- STRESS
-                DTincreaseStress(player, 0, 0.15);
-                -- BOREDOM
-                DTincreaseBoredom(player, 0, 15);
-                -- UNHAPPYNESS
-                DTincreaseUnhappyness(player, 0, 5);
-                -- ANGER
-                DTincreaseAnger(player, 0, 0.25);
-            end
-        end
     end
     --print("DT Logger: DTtimesinceLastKill value is " .. player:getModData().DTtimesinceLastKill);
 end
 
+function bloodlustTraitEffects(player)
+    --print("DT Logger: running bloodlustTraitEffects function");
+    -- CHECKS IF THE PLAYER READ ALL THE BOOKS TO LEARN HOW TO CONTROL THE EMOTIONS
+    if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and 
+    player:getModData().DTboredomIntelligence == true then
+        -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
+        if player:getModData().DTtimesinceLastKill > 72 then
+            --print("DT Logger: All the books were read");
+            -- STRESS
+            DTincreaseStress(player, ZombRand(5), 0.20);
+            -- BOREDOM
+            DTincreaseBoredom(player, ZombRand(5), 15);
+            -- UNHAPPYNESS
+            DTincreaseUnhappyness(player, ZombRand(5), 10);
+            -- ANGER
+            DTincreaseAnger(player, ZombRand(5), 0.30);
+        end
+    else
+        -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 24 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
+        if player:getModData().DTtimesinceLastKill > 24 then
+            --print("DT Logger: All the books were not read");
+            -- STRESS
+            DTincreaseStress(player, ZombRand(5), 0.20);
+            -- BOREDOM
+            DTincreaseBoredom(player, ZombRand(5), 15);
+            -- UNHAPPYNESS
+            DTincreaseUnhappyness(player, ZombRand(5), 10);
+            -- ANGER
+            DTincreaseAnger(player, ZombRand(5), 0.30);
+        end
+    end
+end
+
 function bloodlustTraitSounds(player)
+    --print("DT Logger: running bloodlustTraitSounds function");
     if not player:isAsleep() then
         local randomSoundToPlay = {"zombierand1","zombierand2","zombierand3","zombierand4","zombierand5","zombierand6","zombierand7",
         "zombierand8","zombierand9","zombiebite","zombie_footstep_m_01","zombie_footstep_m_02","zombie_footstep_m_03","zombie_footstep_m_04",
@@ -93,6 +98,8 @@ function bloodlustTraitOnZombieKill(player)
         DTdecreaseBoredom(player, 5);
         -- UNHAPPYNESS
         DTdecreaseUnhappyness(player, 10);
+        -- ANGRY
+        DTdecreaseAnger(player, 0.05);
         player:getModData().DTKillscheck = player:getZombieKills();
         player:getModData().DTtimesinceLastKill = 0;
     end

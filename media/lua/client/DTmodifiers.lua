@@ -60,6 +60,7 @@ end
 
 function DTincreaseStress(player, chance, stress)
     --print("DT Logger: running DTincreaseStress function");
+    --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Stress only increases if the player is not sleeping.
         if not player:isAsleep() then
@@ -102,6 +103,7 @@ end
 
 function DTincreaseUnhappyness(player, chance, unhappyness)
     --print("DT Logger: running DTincreaseUnhappyness function");
+    --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Unhappyness only increases if the player is not sleeping.
         if not player:isAsleep() then
@@ -135,6 +137,7 @@ end
 
 function DTincreaseBoredom(player, chance, boredom)
     --print("DT Logger: running DTincreaseBoredom function");
+    --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Boredom only increases if the player is not sleeping.
         if not player:isAsleep() then

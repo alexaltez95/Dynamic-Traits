@@ -78,6 +78,10 @@ function DTEveryTenMinutesMain()
             smokerCough(player);
         end
 
+        if player:HasTrait("Bloodlust") then
+            bloodlustTraitEffects(player);
+        end
+
         -- MORE TRAITS COMPATIBILITY EVENTS CALL
         if getActivatedMods():contains("DynamicMoreTraits") then
             checkPeriodicallyCurrentTraits();
