@@ -147,7 +147,7 @@ function DTincreaseBoredom(player, chance, boredom)
             if player:getModData().DTboredomIntelligence == true then
                 boredom = boredom * 0.7;
             end
-            player:getBodyDamage():setBoredomLevel(currentBoredom + 15);
+            player:getBodyDamage():setBoredomLevel(currentBoredom + boredom);
             if player:getBodyDamage():getBoredomLevel() > 100 then
                 player:getBodyDamage():setBoredomLevel(100);
             end
@@ -158,7 +158,7 @@ end
 function DTdecreaseBoredom(player, boredom)
     --print("DT Logger: running DTdecreaseBoredom function");
     local currentBoredom = player:getBodyDamage():getBoredomLevel();
-    player:getBodyDamage():setBoredomLevel(currentBoredom - 5);
+    player:getBodyDamage():setBoredomLevel(currentBoredom - boredom);
     if player:getBodyDamage():getBoredomLevel() < 0 then
         player:getBodyDamage():setBoredomLevel(0);
     end
