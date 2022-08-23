@@ -174,3 +174,11 @@ function expandedSickMoodle(player)
         end
     end
 end
+
+-- ADDITIONAL EFFECTS TO ANGRY MOODLE 
+function expandedAngryMoodle(player)
+    print("DT Logger: running expandedAngryMoodle function");
+    local currentAnger = player:getStats():getAnger();
+    DTincreaseStress(player, ZombRand(20), currentAnger / 10);
+    DTincreaseUnhappyness(player, ZombRand(30), currentAnger * 10);
+end

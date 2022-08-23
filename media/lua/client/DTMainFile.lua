@@ -41,8 +41,10 @@ function DTEveryOneMinuteMain()
         increaseClothingWetnessUnderRain(player);
 
         if player:HasTrait("Bloodlust") then
-            bloodlustTraitSounds(player)
+            bloodlustTraitSounds(player);
         end
+
+        expandedAngryMoodle(player);
     end
 end
 Events.EveryOneMinute.Add(DTEveryOneMinuteMain);
