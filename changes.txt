@@ -583,5 +583,6 @@ D) Anger moodle: File affected: DTexpandedActionsEffects.lua, DTstaticTraits.lua
    - Physically Active will now decrease Anger when doing excercise, chopping trees and fighting.
    - Hitting zombies while being Angry will deal extra damage to the zombie based on the angryness.
    - Hitting zombies while being Angry can reduce the weapon condition. If the condition is reduced because of this, then the angriness increases, if the weapon brokes while being angry the angriness increases even more.
+   - Pluviophile and Pluviophobia will now increase/decrease the Anger.
 E) Physically active trait: file affected: DTexpandedActionsEffects.lua
    - Slighly reduced the decrease to Unhappyness, Stress, Boredom and Angry by swinging the weapon.
