@@ -91,7 +91,6 @@ function ISInventoryTransferAction:perform()
     --print("The final value for DTdoTraits is: " .. player:getModData().DTdoTraits);
 end
 
-local DTtraitsByMovingObjects = {}
 DTtraitsByMovingObjects.ISGrabItemAction = {}
 
 DTtraitsByMovingObjects.ISGrabItemAction.perform = ISGrabItemAction.perform
