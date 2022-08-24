@@ -113,36 +113,6 @@ function expandedHasAColdMoodle(player)
     end
 end
 
--- ADDITIONAL EFFECTS TO PANIC MOODLE
-function expandedPanicMoodle(player)
-    --print("DT Logger: running expandedPanicMoodle function");
-    if player:getMoodles():getMoodleLevel(MoodleType.Panic) == 1 then
-        DTincreaseWetness(player, ZombRand(3), ZombRand(6, 12));
-    elseif player:getMoodles():getMoodleLevel(MoodleType.Panic) == 2 then
-        DTincreaseWetness(player, ZombRand(3), ZombRand(8, 14));
-    elseif player:getMoodles():getMoodleLevel(MoodleType.Panic) == 3 then
-        DTincreaseWetness(player, ZombRand(3), ZombRand(10, 16));
-    elseif player:getMoodles():getMoodleLevel(MoodleType.Panic) == 4 then
-        DTincreaseWetness(player, ZombRand(3), ZombRand(12, 18));
-    end
-end
-
--- ADDITIONAL EFFECTS TO STRESS MOODLE
-function expandedStressMoodle(player)
-    --print("DT Logger: running expandedStressMoodle function");
-    if not player:isAsleep() then
-        if player:getMoodles():getMoodleLevel(MoodleType.Stress) == 1 then
-            DTincreaseWetness(player, ZombRand(3), ZombRand(4, 7));
-        elseif player:getMoodles():getMoodleLevel(MoodleType.Stress) == 2 then
-            DTincreaseWetness(player, ZombRand(3), ZombRand(6, 9));
-        elseif player:getMoodles():getMoodleLevel(MoodleType.Stress) == 3 then
-            DTincreaseWetness(player, ZombRand(3), ZombRand(8, 11));
-        elseif player:getMoodles():getMoodleLevel(MoodleType.Stress) == 4 then
-            DTincreaseWetness(player, ZombRand(3), ZombRand(10, 13));
-        end
-    end
-end
-
 -- ADDITIONAL EFFECTS TO SICK MOODLE
 function expandedSickMoodle(player)
     --print("DT Logger: running expandedSickMoodle function");
@@ -175,9 +145,23 @@ function expandedSickMoodle(player)
     end
 end
 
+-- ADDITIONAL EFFECTS TO PANIC MOODLE
+function expandedPanicMoodle(player)
+    --print("DT Logger: running expandedPanicMoodle function");
+    local currentPanic = player:getStats():getPanic();
+    DTincreaseWetness(player, ZombRand(20), currentPanic / 10);
+end
+
+-- ADDITIONAL EFFECTS TO STRESS MOODLE
+function expandedStressMoodle(player)
+    --print("DT Logger: running expandedStressMoodle function");
+    local currentStress = player:getStats():getStress();
+    DTincreaseWetness(player, ZombRand(20), currentStress * 10);
+end
+
 -- ADDITIONAL EFFECTS TO ANGRY MOODLE 
 function expandedAngryMoodle(player)
-    print("DT Logger: running expandedAngryMoodle function");
+    --print("DT Logger: running expandedAngryMoodle function");
     local currentAnger = player:getStats():getAnger();
     DTincreaseStress(player, ZombRand(20), currentAnger / 10);
     DTincreaseUnhappyness(player, ZombRand(30), currentAnger * 10);

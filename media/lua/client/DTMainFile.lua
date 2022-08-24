@@ -44,6 +44,8 @@ function DTEveryOneMinuteMain()
             bloodlustTraitSounds(player);
         end
 
+        expandedPanicMoodle(player);
+        expandedStressMoodle(player);
         expandedAngryMoodle(player);
     end
 end
@@ -67,8 +69,6 @@ function DTEveryTenMinutesMain()
         fracturesIfHeavyLoad(player);
         expandedWetnessMoodle(player);
         expandedHasAColdMoodle(player);
-        expandedPanicMoodle(player);
-        expandedStressMoodle(player);
         expandedSickMoodle(player);
         increaseBodyWetnessByItemWetness(player);
 
