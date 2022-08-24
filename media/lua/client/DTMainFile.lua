@@ -41,8 +41,12 @@ function DTEveryOneMinuteMain()
         increaseClothingWetnessUnderRain(player);
 
         if player:HasTrait("Bloodlust") then
-            bloodlustTraitSounds(player)
+            bloodlustTraitSounds(player);
         end
+
+        expandedPanicMoodle(player);
+        expandedStressMoodle(player);
+        expandedAngryMoodle(player);
     end
 end
 Events.EveryOneMinute.Add(DTEveryOneMinuteMain);
@@ -65,8 +69,6 @@ function DTEveryTenMinutesMain()
         fracturesIfHeavyLoad(player);
         expandedWetnessMoodle(player);
         expandedHasAColdMoodle(player);
-        expandedPanicMoodle(player);
-        expandedStressMoodle(player);
         expandedSickMoodle(player);
         increaseBodyWetnessByItemWetness(player);
 

@@ -227,6 +227,7 @@ end
 
 function DTincreaseWetness(player, chance, wetness)
     --print("DT Logger: running DTincreaseWetness function");
+    --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         local currentWetness = player:getBodyDamage():getWetness();
         player:getBodyDamage():setWetness(currentWetness + wetness);
