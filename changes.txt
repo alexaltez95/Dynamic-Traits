@@ -588,3 +588,4 @@ D) Anger moodle: File affected: DTexpandedActionsEffects.lua, DTstaticTraits.lua
 E) Physically active trait: file affected: DTexpandedActionsEffects.lua
    - Slighly reduced the decrease to Unhappyness, Stress, Boredom and Angry by swinging the weapon.
 F) Slighly change in the code for the Wetness by being Stress and Panicked. File affected: DTexpandedMoodleEffects.lua
+G) Fixed lua error when grabbing object. File affected: DTByMovingObjects.lua
