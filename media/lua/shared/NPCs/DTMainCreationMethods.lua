@@ -188,7 +188,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Flimsy", getText("UI_trait_Flimsy"), 0, getText("UI_trait_FlimsyDesc"), true);
     TraitFactory.addTrait("Frail", getText("UI_trait_Frail"), 0, getText("UI_trait_FrailDesc"), true);
     -- TraitFactory.addTrait("AddictedToCoffee", getText("UI_trait_AddictedToCoffee"), -4, getText("UI_trait_AddictedToCoffeeDesc"), false);
-    TraitFactory.addTrait("Bloodlust", getText("UI_trait_Bloodlust"), -4, getText("UI_trait_BloodlustDesc"), false);
+    TraitFactory.addTrait("Bloodlust", getText("UI_trait_Bloodlust"), 0, getText("UI_trait_BloodlustDesc"), true);
     local amateurElectrician = TraitFactory.addTrait("AmateurElectrician", getText("UI_trait_AmateurElectrician"), 1, getText("UI_trait_AmateurElectricianDesc"), false);
     amateurElectrician:getFreeRecipes():add("Generator");
     local amateurElectrician2 = TraitFactory.addTrait("AmateurElectrician2", getText("UI_trait_AmateurElectrician"), 0, getText("UI_trait_AmateurElectricianDesc"), true);
@@ -332,9 +332,9 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.setMutualExclusive("Brave", "Hemophobic");
 
     -- TRAITS THAT CAN'T BE PICKED WITH "Bloodlust" TRAIT.
-    TraitFactory.setMutualExclusive("Bloodlust", "Cowardly");
+    --[[ TraitFactory.setMutualExclusive("Bloodlust", "Cowardly");
     TraitFactory.setMutualExclusive("Bloodlust", "Pacifist");
-    TraitFactory.setMutualExclusive("Bloodlust", "Hemophobic");
+    TraitFactory.setMutualExclusive("Bloodlust", "Hemophobic"); ]]
 
     -- "Pluviophile" && "Pluviophobia" EXCLUSION.
     TraitFactory.setMutualExclusive("Pluviophile", "Pluviophobia");

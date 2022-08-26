@@ -252,9 +252,9 @@ function rainTraits(player)
         -- Intensity 10
         if rainIntensity > 0.90 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.033, 3.33);
+                pluviophileTrait(player, 0.033, 3.33, 0.033);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.033, 3.33);
+                pluviophobiaTrait(player, 0.033, 3.33, 0.033);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.8;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.8;
@@ -262,9 +262,9 @@ function rainTraits(player)
         -- Intensity 9    
         elseif rainIntensity > 0.80 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.031, 3.1);
+                pluviophileTrait(player, 0.031, 3.1, 0.031);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.031, 3.1);
+                pluviophobiaTrait(player, 0.031, 3.1, 0.031);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.6;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.6;
@@ -272,9 +272,9 @@ function rainTraits(player)
         -- Intensity 8    
         elseif rainIntensity > 0.70 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.029, 2.9);
+                pluviophileTrait(player, 0.029, 2.9, 0.029);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.029, 2.9);
+                pluviophobiaTrait(player, 0.029, 2.9, 0.029);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.4;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.4;
@@ -282,9 +282,9 @@ function rainTraits(player)
         -- Intensity 7    
         elseif rainIntensity > 0.60 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.027, 2.7);
+                pluviophileTrait(player, 0.027, 2.7, 0.027);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.027, 2.7);
+                pluviophobiaTrait(player, 0.027, 2.7, 0.027);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.2;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.2;
@@ -292,9 +292,9 @@ function rainTraits(player)
         -- Intensity 6    
         elseif rainIntensity > 0.50 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.025, 2.5);
+                pluviophileTrait(player, 0.025, 2.5, 0.025);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.025, 2.5);
+                pluviophobiaTrait(player, 0.025, 2.5, 0.025);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2;
@@ -302,9 +302,9 @@ function rainTraits(player)
         -- Intensity 5    
         elseif rainIntensity > 0.40 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.019, 1.9);
+                pluviophileTrait(player, 0.019, 1.9, 0.019);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.019, 1.9);
+                pluviophobiaTrait(player, 0.019, 1.9, 0.019);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.8;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.8;
@@ -312,9 +312,9 @@ function rainTraits(player)
         -- Intensity 4    
         elseif rainIntensity > 0.30 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.017, 1.7);
+                pluviophileTrait(player, 0.017, 1.7, 0.017);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.017, 1.7);
+                pluviophobiaTrait(player, 0.017, 1.7, 0.017);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.6;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.6;
@@ -322,9 +322,9 @@ function rainTraits(player)
         -- Intensity 3    
         elseif rainIntensity > 0.20 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.015, 1.5);
+                pluviophileTrait(player, 0.015, 1.5, 0.015);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.015, 1.5);
+                pluviophobiaTrait(player, 0.015, 1.5, 0.015);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.4;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.4;
@@ -332,9 +332,9 @@ function rainTraits(player)
         -- Intensity 2    
         elseif rainIntensity > 0.10 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.013, 1.3);
+                pluviophileTrait(player, 0.013, 1.3, 0.013);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.013, 1.3);
+                pluviophobiaTrait(player, 0.013, 1.3, 0.013);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.2;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.2;
@@ -342,9 +342,9 @@ function rainTraits(player)
         -- Intensity 1
         elseif rainIntensity > 0 then
             if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.011, 1.11);
+                pluviophileTrait(player, 0.011, 1.11, 0.011);
             elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.011, 1.11);
+                pluviophobiaTrait(player, 0.011, 1.11, 0.011);
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1;
             else
                 player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1;
@@ -376,7 +376,7 @@ function rainTraits(player)
     --print("DT Logger: DTRainTraits value is " .. player:getModData().DTRainTraits);
 end
 
-function pluviophileTrait(player, stress, unhappyness)
+function pluviophileTrait(player, stress, unhappyness, anger)
     --print("DT Logger: running pluviophileTrait function");
     local wornItems = player:getWornItems();
     local wearingPoncho = false;
@@ -401,6 +401,7 @@ function pluviophileTrait(player, stress, unhappyness)
             DTdecreaseStress(player, stress / 3);
             DTdecreaseStressFromCigarettes(player, 1);
             DTdecreaseUnhappyness(player, unhappyness / 3);
+            DTdecreaseAnger(player, anger / 3);
         end
     else
         if wearingPoncho == true then
@@ -408,16 +409,18 @@ function pluviophileTrait(player, stress, unhappyness)
             DTdecreaseStress(player, stress / 2);
             DTdecreaseStressFromCigarettes(player, 1);
             DTdecreaseUnhappyness(player, unhappyness / 2);
+            DTdecreaseAnger(player, anger / 2);
         else
             -- Low protection.
             DTdecreaseStress(player, stress);
             DTdecreaseStressFromCigarettes(player, 1);
             DTdecreaseUnhappyness(player, unhappyness);
+            DTdecreaseAnger(player, anger);
         end
     end
 end
 
-function pluviophobiaTrait(player, stress, unhappyness)
+function pluviophobiaTrait(player, stress, unhappyness, anger)
     --print("DT Logger: running pluviophobiaTrait function");
     local wornItems = player:getWornItems();
     local wearingPoncho = false;
@@ -441,16 +444,19 @@ function pluviophobiaTrait(player, stress, unhappyness)
             -- High protection.
             DTincreaseStress(player, 0, stress / 3);
             DTincreaseUnhappyness(player, 0, unhappyness / 3);
+            DTincreaseAnger(player, 0, anger / 3);
         end
     else
         if wearingPoncho == true then
             -- Medium protection. 
             DTincreaseStress(player, 0, stress / 2);
             DTincreaseUnhappyness(player, 0, unhappyness / 2);
+            DTincreaseAnger(player, 0, anger / 2);
         else
             -- Low protection.
             DTincreaseStress(player, 0, stress);
             DTincreaseUnhappyness(player, 0, unhappyness);
+            DTincreaseAnger(player, 0, anger)
         end
     end
 end
@@ -544,6 +550,8 @@ function alcoholicTrait(player)
         end
         -- If the player has the Alcoholic trait and haven't drinked for the latest 48 hours the effects starts.
         if player:HasTrait("Alcoholic") and player:getModData().DThoursSinceLastDrink >= 48 then
+            -- ANGER
+            DTincreaseAnger(player, ZombRand(3), 0.30);
             -- STRESS
             DTincreaseStress(player, ZombRand(3), 0.30);
             -- UNHAPPYNESS

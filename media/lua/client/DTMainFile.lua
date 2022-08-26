@@ -39,6 +39,12 @@ function DTEveryOneMinuteMain()
             outdoorsmanTrait(player);
         end
         increaseClothingWetnessUnderRain(player);
+
+        if player:HasTrait("Bloodlust") then
+            bloodlustTraitSounds(player);
+        end
+
+        expandedMoodlesCheckStats(player);
     end
 end
 Events.EveryOneMinute.Add(DTEveryOneMinuteMain);
@@ -61,8 +67,6 @@ function DTEveryTenMinutesMain()
         fracturesIfHeavyLoad(player);
         expandedWetnessMoodle(player);
         expandedHasAColdMoodle(player);
-        expandedPanicMoodle(player);
-        expandedStressMoodle(player);
         expandedSickMoodle(player);
         increaseBodyWetnessByItemWetness(player);
 
@@ -75,7 +79,7 @@ function DTEveryTenMinutesMain()
         end
 
         if player:HasTrait("Bloodlust") then
-            bloodlustTraitSounds(player)
+            bloodlustTraitEffects(player);
         end
 
         -- MORE TRAITS COMPATIBILITY EVENTS CALL
@@ -171,3 +175,11 @@ function DTOnWeaponSwingHitPointMain(player, weapon)
     tweaksToSwingWeapon(player, weapon);
 end
 Events.OnWeaponSwingHitPoint.Add(DTOnWeaponSwingHitPointMain);
+
+-- OnWeaponHitCharacter Method to call others
+function DTOnWeaponHitCharacterMain(player, target, weapon, damage)
+
+    -- CALL TO OTHER METHODS THAT RUNS BASED ON THE onPlayerHittingAZombie EVENT
+    onPlayerHittingAZombie(player, target, weapon, damage);
+end
+Events.OnWeaponHitCharacter.Add(DTOnWeaponHitCharacterMain);

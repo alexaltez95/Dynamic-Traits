@@ -14,7 +14,9 @@ function tweaksToOnHitTree(player, weapon)
 	if player:HasTrait("PhysicallyActive") then
 		DTdecreaseStress(player, 0.03);
         DTdecreaseStressFromCigarettes(player, 0.03);
-        DTdecreaseUnhappyness(player, 0.3);
+        DTdecreaseBoredom(player, 3);
+        DTdecreaseUnhappyness(player, 3);
+        DTdecreaseAnger(player, 0.03);
 	-- If the player has the trait "Sedentary" little pain is given to the player when chopping trees
 	elseif player:HasTrait("Sedentary") then
 		DTapplyPain(player, ZombRand(10), "ForeArm_L", ZombRand(15));
@@ -89,14 +91,62 @@ function tweaksToSwingWeapon(player, weapon)
 	end
 	-- If the player has the trait "Active" the negative moods are reduced when when fighting
 	if player:HasTrait("PhysicallyActive") then
-		DTdecreaseStress(player, 0.03);
-        DTdecreaseStressFromCigarettes(player, 0.03);
-        DTdecreaseUnhappyness(player, 0.3);
+		DTdecreaseStress(player, 0.01);
+        DTdecreaseStressFromCigarettes(player, 0.01);
+        DTdecreaseBoredom(player, 1);
+        DTdecreaseUnhappyness(player, 1);
+        DTdecreaseAnger(player, 0.01);
 	end
 	if player:getModData().DTObtainLoseActiveSedentary > 70000 then
 		player:getModData().DTObtainLoseActiveSedentary = 70000;
 	end
 	--print("player:getModData().DTObtainLoseActiveSedentary: " .. player:getModData().DTObtainLoseActiveSedentary);
+end
+
+function onPlayerHittingAZombie(player, target, weapon, damage)
+    --print("DT Logger: running onPlayerHittingAZombie function");
+    if target:isZombie() then
+        --print("DT Logger: target is a zombie");
+        if not weapon:getCategories():contains("Unarmed") then
+            --print("DT Logger: using a weapon");
+            --print("DT Logger: damage: " .. damage);
+            local currentTargetHealth = target:getHealth();
+            --print("DT Logger: current target health: " .. currentTargetHealth);
+            local additionalDamageToDeal = (damage * player:getStats():getAnger()) / 2;
+            --print("DT Logger: additionalDamageToDeal: " .. additionalDamageToDeal);
+            target:setHealth(currentTargetHealth - additionalDamageToDeal);
+            --print("DT Logger: new target health: " .. target:getHealth());
+            if target:getHealth() <= 0 then
+			    target:update();
+		    end
+            if player:getMoodles():getMoodleLevel(MoodleType.Angry) ~= 0 then
+                local currentWeaponCondition = weapon:getCondition();
+                --print("DT Logger: current weapon condition: " .. currentWeaponCondition);
+                local range = 0;
+                if player:getMoodles():getMoodleLevel(MoodleType.Angry) == 1 then
+                    range = 40;
+                elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 2 then
+                    range = 30;
+                elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 3 then
+                    range = 20;
+                elseif player:getMoodles():getMoodleLevel(MoodleType.Angry) == 4 then
+                    range = 10;
+                end
+                range = range + player:getPerkLevel(Perks.Maintenance) + weapon:getConditionLowerChance() + DTluckyUnluckyModifier(player, 15);
+                --print("DT Logger: range: " .. range);
+                if ZombRand(range) == 0 then
+                    --print("DT Logger: reducing weapon condition");
+                    weapon:setCondition(currentWeaponCondition - 1);
+                    --print("DT Logger: new weapon condition: " .. weapon:getCondition());
+                    DTincreaseAnger(player, 0, 0.15);
+                end
+                if weapon:getCondition() <= 0 then
+                    --print("DT Logger: weapon broke, increasing anger");
+                    DTincreaseAnger(player, 0, 0.50);
+                end
+            end
+        end
+    end
 end
 
 local DTfitness = {}
@@ -196,9 +246,10 @@ function ISFitnessAction:exeLooped()
         DTdecreaseStressFromCigarettes(player, 0.05);
         DTdecreaseUnhappyness(player, 5);
         DTdecreaseBoredom(player, 5);
+        DTdecreaseAnger(player, 0.05);
     -- GIVE BOREDOM IF SEDENTARY IS PRESENT
     elseif player:HasTrait("Sedentary") then
-        DTincreaseBoredom(player, 7);
+        DTincreaseBoredom(player, 0, 7);
     end
     player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary + 10;
     if player:getModData().DTObtainLoseActiveSedentary > 70000 then

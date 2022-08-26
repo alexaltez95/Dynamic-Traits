@@ -558,8 +558,8 @@ G) Code improvements for Pills related traits (doesn't change how it works). Fil
 H) Code improvements for Fitness related traits (doesn't change how it works). File affected: DTexpandedActionsEffects.lua
 
 Not on steam yet:
-A) Moodles: File affected: DTnewMechanics.lua, DTPillsTrait.lua, DTRecipeCode.lua, DTMainFile.lua. Moodle API files alto added to the project. Thanks to everyone who did that API and Konijima for explaining it to me.
-   - New Moodle for the Overdose that has three levels. Lv2: > 25 and <= 50; Lv3: > 50 and <= 75; Lv4: > 75 and <= 100.
+A) Overdose Moodle: File affected: DTnewMechanics.lua, DTPillsTrait.lua, DTRecipeCode.lua, DTMainFile.lua. Moodle API files also added to the project. Thanks to everyone who did that API and Konijima for explaining it to me.
+   - New Moodle for the Overdose that has three levels. Lv2: > 50 and <= 70; Lv3: > 70 and <= 85; Lv4: > 85 and <= 100.
    - The poison from overdose is now given at Lv4 of the Moodle.
    - Moodle Lv2: increases stress in a chance of 1/7 and wetness in a chance of 1/7 every ten minutes.
    - Moodle Lv3: increases the fatigue in a chance of 1/5.
@@ -568,7 +568,25 @@ A) Moodles: File affected: DTnewMechanics.lua, DTPillsTrait.lua, DTRecipeCode.lu
    - Energy drinks overdose increased from 20 to 35.
    - Maximum energy drinks overdose increased from 40 to 70.
    - Tragos overdose increased from 8 to 12.
-   - The overdose decreases in 3.5 every hour.
+   - The overdose decreases in 4 every hour.
    - All this values from above are increased/decreased in 30% if Weak Stomach or Iron Gut are present.
-B) Bloodlust trait: File affected: DTstaticTraits.lua, DTmodifiers.lua, DTMainFile.lua
+B) Bloodlust trait: File affected: DTstaticTraits.lua, DTmodifiers.lua, DTMainFile.lua, DTMainCreationMethods.lua
    - Random sounds (mostly zombie noises, steps etc) will play if the player haven't killed zombies.
+   - Bloodlust trait is no longer pickable, it will only be obtained after Desensitized is obtained.
+   - The effects will now trigger EveryTenMinutes instead of EveryHour but will be lower and based on rolls.
+C) Increasing/decreasing stats functions: file affected: DTmodifiers.lua
+   - Added a check to the increase stress, unhappyness, boredom, anger, fatigue and endurance to not do it while the player is sleeping. This will affect across the entire mod.
+   - Added the DTincreaseAnger and DTdecreaseAnger functions.
+D) Anger moodle: File affected: DTexpandedActionsEffects.lua, DTstaticTraits.lua, DTByOtherConditions.lua, DTMain.lua
+   - Alcoholic will now also increase anger.
+   - Bloodlust will now also increase anger.
+   - Physically Active will now decrease Anger when doing excercise, chopping trees and fighting.
+   - Hitting zombies while being Angry will deal extra damage to the zombie based on the angryness.
+   - Hitting zombies while being Angry can reduce the weapon condition. If the condition is reduced because of this, then the angriness increases, if the weapon brokes while being angry the angriness increases even more.
+   - Pluviophile and Pluviophobia will now increase/decrease the Anger.
+   - Being angry will now increase the stress and unhappyness.
+   - Being drunk will also increas anger.
+E) Physically active trait: file affected: DTexpandedActionsEffects.lua
+   - Slighly reduced the decrease to Unhappyness, Stress, Boredom and Angry by swinging the weapon.
+F) Slighly change in the code for the Wetness by being Stress and Panicked. File affected: DTexpandedMoodleEffects.lua
+G) Fixed lua error when grabbing object. File affected: DTByMovingObjects.lua
