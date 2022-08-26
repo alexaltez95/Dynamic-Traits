@@ -44,9 +44,7 @@ function DTEveryOneMinuteMain()
             bloodlustTraitSounds(player);
         end
 
-        expandedPanicMoodle(player);
-        expandedStressMoodle(player);
-        expandedAngryMoodle(player);
+        expandedMoodlesCheckStats(player);
     end
 end
 Events.EveryOneMinute.Add(DTEveryOneMinuteMain);

@@ -145,24 +145,25 @@ function expandedSickMoodle(player)
     end
 end
 
--- ADDITIONAL EFFECTS TO PANIC MOODLE
-function expandedPanicMoodle(player)
-    --print("DT Logger: running expandedPanicMoodle function");
-    local currentPanic = player:getStats():getPanic();
-    DTincreaseWetness(player, ZombRand(20), currentPanic / 10);
-end
+function expandedMoodlesCheckStats(player)
+    --print("DT Logger: running expandedMoodlesCheckStats function");
 
--- ADDITIONAL EFFECTS TO STRESS MOODLE
-function expandedStressMoodle(player)
-    --print("DT Logger: running expandedStressMoodle function");
-    local currentStress = player:getStats():getStress();
-    DTincreaseWetness(player, ZombRand(20), currentStress * 10);
-end
-
--- ADDITIONAL EFFECTS TO ANGRY MOODLE 
-function expandedAngryMoodle(player)
-    --print("DT Logger: running expandedAngryMoodle function");
+    -- GETTING CURRENT STATS
+    local currentDrunkeness = player:getStats():getDrunkenness();
     local currentAnger = player:getStats():getAnger();
+    local currentPanic = player:getStats():getPanic();
+    local currentStress = player:getStats():getStress();
+    
+    -- INCREASING ANGRY WHEN BEING DRUNK
+    DTincreaseAnger(player, ZombRand(30), currentDrunkeness / 100);
+
+    -- INCREASING STRESS & UNHAPPYNESS WHEN BEING ANGRY
     DTincreaseStress(player, ZombRand(20), currentAnger / 10);
     DTincreaseUnhappyness(player, ZombRand(30), currentAnger * 10);
+
+    -- INCREASING WETNESS WHEN BEING PANICKED
+    DTincreaseWetness(player, ZombRand(20), currentPanic / 10);
+
+    -- INCREASING WETNESS WHEN BEING STRESSED
+    DTincreaseWetness(player, ZombRand(20), currentStress * 10);
 end
