@@ -40,6 +40,9 @@ function ISTakePillAction:perform()
 	else
 		player:getModData().DTOverdose = player:getModData().DTOverdose + 12;
 	end
+    if player:getModData().DTOverdose > 100 then
+		player:getModData().DTOverdose = 100;
+	end
     --print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
 end
 
