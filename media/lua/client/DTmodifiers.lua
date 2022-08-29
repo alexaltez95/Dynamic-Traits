@@ -302,6 +302,10 @@ function DTincreaseAnger(player, chance, anger)
         if not player:isAsleep() then
             --print("DT Logger: player is not sleeping, increasing anger");
             local currentAnger = player:getStats():getAnger();
+            -- If the books set for Anger is all read, the Anger gained is reduced in 30%.
+            if player:getModData().DTangerIntelligence == true then
+                anger = anger * 0.7;
+            end
             player:getStats():setAnger(currentAnger + anger);
             if player:getStats():getAnger() > 1 then
                 player:getStats():setAnger(1);
