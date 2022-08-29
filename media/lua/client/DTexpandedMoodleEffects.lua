@@ -162,8 +162,8 @@ function expandedMoodlesCheckStats(player)
     DTincreaseUnhappyness(player, ZombRand(30), currentAnger * 10);
 
     -- INCREASING WETNESS WHEN BEING PANICKED
-    DTincreaseWetness(player, ZombRand(20), currentPanic / 10);
+    DTincreaseWetness(player, ZombRand(30), currentPanic / 10);
 
     -- INCREASING WETNESS WHEN BEING STRESSED
-    DTincreaseWetness(player, ZombRand(20), currentStress * 10);
+    DTincreaseWetness(player, ZombRand(30), currentStress * 10);
 end
