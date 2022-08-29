@@ -557,7 +557,7 @@ F) Traits by moving objects: File affected: DTByOtherConditions.lua, new file: D
 G) Code improvements for Pills related traits (doesn't change how it works). File affected: DTByOtherConditions.lua, new file: DTPillsTraits.lua
 H) Code improvements for Fitness related traits (doesn't change how it works). File affected: DTexpandedActionsEffects.lua
 
-Not on steam yet:
+On Steam, Update 26 Aug 2022:
 A) Overdose Moodle: File affected: DTnewMechanics.lua, DTPillsTrait.lua, DTRecipeCode.lua, DTMainFile.lua. Moodle API files also added to the project. Thanks to everyone who did that API and Konijima for explaining it to me.
    - New Moodle for the Overdose that has three levels. Lv2: > 50 and <= 70; Lv3: > 70 and <= 85; Lv4: > 85 and <= 100.
    - The poison from overdose is now given at Lv4 of the Moodle.
@@ -590,3 +590,8 @@ E) Physically active trait: file affected: DTexpandedActionsEffects.lua
    - Slighly reduced the decrease to Unhappyness, Stress, Boredom and Angry by swinging the weapon.
 F) Slighly change in the code for the Wetness by being Stress and Panicked. File affected: DTexpandedMoodleEffects.lua
 G) Fixed lua error when grabbing object. File affected: DTByMovingObjects.lua
+
+On Steam, Update 29 Aug 2022:
+A) English translation file for Moodles
+B) Minor check to prevent overdose value to reach more than 100. File affected: DTPillsTrait.lua
+C) Slighly decreased the wetness by stress and panic. File affected: DTexpandedMoodleEffects.lua
