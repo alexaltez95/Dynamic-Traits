@@ -16,6 +16,11 @@ function emotionalIntelligenceRecipes(player)
     playerRecipes:contains("Boredom management volume 4") and playerRecipes:contains("Boredom management volume 5") then
         player:getModData().DTboredomIntelligence = true;
     end
+    if player:getModData().DTangerIntelligence == false and playerRecipes:contains("Anger management volume 1") and 
+    playerRecipes:contains("Anger management volume 2") and playerRecipes:contains("Anger management volume 3") and 
+    playerRecipes:contains("Anger management volume 4") and playerRecipes:contains("Anger management volume 5") then
+        player:getModData().DTangerIntelligence = true;
+    end
 end
 
 -- BLOODLUST TRAIT
@@ -31,7 +36,7 @@ function bloodlustTraitEffects(player)
     --print("DT Logger: running bloodlustTraitEffects function");
     -- CHECKS IF THE PLAYER READ ALL THE BOOKS TO LEARN HOW TO CONTROL THE EMOTIONS
     if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and 
-    player:getModData().DTboredomIntelligence == true then
+    player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
         -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
         if player:getModData().DTtimesinceLastKill > 72 then
             --print("DT Logger: All the books were read");
@@ -73,7 +78,7 @@ function bloodlustTraitSounds(player)
         "PZ_Female_zombie_09","PZ_FemaleZombieEating","fzombierand1","fzombierand2","fzombierand3","fzombierand4","fzombierand5","fzombierand6",
         "fzombierand7","fzombierand8","fzombierand9"};
         if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and 
-        player:getModData().DTboredomIntelligence == true then
+        player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
             -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE PLAYER WILL START TO HEAR RANDOM SOUNDS
             if player:getModData().DTtimesinceLastKill > 72 then
                 DTPlaySound(player, ZombRand(60), randomSoundToPlay[ZombRand(1,63)]);

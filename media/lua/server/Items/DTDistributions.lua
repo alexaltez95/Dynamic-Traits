@@ -464,3 +464,158 @@ table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, 0.01);
 
 table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, "dtitems.DTBoredomBook5");
 table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, 0.001);
+
+-- Anger book 1
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, "dtitems.DTAngerBook1");
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, 0.001);
+
+-- Anger book 2
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, "dtitems.DTAngerBook2");
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, 0.001);
+
+-- Anger book 3
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, "dtitems.DTAngerBook3");
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, 0.001);
+
+-- Anger book 4
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, "dtitems.DTAngerBook4");
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, 0.001);
+
+-- Anger book 5
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["BookstoreMisc"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["LibraryBooks"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelf"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["LivingRoomShelfNoTapes"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTable"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["LivingRoomSideTableNoRemote"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["MagazineRackMixed"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["PostOfficeMagazines"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["ShelfGeneric"].items, 0.01);
+
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, "dtitems.DTAngerBook5");
+table.insert(ProceduralDistributions["list"]["BookstoreBooks"].items, 0.001);
