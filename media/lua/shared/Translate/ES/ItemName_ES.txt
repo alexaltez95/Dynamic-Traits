@@ -14,4 +14,9 @@ ItemName_ES = {
 	ItemName_dtitems.DTBoredomBook3 = "Inteligencia emocional: Aburrimiento. Vol 3",
 	ItemName_dtitems.DTBoredomBook4 = "Inteligencia emocional: Aburrimiento. Vol 4",
 	ItemName_dtitems.DTBoredomBook5 = "Inteligencia emocional: Aburrimiento. Vol 5",
+	ItemName_dtitems.DTAngerBook1 = "Inteligencia emocional: Enojo. Vol 1",
+	ItemName_dtitems.DTAngerBook2 = "Inteligencia emocional: Enojo. Vol 2",
+	ItemName_dtitems.DTAngerBook3 = "Inteligencia emocional: Enojo. Vol 3",
+	ItemName_dtitems.DTAngerBook4 = "Inteligencia emocional: Enojo. Vol 4",
+	ItemName_dtitems.DTAngerBook5 = "Inteligencia emocional: Enojo. Vol 5",
 }
