@@ -14,4 +14,9 @@ Recipes_ES = {
 	Recipe_Boredom_management_volume_3 = "Manejo del aburrimiento volumen 3",
 	Recipe_Boredom_management_volume_4 = "Manejo del aburrimiento volumen 4",
 	Recipe_Boredom_management_volume_5 = "Manejo del aburrimiento volumen 5",
+	Recipe_Anger_management_volume_1 = "Manejo del enojo volumen 1",
+	Recipe_Anger_management_volume_2 = "Manejo del enojo volumen 2",
+	Recipe_Anger_management_volume_3 = "Manejo del enojo volumen 3",
+	Recipe_Anger_management_volume_4 = "Manejo del enojo volumen 4",
+	Recipe_Anger_management_volume_5 = "Manejo del enojo volumen 5",
 }

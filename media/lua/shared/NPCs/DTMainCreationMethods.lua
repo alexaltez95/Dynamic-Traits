@@ -1063,6 +1063,9 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     if player:getModData().DTboredomIntelligence == nil then
         player:getModData().DTboredomIntelligence = false;
     end
+    if player:getModData().DTangerIntelligence == nil then
+        player:getModData().DTangerIntelligence = false;
+    end
     if player:getModData().DTPlantsKnowledge == nil then
         player:getModData().DTPlantsKnowledge = 0;
     end
@@ -1338,6 +1341,9 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         end
         if player:getModData().DTboredomIntelligence == nil then
             player:getModData().DTboredomIntelligence = false;
+        end
+        if player:getModData().DTangerIntelligence == nil then
+            player:getModData().DTangerIntelligence = false;
         end
         if player:getModData().DTPlantsKnowledge == nil then
             player:getModData().DTPlantsKnowledge = 0;

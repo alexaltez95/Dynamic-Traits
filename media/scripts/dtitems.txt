@@ -194,4 +194,69 @@ module dtitems
         WorldStaticModel = dtitems.DTBoredomBookGround5,
         ReplaceOnUse    =   dtitems.DTBoredomBook5,
     }
+
+    item DTAngerBook1
+    {
+        DisplayCategory = SkillBook,
+        Weight	=	0.1,
+        Type	=	Literature,
+        DisplayName	=	Emotional intelligence: Anger. Vol 1,
+        Icon	=	AngerBook,
+        TeachedRecipes  =   Anger management volume 1,
+        StaticModel = dtitems.DTAngerBookStatic1,
+        WorldStaticModel = dtitems.DTAngerBookGround1,
+        ReplaceOnUse    =   dtitems.DTAngerBook1,
+    }
+
+    item DTAngerBook2
+    {
+        DisplayCategory = SkillBook,
+        Weight	=	0.1,
+        Type	=	Literature,
+        DisplayName	=	Emotional intelligence: Anger. Vol 2,
+        Icon	=	AngerBook,
+        TeachedRecipes  =   Anger management volume 2,
+        StaticModel = dtitems.DTAngerBookStatic2,
+        WorldStaticModel = dtitems.DTAngerBookGround2,
+        ReplaceOnUse    =   dtitems.DTAngerBook2,
+    }
+
+    item DTAngerBook3
+    {
+        DisplayCategory = SkillBook,
+        Weight	=	0.1,
+        Type	=	Literature,
+        DisplayName	=	Emotional intelligence: Anger. Vol 3,
+        Icon	=	AngerBook,
+        TeachedRecipes  =   Anger management volume 3,
+        StaticModel = dtitems.DTAngerBookStatic3,
+        WorldStaticModel = dtitems.DTAngerBookGround3,
+        ReplaceOnUse    =   dtitems.DTAngerBook3,
+    }
+
+    item DTAngerBook4
+    {
+        DisplayCategory = SkillBook,
+        Weight	=	0.1,
+        Type	=	Literature,
+        DisplayName	=	Emotional intelligence: Anger. Vol 4,
+        Icon	=	AngerBook,
+        TeachedRecipes  =   Anger management volume 4,
+        StaticModel = dtitems.DTAngerBookStatic4,
+        WorldStaticModel = dtitems.DTAngerBookGround4,
+        ReplaceOnUse    =   dtitems.DTAngerBook4,
+    }
+
+    item DTAngerBook5
+    {
+        DisplayCategory = SkillBook,
+        Weight	=	0.1,
+        Type	=	Literature,
+        DisplayName	=	Emotional intelligence: Anger. Vol 5,
+        Icon	=	AngerBook,
+        TeachedRecipes  =   Anger management volume 5,
+        StaticModel = dtitems.DTAngerBookStatic5,
+        WorldStaticModel = dtitems.DTAngerBookGround5,
+        ReplaceOnUse    =   dtitems.DTAngerBook5,
+    }
 }

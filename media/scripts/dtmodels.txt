@@ -2,7 +2,7 @@ module dtitems
 {
     model DTStressBookStatic1
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTStressBook1,
         scale = 1,
     }
@@ -16,7 +16,7 @@ module dtitems
 
     model DTStressBookStatic2
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTStressBook2,
         scale = 1,
     }
@@ -30,7 +30,7 @@ module dtitems
 
     model DTStressBookStatic3
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTStressBook3,
         scale = 1,
     }
@@ -44,7 +44,7 @@ module dtitems
 
     model DTStressBookStatic4
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTStressBook4,
         scale = 1,
     }
@@ -58,7 +58,7 @@ module dtitems
 
     model DTStressBookStatic5
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTStressBook5,
         scale = 1,
     }
@@ -72,7 +72,7 @@ module dtitems
 
     model DTUnhappynessBookStatic1
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTUnhappynessBook1,
         scale = 1,
     }
@@ -86,7 +86,7 @@ module dtitems
 
     model DTUnhappynessBookStatic2
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTUnhappynessBook2,
         scale = 1,
     }
@@ -100,7 +100,7 @@ module dtitems
 
     model DTUnhappynessBookStatic3
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTUnhappynessBook3,
         scale = 1,
     }
@@ -114,7 +114,7 @@ module dtitems
 
     model DTUnhappynessBookStatic4
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTUnhappynessBook4,
         scale = 1,
     }
@@ -128,7 +128,7 @@ module dtitems
 
     model DTUnhappynessBookStatic5
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTUnhappynessBook5,
         scale = 1,
     }
@@ -142,7 +142,7 @@ module dtitems
 
     model DTBoredomBookStatic1
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTBoredomBook1,
         scale = 1,
     }
@@ -156,7 +156,7 @@ module dtitems
 
     model DTBoredomBookStatic2
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTBoredomBook2,
         scale = 1,
     }
@@ -170,7 +170,7 @@ module dtitems
 
     model DTBoredomBookStatic3
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTBoredomBook3,
         scale = 1,
     }
@@ -184,7 +184,7 @@ module dtitems
 
     model DTBoredomBookStatic4
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTBoredomBook4,
         scale = 1,
     }
@@ -198,7 +198,7 @@ module dtitems
 
     model DTBoredomBookStatic5
     {
-        mesh = DTStressBook,
+        mesh = DTBook,
         texture = DTBoredomBook5,
         scale = 1,
     }
@@ -207,6 +207,76 @@ module dtitems
     {
         mesh = WorldItems/BookClosed,
         texture = DTBoredomBook5,
+        scale = 0.4,
+    }
+
+    model DTAngerBookStatic1
+    {
+        mesh = DTBook,
+        texture = DTAngerBook1,
+        scale = 1,
+    }
+
+    model DTAngerBookGround1
+    {
+        mesh = WorldItems/BookClosed,
+        texture = DTAngerBook1,
+        scale = 0.4,
+    }
+
+    model DTAngerBookStatic2
+    {
+        mesh = DTBook,
+        texture = DTAngerBook2,
+        scale = 1,
+    }
+
+    model DTAngerBookGround2
+    {
+        mesh = WorldItems/BookClosed,
+        texture = DTAngerBook2,
+        scale = 0.4,
+    }
+
+    model DTAngerBookStatic3
+    {
+        mesh = DTBook,
+        texture = DTAngerBook3,
+        scale = 1,
+    }
+
+    model DTAngerBookGround3
+    {
+        mesh = WorldItems/BookClosed,
+        texture = DTAngerBook3,
+        scale = 0.4,
+    }
+
+    model DTAngerBookStatic4
+    {
+        mesh = DTBook,
+        texture = DTAngerBook4,
+        scale = 1,
+    }
+
+    model DTAngerBookGround4
+    {
+        mesh = WorldItems/BookClosed,
+        texture = DTAngerBook4,
+        scale = 0.4,
+    }
+
+    model DTAngerBookStatic5
+    {
+        mesh = DTBook,
+        texture = DTAngerBook5,
+        scale = 1,
+    }
+
+    model DTAngerBookGround5
+    {
+        mesh = WorldItems/BookClosed,
+        texture = DTAngerBook5,
         scale = 0.4,
     }
 }
