@@ -167,3 +167,40 @@ function expandedMoodlesCheckStats(player)
     -- INCREASING WETNESS WHEN BEING STRESSED
     DTincreaseWetness(player, ZombRand(30), currentStress * 10);
 end
+
+function enableVignetteEffectWhenTired(player)
+    print("DT Logger: running enableVignetteEffectWhenTired function");
+    --local player = getPlayer();
+    local playerNum = player:getPlayerNum();
+    local vignette = getSearchMode():getSearchModeForPlayer(playerNum);
+    --local currentFatigue = player:getStats():getFatigue();
+    if player:getMoodles():getMoodleLevel(MoodleType.Tired) > 0 then
+        print("Enabling vignette");
+        getSearchMode():setEnabled(playerNum, true);
+        vignette:getBlur():setTargets(0.5, 0.5);
+        vignette:getDesat():setTargets(0.85, 0.85);
+        vignette:getRadius():setTargets(10,  10);
+        vignette:getDarkness():setTargets(1, 1);
+    else
+        print("Vignette disabled");
+        getSearchMode():setEnabled(playerNum, false);
+        --[[ Events.EveryOneMinute.Remove(enableVignetteEffectWhenTired);
+        Events.EveryOneMinute.Add(disableVignetteEffectWhenTired); ]]
+        Events.OnPlayerUpdate.Remove(enableVignetteEffectWhenTired);
+        Events.OnPlayerUpdate.Add(disableVignetteEffectWhenTired);
+    end
+end
+
+function disableVignetteEffectWhenTired(player)
+    print("DT Logger: running disableVignetteEffectWhenTired function");
+    --local player = getPlayer();
+    --local playerNum = player:getPlayerNum();
+    --local currentFatigue = player:getStats():getFatigue();
+    if player:getMoodles():getMoodleLevel(MoodleType.Tired) > 0 then
+        --[[ Events.EveryOneMinute.Remove(disableVignetteEffectWhenTired);
+        Events.EveryOneMinute.Add(enableVignetteEffectWhenTired); ]]
+        Events.OnPlayerUpdate.Remove(disableVignetteEffectWhenTired);
+        Events.OnPlayerUpdate.Add(enableVignetteEffectWhenTired);
+    end        
+end
+Events.OnPlayerUpdate.Add(disableVignetteEffectWhenTired)
