@@ -173,19 +173,20 @@ function enableVignetteEffectWhenTired(player)
     --local player = getPlayer();
     local playerNum = player:getPlayerNum();
     local vignette = getSearchMode():getSearchModeForPlayer(playerNum);
-    --local currentFatigue = player:getStats():getFatigue();
     if player:getMoodles():getMoodleLevel(MoodleType.Tired) > 0 then
+        local currentFatigue = player:getStats():getFatigue();
+        local currentPanic = player:getStats():getPanic();
         print("Enabling vignette");
         getSearchMode():setEnabled(playerNum, true);
-        vignette:getBlur():setTargets(0.5, 0.5);
-        vignette:getDesat():setTargets(0.85, 0.85);
-        vignette:getRadius():setTargets(10,  10);
-        vignette:getDarkness():setTargets(1, 1);
+        vignette:getBlur():setTargets(0.7, 0.7);
+        vignette:getDesat():setTargets(0.5, 0.5);
+        local baseRadius = 25 - (25 * currentFatigue) - ZombRand(1, 7) + (currentPanic / 10) + 10;
+        print("baseRadius: " .. baseRadius);
+        vignette:getRadius():setTargets(baseRadius,  baseRadius);
+        vignette:getDarkness():setTargets(currentFatigue - 0.2, currentFatigue - 0.2);
     else
         print("Vignette disabled");
         getSearchMode():setEnabled(playerNum, false);
-        --[[ Events.EveryOneMinute.Remove(enableVignetteEffectWhenTired);
-        Events.EveryOneMinute.Add(disableVignetteEffectWhenTired); ]]
         Events.OnPlayerUpdate.Remove(enableVignetteEffectWhenTired);
         Events.OnPlayerUpdate.Add(disableVignetteEffectWhenTired);
     end
@@ -193,12 +194,7 @@ end
 
 function disableVignetteEffectWhenTired(player)
     print("DT Logger: running disableVignetteEffectWhenTired function");
-    --local player = getPlayer();
-    --local playerNum = player:getPlayerNum();
-    --local currentFatigue = player:getStats():getFatigue();
     if player:getMoodles():getMoodleLevel(MoodleType.Tired) > 0 then
-        --[[ Events.EveryOneMinute.Remove(disableVignetteEffectWhenTired);
-        Events.EveryOneMinute.Add(enableVignetteEffectWhenTired); ]]
         Events.OnPlayerUpdate.Remove(disableVignetteEffectWhenTired);
         Events.OnPlayerUpdate.Add(enableVignetteEffectWhenTired);
     end        
