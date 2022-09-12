@@ -167,3 +167,5 @@ function expandedMoodlesCheckStats(player)
     -- INCREASING WETNESS WHEN BEING STRESSED
     DTincreaseWetness(player, ZombRand(30), currentStress * 10);
 end
+
+
