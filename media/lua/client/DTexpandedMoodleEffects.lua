@@ -166,6 +166,22 @@ function expandedMoodlesCheckStats(player)
 
     -- INCREASING WETNESS WHEN BEING STRESSED
     DTincreaseWetness(player, ZombRand(30), currentStress * 10);
+
+    -- PASSING OUT MECHANIC
+    if player:getMoodles():getMoodleLevel(MoodleType.Tired) == 4 and player:getMoodles():getMoodleLevel(MoodleType.Panic) == 0 and not player:isAsleep() then
+        if (ZombRand(2)) == 0 then
+            player:getModData().DTpassingOut = player:getModData().DTpassingOut + ZombRand(3) + (DTluckyUnluckyModifier(player, 3) * -1);
+        end
+        print("player:getModData().DTpassingOut: " .. player:getModData().DTpassingOut);
+        if player:getModData().DTpassingOut >= 100 then
+            print("Forcing the player to sleep");
+            ISWorldObjectContextMenu.onSleepWalkToComplete(player:getPlayerNum(), nil)
+            player:getModData().DTpassingOut = 0;
+        end
+    else
+        player:getModData().DTpassingOut = player:getModData().DTpassingOut - ZombRand(3);
+        if player:getModData().DTpassingOut < 0 then
+            player:getModData().DTpassingOut = 0;
+        end
+    end
 end
-
-
