@@ -170,16 +170,17 @@ function expandedMoodlesCheckStats(player)
     -- PASSING OUT MECHANIC
     if player:getMoodles():getMoodleLevel(MoodleType.Tired) == 4 and player:getMoodles():getMoodleLevel(MoodleType.Panic) == 0 and not player:isAsleep() then
         if (ZombRand(2)) == 0 then
-            player:getModData().DTpassingOut = player:getModData().DTpassingOut + ZombRand(3) + (DTluckyUnluckyModifier(player, 3) * -1);
+            player:getModData().DTpassingOut = player:getModData().DTpassingOut + ZombRand(3) + (DTluckyUnluckyModifier(player, 3) * -1) + 1;
         end
         print("player:getModData().DTpassingOut: " .. player:getModData().DTpassingOut);
-        if player:getModData().DTpassingOut >= 100 then
+        if player:getModData().DTpassingOut >= 150 then
             print("Forcing the player to sleep");
             ISWorldObjectContextMenu.onSleepWalkToComplete(player:getPlayerNum(), nil)
             player:getModData().DTpassingOut = 0;
         end
     else
-        player:getModData().DTpassingOut = player:getModData().DTpassingOut - ZombRand(3);
+        print("player:getModData().DTpassingOut: " .. player:getModData().DTpassingOut);
+        player:getModData().DTpassingOut = player:getModData().DTpassingOut - 1 - player:getMoodles():getMoodleLevel(MoodleType.Panic);
         if player:getModData().DTpassingOut < 0 then
             player:getModData().DTpassingOut = 0;
         end
