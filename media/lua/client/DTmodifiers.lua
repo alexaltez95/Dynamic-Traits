@@ -4,7 +4,11 @@ function DTincreasePoison(player, chance, poison)
     --print("DT Logger: running DTincreasePoison function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
-        player:playEmote("dtpoisonvomit");
+        if ZombRand(2) == 0 then
+            player:playEmote("dtpoisonvomit");
+        else
+            player:playEmote("dtsmellgag");
+        end
         if player:HasTrait("WeakStomach") then
             player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.3));
         elseif player:HasTrait("WeakStomach") and player:HasTrait("ProneToIllness") then
@@ -36,7 +40,11 @@ function DTincreasePoisonByWounds(player, chance, poison)
     --print("DT Logger: running DTincreasePoisonByWounds function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
-        player:playEmote("dtpoisonvomit");
+        if ZombRand(2) == 0 then
+            player:playEmote("dtpoisonvomit");
+        else
+            player:playEmote("dtsmellgag");
+        end
         if player:HasTrait("Thinskinned") then
             player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.2));
         elseif player:HasTrait("Thinskinned") and player:HasTrait("ProneToIllness") then

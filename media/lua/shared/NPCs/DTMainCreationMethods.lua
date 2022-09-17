@@ -1069,6 +1069,14 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     if player:getModData().DTPlantsKnowledge == nil then
         player:getModData().DTPlantsKnowledge = 0;
     end
+    -- INITIALIZATION FOR ALLERY 
+    if player:getModData().DTLGAllergy == nil then
+        player:getModData().DTLGAllergy = 0;
+    end
+    -- INITIALIZATION FOR PASSING OUT
+    if player:getModData().DTpassingOut == nil then
+        player:getModData().DTpassingOut = 0;
+    end
 end
 
 ----------------------------------------------------
@@ -1347,6 +1355,14 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         end
         if player:getModData().DTPlantsKnowledge == nil then
             player:getModData().DTPlantsKnowledge = 0;
+        end
+        -- INITIALIZATION FOR ALLERY 
+        if player:getModData().DTLGAllergy == nil then
+            player:getModData().DTLGAllergy = 0;
+        end
+        -- INITIALIZATION FOR PASSING OUT
+        if player:getModData().DTpassingOut == nil then
+            player:getModData().DTpassingOut = 0;
         end
     end
 end

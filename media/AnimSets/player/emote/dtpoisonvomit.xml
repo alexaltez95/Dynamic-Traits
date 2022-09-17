@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<animNode x_extends="default.xml">
+<animNode x_extends="dtdefault.xml">
 	<m_Name>dtpoisonvomit</m_Name>
 	<m_AnimName>Bob_EmoteVomit</m_AnimName>
 	<m_Conditions>
