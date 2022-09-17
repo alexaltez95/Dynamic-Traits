@@ -46,6 +46,20 @@ function ISTakePillAction:perform()
     --print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
 end
 
+function checkReduceInfectionPower(player)
+    print("DT Logger: running checkReduceInfectionPower function");
+    if player:getReduceInfectionPower() > 0 then
+        if player:HasTrait("PillsAllergy") then
+            if ZombRand(10) == 0 then
+                player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + (player:getReduceInfectionPower() / 2) / 2;
+                if player:getModData().DTLGAllergy > 100 then
+                    player:getModData().DTLGAllergy = 100
+                end
+            end
+        end
+    end
+end
+
 function nervousWreckTrait(player)
     --print("DT Logger: running nervousWreckTrait function");
     player:getModData().DTPillsBeta = player:getModData().DTPillsBeta + 1;

@@ -212,3 +212,47 @@ function increaseBodyWetnessByItemWetness(player)
     end
     DTincreaseWetness(player, 0, wetnessByClothes / 100);
 end
+
+-- ALLERGY FUNCTIONS
+DTAllergy = {}
+
+DTAllergy.allergyDecrease = function(player)
+	print("DT Logger: running allergyDecrease function")
+	if ZombRand(2) == 0 then
+		player:getModData().DTLGAllergy = player:getModData().DTLGAllergy - 1
+		if player:getModData().DTLGAllergy < 0 then
+			player:getModData().DTLGAllergy = 0;
+		end
+	end
+	print("player:getModData().DTLGAllergy: " .. player:getModData().DTLGAllergy);
+end
+
+DTAllergy.allergyMoodleLv1 = function(player)
+	print("DT Logger: running allergyMoodleLv1 function");
+	if player:getModData().DTLGAllergy > 20 then
+		
+	end
+end
+
+DTAllergy.allergyMoodleLv2 = function(player)
+	print("DT Logger: running allergyMoodleLv2 function");
+	if player:getModData().DTLGAllergy > 40 then
+		
+	end
+end
+
+DTAllergy.allergyMoodleLv3 = function(player)
+	print("DT Logger: running allergyMoodleLv3 function");
+	if player:getModData().DTLGAllergy > 60 then
+		
+	end
+end
+
+DTAllergy.allergyMoodleLv4 = function(player)
+	print("DT Logger: running allergyMoodleLv4 function");
+	if player:getModData().DTLGAllergy > 80 then
+		DTincreaseFatigue(player, ZombRand(10), 0.07);
+		DTdecreaseEndurance(player, ZombRand(10), 0.07);
+		DTdecreaseBodyPartHealth(player, 0, 3);
+	end
+end

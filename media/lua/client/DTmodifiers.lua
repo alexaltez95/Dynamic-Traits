@@ -331,3 +331,17 @@ function DTdecreaseAnger(player, anger)
         player:getStats():setAnger(0);
     end
 end
+
+function DTdecreaseBodyPartHealth(player, chance, health)
+    print("DT Logger: running DTdecreaseBodyPartHealth function");
+    print("DT Logger: chance: " .. chance);
+    print("DT Logger: health: " .. health);
+    if chance == 0 then
+        local allBodyPart = {"Head", "Neck", "Hand_L", "Hand_R", "ForeArm_L", "ForeArm_R", "UpperArm_L", "UpperArm_R", "Torso_Lower", "Torso_Upper", "Groin", "UpperLeg_L", "UpperLeg_R", "LowerLeg_L", "LowerLeg_R", "Foot_L", "Foot_R"};
+	    local randNumber = ZombRand(1, 18);
+	    local bodyPart = BodyPartType.FromString(allBodyPart[randNumber]);
+	    local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPart);
+        local currentHealth = playerBodyPart:getHealth();
+        playerBodyPart:SetHealth(currentHealth - health);
+    end
+end

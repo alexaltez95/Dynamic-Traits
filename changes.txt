@@ -606,3 +606,9 @@ Not on Steam yet:
 A) XP Multiplier by exercises regularity: file affected: DTnewMechanics.lua
    - The XP Multiplier continues as always being given only when the regularity is maxed (value 100).
    - The XP Multiplier will now be removed when reaching regularity under 99.7 (it takes about 50 in-game hours). This will allow to be a little more free when doing the exercises and not be tied to do it at the exact same hour every day.
+B) Pass Out: File affected: DTexpandedMoodleEffects.lua
+   - Being much time with the Tired Moodle in Lv4 can will make the player to pass out.
+   - While being panicked the player won't pass out and also the time to pass out will increase.
+   - While walking, running or sprinting the player won't pass out.
+   - The player can pass out while driving. (The vehicle won't stop, so be carefully to not force stop it against a wall).
+C) Allergy Moodle

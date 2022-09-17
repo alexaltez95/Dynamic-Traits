@@ -212,6 +212,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     local herbalist2 = TraitFactory.addTrait("Herbalist2", getText("UI_trait_Herbalist"), 0, getText("UI_trait_HerbalistDesc"), true);
     herbalist2:getFreeRecipes():add("Herbalist");
     TraitFactory.addTrait("Dextrous2", getText("UI_trait_Dexterous"), 0, getText("UI_trait_DexterousDesc"), true);
+    TraitFactory.addTrait("PillsAllergy", getText("UI_trait_PillsAllergy"), -6, getText("UI_trait_PillsAllergyDesc"), false);
 
     -- NEW TRAITS FROM MORE SIMPLE TRAITS
     if not getActivatedMods():contains("MoreSimpleTraits") then
