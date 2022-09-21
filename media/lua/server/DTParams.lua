@@ -26,3 +26,13 @@ local beerCan = ScriptManager.instance:getItem("Base.BeerCan");
 if beerCan then
 	beerCan:DoParam("OnEat = OnEat_Alcohol");
 end
+
+--[[ local salad = ScriptManager.instance:getItem("farming.Salad");
+if salad then
+	salad:DoParam("OnEat = OnEat_Salad")
+end
+
+local fruitSalad = ScriptManager.instance:getItem("Base.FruitSalad");
+if fruitSalad then
+	fruitSalad:DoParam("OnEat = OnEat_FruitSalad")
+end ]]
