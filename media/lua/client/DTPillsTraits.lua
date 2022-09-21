@@ -43,18 +43,23 @@ function ISTakePillAction:perform()
     if player:getModData().DTOverdose > 100 then
 		player:getModData().DTOverdose = 100;
 	end
+    if player:HasTrait("PillsAllergy") then
+        player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + 40;
+        if player:getModData().DTLGAllergy > 100 then
+            player:getModData().DTLGAllergy = 100;
+        end
+    end
     --print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
+    --print("DT Logger: DTLGAllergy value is " .. player:getModData().DTLGAllergy);
 end
 
 function checkReduceInfectionPower(player)
-    print("DT Logger: running checkReduceInfectionPower function");
-    if player:getReduceInfectionPower() > 0 then
-        if player:HasTrait("PillsAllergy") then
-            if ZombRand(10) == 0 then
-                player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + (player:getReduceInfectionPower() / 2) / 2;
-                if player:getModData().DTLGAllergy > 100 then
-                    player:getModData().DTLGAllergy = 100
-                end
+    --print("DT Logger: running checkReduceInfectionPower function");
+    if player:getReduceInfectionPower() > 0 and player:HasTrait("PillsAllergy") then
+        if ZombRand(9) == 0 then
+            player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + (player:getReduceInfectionPower() / 4);
+            if player:getModData().DTLGAllergy > 100 then
+                player:getModData().DTLGAllergy = 100
             end
         end
     end

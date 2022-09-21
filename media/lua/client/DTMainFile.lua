@@ -47,6 +47,9 @@ function DTEveryOneMinuteMain()
         expandedMoodlesCheckStats(player);
         checkReduceInfectionPower(player);
         DTAllergy.allergyDecrease(player);
+        DTAllergy.allergyMoodleLv1(player);
+        DTAllergy.allergyMoodleLv2(player);
+        DTAllergy.allergyMoodleLv3(player);
         DTAllergy.allergyMoodleLv4(player);
         
     end
@@ -77,10 +80,6 @@ function DTEveryTenMinutesMain()
         DTOverdose.overdoseMoodleLv2(player);
         DTOverdose.overdoseMoodleLv3(player);
         DTOverdose.overdoseMoodleLv4(player);
-
-        DTAllergy.allergyMoodleLv1(player);
-        DTAllergy.allergyMoodleLv2(player);
-        DTAllergy.allergyMoodleLv3(player);
 
         if player:HasTrait("Smoker") then
             smokerCough(player);
