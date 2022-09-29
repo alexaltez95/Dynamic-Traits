@@ -216,15 +216,38 @@ end
 -- ALLERGY FUNCTIONS
 DTAllergy = {}
 
+DTAllergy.allergyIncrease = function(player, allergy)
+	print("DT Logger: running allergyIncrease function")
+	print("allergy: " .. allergy)
+	if player:HasTrait("ProneToIllness") then
+		allergy = allergy * 1.3;
+	elseif player:HasTrait("Resilient") then
+		allergy = allergy * 0.7;
+	end
+	print("allergy: " .. allergy)
+	player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + allergy;
+    if player:getModData().DTLGAllergy > 100 then
+        player:getModData().DTLGAllergy = 100;
+    end
+end
+
 DTAllergy.allergyDecrease = function(player)
-	--print("DT Logger: running allergyDecrease function")
+	print("DT Logger: running allergyDecrease function")
 	if ZombRand(5) == 0 then
-		player:getModData().DTLGAllergy = player:getModData().DTLGAllergy - ZombRand(3)
+		local decrease = ZombRand(5);
+		print("decrease: " .. decrease)
+		if player:HasTrait("FastHealer") then
+			decrease = decrease * 1.3;
+		elseif player:HasTrait("SlowHealer") then
+			decrease = decrease * 0.7;
+		end
+		print("decrease: " .. decrease)
+		player:getModData().DTLGAllergy = player:getModData().DTLGAllergy - decrease;
 		if player:getModData().DTLGAllergy < 0 then
 			player:getModData().DTLGAllergy = 0;
 		end
 	end
-	--print("player:getModData().DTLGAllergy: " .. player:getModData().DTLGAllergy);
+	print("player:getModData().DTLGAllergy: " .. player:getModData().DTLGAllergy);
 end
 
 DTAllergy.allergyMoodleLv1 = function(player)

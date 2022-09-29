@@ -44,10 +44,7 @@ function ISTakePillAction:perform()
 		player:getModData().DTOverdose = 100;
 	end
     if player:HasTrait("PillsAllergy") then
-        player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + 40;
-        if player:getModData().DTLGAllergy > 100 then
-            player:getModData().DTLGAllergy = 100;
-        end
+        DTAllergy.allergyIncrease(player, 40);
     end
     --print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
     --print("DT Logger: DTLGAllergy value is " .. player:getModData().DTLGAllergy);
