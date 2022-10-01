@@ -356,6 +356,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
 
     -- "PhysicallyActive" && "PhysicallyActive2" EXCLUSION.
     TraitFactory.setMutualExclusive("PhysicallyActive", "PhysicallyActive2");
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Obese");
 
     -- "Desensitized" && "Pacifist" EXCLUSION.
     TraitFactory.setMutualExclusive("Desensitized", "Pacifist");
