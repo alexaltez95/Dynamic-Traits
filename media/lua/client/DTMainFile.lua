@@ -45,6 +45,13 @@ function DTEveryOneMinuteMain()
         end
 
         expandedMoodlesCheckStats(player);
+        checkReduceInfectionPower(player);
+        DTAllergy.allergyDecrease(player);
+        DTAllergy.allergyMoodleLv1(player);
+        DTAllergy.allergyMoodleLv2(player);
+        DTAllergy.allergyMoodleLv3(player);
+        DTAllergy.allergyMoodleLv4(player);
+        
     end
 end
 Events.EveryOneMinute.Add(DTEveryOneMinuteMain);

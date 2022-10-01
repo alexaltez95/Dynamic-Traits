@@ -63,4 +63,8 @@ UI_ES = {
 	UI_trait_swordsmandesc = "",
 	UI_trait_gunfan = "Tirador",
 	UI_trait_gunfandesc = "",
+	UI_trait_PillsAllergy = "Alérgico a las pastillas",
+	UI_trait_PillsAllergyDesc = "Tomar pastillas no te sienta bien. Quizás los libros sean más amigables.",
+	UI_trait_WildPlantsAllergy = "Alérgico a las plantas silvestres",
+	UI_trait_WildPlantsAllergyDesc = "Las bayas y champiñones te caen mal. Te sería mejor evitarlas.",
 }

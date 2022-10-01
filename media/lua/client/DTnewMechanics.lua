@@ -212,3 +212,126 @@ function increaseBodyWetnessByItemWetness(player)
     end
     DTincreaseWetness(player, 0, wetnessByClothes / 100);
 end
+
+-- ALLERGY FUNCTIONS
+DTAllergy = {}
+
+DTAllergy.allergyIncrease = function(player, allergy)
+	--print("DT Logger: running allergyIncrease function")
+	--print("allergy: " .. allergy)
+	if player:HasTrait("ProneToIllness") then
+		allergy = allergy * 1.3;
+	elseif player:HasTrait("Resilient") then
+		allergy = allergy * 0.7;
+	end
+	--print("allergy: " .. allergy)
+	player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + allergy;
+    if player:getModData().DTLGAllergy > 100 then
+        player:getModData().DTLGAllergy = 100;
+    end
+end
+
+DTAllergy.allergyDecrease = function(player)
+	--print("DT Logger: running allergyDecrease function")
+	if ZombRand(5) == 0 then
+		local decrease = ZombRand(5);
+		--print("decrease: " .. decrease)
+		if player:HasTrait("FastHealer") then
+			decrease = decrease * 1.3;
+		elseif player:HasTrait("SlowHealer") then
+			decrease = decrease * 0.7;
+		end
+		--print("decrease: " .. decrease)
+		player:getModData().DTLGAllergy = player:getModData().DTLGAllergy - decrease;
+		if player:getModData().DTLGAllergy < 0 then
+			player:getModData().DTLGAllergy = 0;
+		end
+	end
+	--print("player:getModData().DTLGAllergy: " .. player:getModData().DTLGAllergy);
+end
+
+DTAllergy.allergyMoodleLv1 = function(player)
+	--print("DT Logger: running allergyMoodleLv1 function");
+	-- Sneezes with this frecueny will only occur in the Moodle Lv1.
+	if player:getModData().DTLGAllergy > 20 and player:getModData().DTLGAllergy <= 40 then
+		if ZombRand(30) == 0 then
+			player:playEmote("dtsneeze");
+			player:Say(getText("IGUI_PlayerText_Sneeze"));    
+        	addSound(player, player:getX(), player:getY(), player:getZ(), 10, 10);
+		end
+	end
+end
+
+DTAllergy.allergyMoodleLv2 = function(player)
+	--print("DT Logger: running allergyMoodleLv2 function");
+	if player:getModData().DTLGAllergy > 40 then
+		-- Sneezes with this frecueny will only occur in the Moodle Lv2.
+		if player:getModData().DTLGAllergy <= 60 then
+			if ZombRand(15) == 0 then
+				player:playEmote("dtsneeze");
+				player:Say(getText("IGUI_PlayerText_Sneeze"));    
+				addSound(player, player:getX(), player:getY(), player:getZ(), 10, 10);
+			end
+		end
+		-- These next effects will be part of Moodle Lv2, Lv3 and Lv4
+		if ZombRand(5) == 0 then
+			local randNumb = ZombRand(4)
+			if randNumb == 0 then
+				--print("dtallergyleftarm")
+				player:playEmote("dtallergyleftarm");
+				DTapplyPain(player, 0, "ForeArm_L", ZombRand(15));
+				DTapplyPain(player, 0, "UpperArm_L", ZombRand(15));
+			elseif randNumb == 1 then
+				--print("dtallergylefthand")
+				player:playEmote("dtallergylefthand");
+				DTapplyPain(player, 0, "Hand_L", ZombRand(15));
+			elseif randNumb == 2 then
+				--print("dtallergyrightarm")
+				player:playEmote("dtallergyrightarm");
+				DTapplyPain(player, 0, "ForeArm_R", ZombRand(15));
+				DTapplyPain(player, 0, "UpperArm_R", ZombRand(15));
+			elseif randNumb == 3 then
+				--print("dtallergyrighthand")
+				player:playEmote("dtallergyrighthand");
+				DTapplyPain(player, 0, "Hand_R", ZombRand(15));
+			end
+		end
+	end
+end
+
+DTAllergy.allergyMoodleLv3 = function(player)
+	--print("DT Logger: running allergyMoodleLv3 function");
+	if player:getModData().DTLGAllergy > 60 then
+		if ZombRand(5) == 0 then
+			local randNumb = ZombRand(3)
+			if randNumb == 0 then
+				--print("dtallergyleftleg")
+				player:playEmote("dtallergyleftleg");
+				DTapplyPain(player, 0, "UpperLeg_L", ZombRand(15));
+				DTapplyPain(player, 0, "LowerLeg_L", ZombRand(15));
+			elseif randNumb == 1 then
+				--print("dtallergypullatcollar")
+				player:playEmote("dtallergypullatcollar");
+				DTapplyPain(player, 0, "Neck", ZombRand(15));
+			elseif randNumb == 2 then
+				--print("dtallergyrightleg")
+				player:playEmote("dtallergyrightleg");
+				DTapplyPain(player, 0, "UpperLeg_R", ZombRand(15));
+				DTapplyPain(player, 0, "LowerLeg_R", ZombRand(15));
+			end
+		end
+	end
+end
+
+DTAllergy.allergyMoodleLv4 = function(player)
+	--print("DT Logger: running allergyMoodleLv4 function");
+	if player:getModData().DTLGAllergy > 80 then
+		DTincreaseFatigue(player, ZombRand(10), 0.07);
+		DTdecreaseEndurance(player, ZombRand(10), 0.07);
+		DTdecreaseBodyPartHealth(player, 0, 2);
+		if ZombRand(3) == 0 then
+			player:playEmote("dtfeelfeint");
+			DTapplyPain(player, 0, "Head", ZombRand(15));
+		end
+	end
+end
