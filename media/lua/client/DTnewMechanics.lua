@@ -217,14 +217,14 @@ end
 DTAllergy = {}
 
 DTAllergy.allergyIncrease = function(player, allergy)
-	print("DT Logger: running allergyIncrease function")
-	print("allergy: " .. allergy)
+	--print("DT Logger: running allergyIncrease function")
+	--print("allergy: " .. allergy)
 	if player:HasTrait("ProneToIllness") then
 		allergy = allergy * 1.3;
 	elseif player:HasTrait("Resilient") then
 		allergy = allergy * 0.7;
 	end
-	print("allergy: " .. allergy)
+	--print("allergy: " .. allergy)
 	player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + allergy;
     if player:getModData().DTLGAllergy > 100 then
         player:getModData().DTLGAllergy = 100;
@@ -232,22 +232,22 @@ DTAllergy.allergyIncrease = function(player, allergy)
 end
 
 DTAllergy.allergyDecrease = function(player)
-	print("DT Logger: running allergyDecrease function")
+	--print("DT Logger: running allergyDecrease function")
 	if ZombRand(5) == 0 then
 		local decrease = ZombRand(5);
-		print("decrease: " .. decrease)
+		--print("decrease: " .. decrease)
 		if player:HasTrait("FastHealer") then
 			decrease = decrease * 1.3;
 		elseif player:HasTrait("SlowHealer") then
 			decrease = decrease * 0.7;
 		end
-		print("decrease: " .. decrease)
+		--print("decrease: " .. decrease)
 		player:getModData().DTLGAllergy = player:getModData().DTLGAllergy - decrease;
 		if player:getModData().DTLGAllergy < 0 then
 			player:getModData().DTLGAllergy = 0;
 		end
 	end
-	print("player:getModData().DTLGAllergy: " .. player:getModData().DTLGAllergy);
+	--print("player:getModData().DTLGAllergy: " .. player:getModData().DTLGAllergy);
 end
 
 DTAllergy.allergyMoodleLv1 = function(player)
@@ -328,7 +328,7 @@ DTAllergy.allergyMoodleLv4 = function(player)
 	if player:getModData().DTLGAllergy > 80 then
 		DTincreaseFatigue(player, ZombRand(10), 0.07);
 		DTdecreaseEndurance(player, ZombRand(10), 0.07);
-		DTdecreaseBodyPartHealth(player, 0, 1);
+		DTdecreaseBodyPartHealth(player, 0, 2);
 		if ZombRand(3) == 0 then
 			player:playEmote("dtfeelfeint");
 			DTapplyPain(player, 0, "Head", ZombRand(15));

@@ -137,7 +137,72 @@ if pie then
 end
 
 -- Add OnEat to preparations that can contain Berries
+-- BERRIES (NO RECIPES)
+local berry1 = ScriptManager.instance:getItem("Base.BerryGeneric1");
+if berry1 then
+	berry1:DoParam("OnEat = OnEat_Berry");
+end
+local berry2 = ScriptManager.instance:getItem("Base.BerryGeneric2");
+if berry2 then
+	berry2:DoParam("OnEat = OnEat_Berry");
+end
+local berry3 = ScriptManager.instance:getItem("Base.BerryGeneric3");
+if berry3 then
+	berry3:DoParam("OnEat = OnEat_Berry");
+end
+local berry4 = ScriptManager.instance:getItem("Base.BerryGeneric4");
+if berry4 then
+	berry4:DoParam("OnEat = OnEat_Berry");
+end
+local berry5 = ScriptManager.instance:getItem("Base.BerryGeneric5");
+if berry5 then
+	berry5:DoParam("OnEat = OnEat_Berry");
+end
+local berryBlack = ScriptManager.instance:getItem("Base.BerryBlack");
+if berryBlack then
+	berryBlack:DoParam("OnEat = OnEat_Berry");
+end
+local berryBlue = ScriptManager.instance:getItem("Base.BerryBlue");
+if berryBlue then
+	berryBlue:DoParam("OnEat = OnEat_Berry");
+end
+local berryPoisonIvy = ScriptManager.instance:getItem("Base.BerryPoisonIvy");
+if berryPoisonIvy then
+	berryPoisonIvy:DoParam("OnEat = OnEat_Berry");
+end
+local berryBeauty = ScriptManager.instance:getItem("Base.BeautyBerry");
+if berryBeauty then
+	berryBeauty:DoParam("OnEat = OnEat_Berry");
+end
+local berryHoly = ScriptManager.instance:getItem("Base.HollyBerry");
+if berryHoly then
+	berryHoly:DoParam("OnEat = OnEat_Berry");
+end
+local berryWinter = ScriptManager.instance:getItem("Base.WinterBerry");
+if berryWinter then
+	berryWinter:DoParam("OnEat = OnEat_Berry");
+end
+
+-- SALAD
 local fruitSalad = ScriptManager.instance:getItem("Base.FruitSalad");
 if fruitSalad then
 	fruitSalad:DoParam("OnEat = OnEat_FruitSalad");
+end
+
+-- CAKE
+local cakeRaw = ScriptManager.instance:getItem("Base.CakeRaw");
+if cakeRaw then
+	cakeRaw:DoParam("OnEat = OnEat_CakeRaw");
+end
+
+-- PANCAKES
+local pancakes = ScriptManager.instance:getItem("Base.PancakesRecipe");
+if pancakes then
+	pancakes:DoParam("OnEat = OnEat_Pancakes");
+end
+
+-- WAFFLES
+local waffles = ScriptManager.instance:getItem("Base.WafflesRecipe");
+if waffles then
+	waffles:DoParam("OnEat = OnEat_Waffles");
 end

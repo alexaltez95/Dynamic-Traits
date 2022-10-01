@@ -16,7 +16,7 @@ end
 -- On_Eat function for to detect if there are mushrooms on it
 -- MUSHROOMS (NO RECIPE)
 function OnEat_Mushroom(food, player)
-	print("DT Logger: running OnEat_Mushroom function")
+	--print("DT Logger: running OnEat_Mushroom function")
 	if player:HasTrait("WildPlantsAllergy") then
 		DTAllergy.allergyIncrease(player, 40);
 	end
@@ -24,13 +24,13 @@ end
 
 -- SALADS
 function OnEat_Salad(food, player)
-	print("DT Logger: running OnEat_Salad function")
+	--print("DT Logger: running OnEat_Salad function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-        	    print("DT Logger: Salad had a mushroom: " .. ingredients:get(i))
+        	    --print("DT Logger: Salad had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
         	end
 		end
@@ -39,13 +39,13 @@ end
 
 -- STEWS
 function OnEat_PotOfStew(food, player)
-	print("DT Logger: running OnEat_PotOfStew function")
+	--print("DT Logger: running OnEat_PotOfStew function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Pot of Stew had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Pot of Stew had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -54,13 +54,13 @@ end
 
 -- SOUPS
 function OnEat_PotOfSoup(food, player)
-	print("DT Logger: running OnEat_PotOfSoup function")
+	--print("DT Logger: running OnEat_PotOfSoup function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Pot of Soup had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Pot of Soup had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -69,26 +69,26 @@ end
 
 -- STIR FRIES
 function OnEat_StirFry(food, player)
-	print("DT Logger: running OnEat_StirFry function")
+	--print("DT Logger: running OnEat_StirFry function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Stir Fry had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Stir Fry had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
 	end
 end
 function OnEat_StirFry2(food, player)
-	print("DT Logger: running OnEat_StirFry2 function")
+	--print("DT Logger: running OnEat_StirFry2 function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Stir Fry had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Stir Fry had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -97,26 +97,26 @@ end
 
 -- PASTA
 function OnEat_PastaPot(food, player)
-	print("DT Logger: running OnEat_PastaPot function")
+	--print("DT Logger: running OnEat_PastaPot function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Pasta Pot had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Pasta Pot had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
 	end
 end
 function OnEat_PastaPan(food, player)
-	print("DT Logger: running OnEat_PastaPan function")
+	--print("DT Logger: running OnEat_PastaPan function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Pasta Pan had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Pasta Pan had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -125,26 +125,26 @@ end
 
 -- RICE
 function OnEat_RicePot(food, player)
-	print("DT Logger: running OnEat_RicePot function")
+	--print("DT Logger: running OnEat_RicePot function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Rice Pot had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Rice Pot had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
 	end
 end
 function OnEat_RicePan(food, player)
-	print("DT Logger: running OnEat_RicePan function")
+	--print("DT Logger: running OnEat_RicePan function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Rice Pan had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Rice Pan had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -153,13 +153,13 @@ end
 
 -- ROASTED VEGETABLES 
 function OnEat_RoastedVegetables(food, player)
-	print("DT Logger: running OnEat_RoastedVegetables function")
+	--print("DT Logger: running OnEat_RoastedVegetables function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Roasted Vegetables had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Roasted Vegetables had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -168,13 +168,13 @@ end
 
 -- OMELETTE
 function OnEat_OmeletteRecipe(food, player)
-	print("DT Logger: running OnEat_OmeletteRecipe function")
+	--print("DT Logger: running OnEat_OmeletteRecipe function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Omelette had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Omelette had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -183,13 +183,13 @@ end
 
 -- SANDWICH
 function OnEat_Sandwich(food, player)
-	print("DT Logger: running OnEat_Sandwich function")
+	--print("DT Logger: running OnEat_Sandwich function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Sandwich had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Sandwich had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -198,13 +198,13 @@ end
 
 -- BURGER
 function OnEat_Burger(food, player)
-	print("DT Logger: running OnEat_Burger function")
+	--print("DT Logger: running OnEat_Burger function")
 	if player:HasTrait("WildPlantsAllergy") then
 		local ingredients = food:getExtraItems();
-		print(ingredients)
+		--print(ingredients)
 		for i=0, ingredients:size()-1 do
 			if string.find(ingredients:get(i), "MushroomGeneric") then
-				print("DT Logger: Burger had a mushroom: " .. ingredients:get(i))
+				--print("DT Logger: Burger had a mushroom: " .. ingredients:get(i))
 				DTAllergy.allergyIncrease(player, 40);
 			end
 		end
@@ -212,13 +212,70 @@ function OnEat_Burger(food, player)
 end
 
 -- On_Eat function for to detect if there are berries on it
+-- BERRIES (NO RECIPES)
+function OnEat_Berry(food, player)
+	--print("DT Logger: running OnEat_Berry function")
+	if player:HasTrait("WildPlantsAllergy") then
+		DTAllergy.allergyIncrease(player, 30);
+	end
+end
+
+-- SALADS
 function OnEat_FruitSalad(food, player)
-	print("DT Logger: running OnEat_FruitSalad function")
+	--print("DT Logger: running OnEat_FruitSalad function")
 	local ingredients = food:getExtraItems();
-	print(ingredients)
-	for i=0, ingredients:size()-1 do
-		if string.find(ingredients:get(i), "Berry") then
-			print("DT Logger: Fruit salad had a berry: " .. ingredients:get(i))
+	if player:HasTrait("WildPlantsAllergy") then
+		--print(ingredients)
+		for i=0, ingredients:size()-1 do
+			if string.find(ingredients:get(i), "Berry") then
+				--print("DT Logger: Fruit salad had a berry: " .. ingredients:get(i))
+				DTAllergy.allergyIncrease(player, 30);
+			end
+		end
+	end
+end
+
+-- CAKE
+function OnEat_CakeRaw(food, player)
+	--print("DT Logger: running OnEat_CakeRaw function")
+	local ingredients = food:getExtraItems();
+	if player:HasTrait("WildPlantsAllergy") then
+		--print(ingredients)
+		for i=0, ingredients:size()-1 do
+			if string.find(ingredients:get(i), "Berry") then
+				--print("DT Logger: Cake Raw had a berry: " .. ingredients:get(i))
+				DTAllergy.allergyIncrease(player, 30);
+			end
+		end
+	end
+end
+
+-- PANCAKES 
+function OnEat_Pancakes(food, player)
+	--print("DT Logger: running OnEat_Pancakes function")
+	local ingredients = food:getExtraItems();
+	if player:HasTrait("WildPlantsAllergy") then
+		--print(ingredients)
+		for i=0, ingredients:size()-1 do
+			if string.find(ingredients:get(i), "Berry") then
+				--print("DT Logger: Pancake had a berry: " .. ingredients:get(i))
+				DTAllergy.allergyIncrease(player, 30);
+			end
+		end
+	end
+end
+
+-- WAFFLES 
+function OnEat_Waffles(food, player)
+	--print("DT Logger: running OnEat_Waffles function")
+	local ingredients = food:getExtraItems();
+	if player:HasTrait("WildPlantsAllergy") then
+		--print(ingredients)
+		for i=0, ingredients:size()-1 do
+			if string.find(ingredients:get(i), "Berry") then
+				--print("DT Logger: Waffles had a berry: " .. ingredients:get(i))
+				DTAllergy.allergyIncrease(player, 30);
+			end
 		end
 	end
 end
