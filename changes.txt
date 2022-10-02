@@ -603,10 +603,10 @@ A) Anger books: File affected: DTMainCreationMethods.lua, DTstaticTraits.lua, DT
    - Books will spawn in the same places as the others.
 
 Not on Steam yet:
-A) XP Multiplier by exercises regularity: file affected: DTnewMechanics.lua
+A) XP Multiplier by exercises regularity:
    - The XP Multiplier continues as always being given only when the regularity is maxed (value 100).
    - The XP Multiplier will now be removed when reaching regularity under 99.7 (it takes about 50 in-game hours). This will allow to be a little more free when doing the exercises and not be tied to do it at the exact same hour every day.
-B) Pass Out: File affected: DTexpandedMoodleEffects.lua
+B) Pass Out: File affected:
    - Being much time with the Tired Moodle in Lv4 can will make the player to pass out.
    - While being panicked the player won't pass out and also the time to pass out will increase.
    - While walking, running or sprinting the player won't pass out.
@@ -618,6 +618,14 @@ C) Allergy Moodle:
    - Moodle Lv3: Itchy in the entire body (that will generate pain in the zones).
    - Moodle Lv4: Itchy in the entire body (that will generate pain the zones), fatigue and endurance reduction and health reduction (anaphylaxis).
    - Compared to Overdose Moodle, this Moodle with ONLY appear if the player has a trait related to this (at least for now).
-D)
-E)
+D) Pills Allergy trait:
+   - Trait cost is 6.
+   - Taking pills (Vitamins, Betablockers, Antidepressants, Sleeping Tablets, Painkillers) will generate 40 in Allergy (affected in +- 30% by ProneToIllness or Resilient).
+   - Taking antibiotics will generate a different amount that can be higher or lower but will tend to reach the Lv4 of the Allergy Moodle.
+E) Wild Plants Allergy trait:
+   - Trait cost is 2.
+   - Allergy to Mushrooms and Berries.
+   - Each Mushroom will generate 40 in Allergy Moodle. Each Berry will generate 30 in Allergy Moodle.
+   - The only way to eat Mushrooms and/or Berries is to overcook them. For example: cooking a pot of stew with Mushrooms and eating that will still generate Allergy. BUT, if from that Pot, Bowls of Stew are served, then the Allergy will no longer occur. (Not intended but nothing I can do here due to how the game manages the bowls :( ). Basically the Mushroom or the Berry needs to disssapear from the food as an ingredient.
 F) Physically Active is now mutually exclusive with Obese.
+G) Time to play the Bloodlust sounds when no zombie is killed was increased from 24 to 48 hours when no books read and from 72 to 120 hours when the books are read.

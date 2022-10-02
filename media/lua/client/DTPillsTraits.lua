@@ -54,10 +54,7 @@ function checkReduceInfectionPower(player)
     --print("DT Logger: running checkReduceInfectionPower function");
     if player:getReduceInfectionPower() > 0 and player:HasTrait("PillsAllergy") then
         if ZombRand(9) == 0 then
-            player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + (player:getReduceInfectionPower() / 4);
-            if player:getModData().DTLGAllergy > 100 then
-                player:getModData().DTLGAllergy = 100
-            end
+            DTAllergy.allergyIncrease(player, (player:getReduceInfectionPower() / 4));
         end
     end
 end
