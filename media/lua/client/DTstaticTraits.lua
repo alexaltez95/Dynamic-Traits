@@ -79,13 +79,13 @@ function bloodlustTraitSounds(player)
         "fzombierand7","fzombierand8","fzombierand9"};
         if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and 
         player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
-            -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE PLAYER WILL START TO HEAR RANDOM SOUNDS
-            if player:getModData().DTtimesinceLastKill > 72 then
+            -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 120 HOURS, THEN THE PLAYER WILL START TO HEAR RANDOM SOUNDS
+            if player:getModData().DTtimesinceLastKill > 120 then
                 DTPlaySound(player, ZombRand(60), randomSoundToPlay[ZombRand(1,63)]);
             end
         else
-            -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 24 HOURS, THEN THE PLAYER WILL START TO HEAR RANDOM SOUNDS
-            if player:getModData().DTtimesinceLastKill > 24 then
+            -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 48 HOURS, THEN THE PLAYER WILL START TO HEAR RANDOM SOUNDS
+            if player:getModData().DTtimesinceLastKill > 48 then
                 DTPlaySound(player, ZombRand(60), randomSoundToPlay[ZombRand(1,63)]);
             end
         end
