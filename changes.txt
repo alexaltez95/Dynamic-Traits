@@ -627,7 +627,9 @@ E) Wild Plants Allergy trait:
    - Allergy to Mushrooms and Berries.
    - Each Mushroom will generate 40 in Allergy Moodle. Each Berry will generate 30 in Allergy Moodle.
    - The only way to eat Mushrooms and/or Berries is to overcook them. For example: cooking a pot of stew with Mushrooms and eating that will still generate Allergy. BUT, if from that Pot, Bowls of Stew are served, then the Allergy will no longer occur. (Not intended but nothing I can do here due to how the game manages the bowls :( ). Basically the Mushroom or the Berry needs to disssapear from the food as an ingredient.
-F) Physically Active is now mutually exclusive with Obese.
+F) Physically Active:
+   - Is now mutually exclusive with Obese, Overweight, Weak, Feeble, Unfit, Out of Shape and Very Underweight.
+   - Fixed a bug where the trait would disappear when selecting Fitness Instructor as profession.
 G) Time to play the Bloodlust sounds when no zombie is killed was increased from 24 to 48 hours when no books read and from 72 to 120 hours when the books are read.
 H) Melancholic and Nervous Wreck trait:
    - The traits will now appear after 48 hours if no medicine are consumed (it was 24 before).
