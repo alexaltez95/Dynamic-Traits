@@ -12,21 +12,21 @@ function ISTakePillAction:perform()
     local pill = self.item;
     -- ANTIDEPRESSANTS
     if pill:getType() == "PillsAntiDep" and player:getModData().DTisMelancholic == true then
-        player:getModData().DTPillsAntiDep = player:getModData().DTPillsAntiDep - 24;
+        player:getModData().DTPillsAntiDep = player:getModData().DTPillsAntiDep - 48;
         if player:getModData().DTPillsAntiDep < 0 then
             player:getModData().DTPillsAntiDep = 0;
         end
-        if player:getModData().DTPillsAntiDep <= 24 and player:HasTrait("Melancholic") then
+        if player:getModData().DTPillsAntiDep <= 48 and player:HasTrait("Melancholic") then
             player:getTraits():remove("Melancholic");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Melancholic"), false, HaloTextHelper.getColorGreen());
         end
     -- BETABLOCKERS
     elseif pill:getType() == "PillsBeta" and player:getModData().DTisNervousWreck == true then
-        player:getModData().DTPillsBeta = player:getModData().DTPillsBeta - 24;
+        player:getModData().DTPillsBeta = player:getModData().DTPillsBeta - 48;
         if player:getModData().DTPillsBeta < 0 then
             player:getModData().DTPillsBeta = 0;
         end
-        if player:getModData().DTPillsBeta <= 24 and player:HasTrait("NervousWreck") then
+        if player:getModData().DTPillsBeta <= 48 and player:HasTrait("NervousWreck") then
             player:getTraits():remove("NervousWreck");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NervousWreck"), false, HaloTextHelper.getColorGreen());
         end
@@ -65,7 +65,7 @@ function nervousWreckTrait(player)
     if player:getModData().DTPillsBeta > 240 then
         player:getModData().DTPillsBeta = 240;
     end
-    if player:getModData().DTPillsBeta > 24 and not player:HasTrait("NervousWreck") then
+    if player:getModData().DTPillsBeta > 48 and not player:HasTrait("NervousWreck") then
         player:getTraits():add("NervousWreck");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NervousWreck"), true, HaloTextHelper.getColorRed());
     end
@@ -81,7 +81,7 @@ function melancholicTrait(player)
     if player:getModData().DTPillsAntiDep > 240 then
         player:getModData().DTPillsAntiDep = 240;
     end
-    if player:getModData().DTPillsAntiDep > 24 and not player:HasTrait("Melancholic") then
+    if player:getModData().DTPillsAntiDep > 48 and not player:HasTrait("Melancholic") then
         player:getTraits():add("Melancholic");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Melancholic"), true, HaloTextHelper.getColorRed());
     end
