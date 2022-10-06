@@ -828,8 +828,10 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
             player:getModData().DTKillsPath = 1;
         elseif player:HasTrait("Brave") then
             player:getModData().DTKillsPath = 2;
-        else
+        elseif player:HasTrait("Desensitized") then
             player:getModData().DTKillsPath = 3;
+        else
+            player:getModData().DTKillsPath = 4;
         end
     end
     -- INITIALIZATION FOR KILLS SYSTEM
@@ -1128,8 +1130,10 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
                 player:getModData().DTKillsPath = 1;
             elseif player:HasTrait("Brave") then
                 player:getModData().DTKillsPath = 2;
-            else
+            elseif player:HasTrait("Desensitized") then
                 player:getModData().DTKillsPath = 3;
+            else
+                player:getModData().DTKillsPath = 4;
             end
         end
         -- INITIALIZATION FOR KILLS SYSTEM

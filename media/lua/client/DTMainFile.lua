@@ -143,7 +143,7 @@ function DTOnZombieDeadMain(zombie)
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE OnZombieDead EVENT
-        if not player:HasTrait("Bloodlust") or not player:HasTrait("Desensitized") then
+        if not player:HasTrait("Bloodlust") then
             traitsGainsByKills(player);
         end
         if player:HasTrait("Bloodlust") then

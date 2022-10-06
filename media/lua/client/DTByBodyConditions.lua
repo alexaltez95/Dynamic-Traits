@@ -77,16 +77,16 @@ function traitsGainsByBodyConditions(player)
             player:getTraits():remove("NeedsLessSleep");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LessSleep"), false, HaloTextHelper.getColorRed());
         end
+        if player:HasTrait("ThickSkinned") then
+            player:getTraits():remove("ThickSkinned");
+            HaloTextHelper.addTextWithArrow(player, getText("UI_trait_thickskinned"), false, HaloTextHelper.getColorRed());
+        end
         -- Gaining Traits
         if not player:HasTrait("Flimsy") then
             player:getTraits():add("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), true, HaloTextHelper.getColorRed());
             player:LoseLevel(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-        end
-        if player:HasTrait("ThickSkinned") then
-            player:getTraits():remove("ThickSkinned");
-            HaloTextHelper.addTextWithArrow(player, getText("UI_trait_thickskinned"), false, HaloTextHelper.getColorRed());
         end
         -- If "Athletic" is present "Resilient" is removed but ProneToIllness is not obtained.
         if player:HasTrait("Athletic") then
