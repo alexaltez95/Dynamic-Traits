@@ -633,3 +633,4 @@ F) Physically Active:
 G) Time to play the Bloodlust sounds when no zombie is killed was increased from 24 to 48 hours when no books read and from 72 to 120 hours when the books are read.
 H) Melancholic and Nervous Wreck trait:
    - The traits will now appear after 48 hours if no medicine are consumed (it was 24 before).
+I) Fixed a bug where starting with Desensitized would not give Bloodlust ever.
