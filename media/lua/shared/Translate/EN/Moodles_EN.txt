@@ -2,11 +2,18 @@ Moodles_EN = {
 
 	Moodles_DTOverdose2_lvl2 = "Overdose",
 	Moodles_Desc_DTOverdose2_lvl2 = "Slight agitation and sweating.",
-	
 	Moodles_DTOverdose3_lvl3 = "Overdose",
 	Moodles_Desc_DTOverdose3_lvl3 = "You feel a little drowsy.",
-	
 	Moodles_DTOverdose4_lvl4 = "Overdose",
 	Moodles_Desc_DTOverdose4_lvl4 = "High intoxication, danger of death.",
+	
+	Moodles_DTLGAllergy1_lvl1 = "Allergy",
+	Moodles_Desc_DTLGAllergy1_lvl1 = "Sporadic sneezing.",
+	Moodles_DTLGAllergy2_lvl2 = "Allergy",
+	Moodles_Desc_DTLGAllergy2_lvl2 = "Frequent sneezing and itching in various parts of the body. You feel pain from scratching.",
+	Moodles_DTLGAllergy3_lvl3 = "Allergy",
+	Moodles_Desc_DTLGAllergy3_lvl3 = "Itching almost all over the body. The pain increases a lot.",
+	Moodles_DTLGAllergy4_lvl4 = "Anaphylaxis",
+	Moodles_Desc_DTLGAllergy4_lvl4 = "The allergy has taken over your whole body. You are suffocating, your fatigue, tiredness and health decrease.",
 
 }
