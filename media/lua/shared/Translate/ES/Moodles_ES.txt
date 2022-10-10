@@ -2,11 +2,18 @@ Moodles_ES = {
 
 	Moodles_DTOverdose2_lvl2 = "Sobredosis",
 	Moodles_Desc_DTOverdose2_lvl2 = "Agitación ligera y leve sudoración.",
-	
 	Moodles_DTOverdose3_lvl3 = "Sobredosis",
 	Moodles_Desc_DTOverdose3_lvl3 = "Sientes un poco de somnoliencia.",
-	
 	Moodles_DTOverdose4_lvl4 = "Sobredosis",
 	Moodles_Desc_DTOverdose4_lvl4 = "Intoxicación elevada, peligro de muerte.",
+	
+	Moodles_DTLGAllergy1_lvl1 = "Alergia",
+	Moodles_Desc_DTLGAllergy1_lvl1 = "Estornudos esporádicos.",
+	Moodles_DTLGAllergy2_lvl2 = "Alergia",
+	Moodles_Desc_DTLGAllergy2_lvl2 = "Estornudos frecuentes y comenzon en varias partes del cuerpo. Sientes dolor de rascarte.",
+	Moodles_DTLGAllergy3_lvl3 = "Alergia",
+	Moodles_Desc_DTLGAllergy3_lvl3 = "Comezón en casi todo el cuerpo. El dolor aumenta mucho.",
+	Moodles_DTLGAllergy4_lvl4 = "Anafilaxia",
+	Moodles_Desc_DTLGAllergy4_lvl4 = "La alergia ha tomado todo tu cuerpo. Te estas asfixiando, tu fatiga, cansancio y salud disminuyen.",
 
 }

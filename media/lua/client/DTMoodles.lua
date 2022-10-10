@@ -1,5 +1,6 @@
 local MoodleAPI = require("MoodleAPI/MoodleAPIClient");
 
+-- OVERDOSE MOODLE
 local function getDTOverdoseMoodleValue2()
     local player = getPlayer();
     if player:getModData().DTOverdose > 50 and player:getModData().DTOverdose <= 70 then
@@ -25,3 +26,38 @@ end
 MoodleAPI.AddMoodle("DTOverdose2", "media/ui/moodles/dtoverdose.png", "BAD", getDTOverdoseMoodleValue2);
 MoodleAPI.AddMoodle("DTOverdose3", "media/ui/moodles/dtoverdose.png", "BAD", getDTOverdoseMoodleValue3);
 MoodleAPI.AddMoodle("DTOverdose4", "media/ui/moodles/dtoverdose.png", "BAD", getDTOverdoseMoodleValue4);
+
+-- ALLERGY MOODLE / SHARED WITH SNAKE'S MODPACK
+local function getDTLGAllergyMoodleValue1()
+    local player = getPlayer();
+    if player:getModData().DTLGAllergy > 20 and player:getModData().DTLGAllergy <= 40 then
+        return 1;
+    end
+    return 0;
+end
+local function getDTLGAllergyMoodleValue2()
+    local player = getPlayer();
+    if player:getModData().DTLGAllergy > 40 and player:getModData().DTLGAllergy <= 60 then
+        return 2;
+    end
+    return 0;
+end
+local function getDTLGAllergyMoodleValue3()
+    local player = getPlayer();
+    if player:getModData().DTLGAllergy > 60 and player:getModData().DTLGAllergy <= 80 then
+        return 3;
+    end
+    return 0;
+end
+local function getDTLGAllergyMoodleValue4()
+    local player = getPlayer();
+    if player:getModData().DTLGAllergy > 80 and player:getModData().DTLGAllergy <= 100 then
+        return 4;
+    end
+    return 0;
+end
+
+MoodleAPI.AddMoodle("DTLGAllergy1", "media/ui/moodles/dtlgallergy.png", "BAD", getDTLGAllergyMoodleValue1);
+MoodleAPI.AddMoodle("DTLGAllergy2", "media/ui/moodles/dtlgallergy.png", "BAD", getDTLGAllergyMoodleValue2);
+MoodleAPI.AddMoodle("DTLGAllergy3", "media/ui/moodles/dtlgallergy.png", "BAD", getDTLGAllergyMoodleValue3);
+MoodleAPI.AddMoodle("DTLGAllergy4", "media/ui/moodles/dtlgallergy.png", "BAD", getDTLGAllergyMoodleValue4);

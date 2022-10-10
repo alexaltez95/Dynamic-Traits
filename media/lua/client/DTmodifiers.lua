@@ -4,7 +4,11 @@ function DTincreasePoison(player, chance, poison)
     --print("DT Logger: running DTincreasePoison function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
-        player:playEmote("dtpoisonvomit");
+        if ZombRand(2) == 0 then
+            player:playEmote("dtpoisonvomit");
+        else
+            player:playEmote("dtsmellgag");
+        end
         if player:HasTrait("WeakStomach") then
             player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.3));
         elseif player:HasTrait("WeakStomach") and player:HasTrait("ProneToIllness") then
@@ -36,7 +40,11 @@ function DTincreasePoisonByWounds(player, chance, poison)
     --print("DT Logger: running DTincreasePoisonByWounds function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
-        player:playEmote("dtpoisonvomit");
+        if ZombRand(2) == 0 then
+            player:playEmote("dtpoisonvomit");
+        else
+            player:playEmote("dtsmellgag");
+        end
         if player:HasTrait("Thinskinned") then
             player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.2));
         elseif player:HasTrait("Thinskinned") and player:HasTrait("ProneToIllness") then
@@ -321,5 +329,19 @@ function DTdecreaseAnger(player, anger)
     player:getStats():setAnger(currentAnger - anger);
     if player:getStats():getAnger() < 0 then
         player:getStats():setAnger(0);
+    end
+end
+
+function DTdecreaseBodyPartHealth(player, chance, health)
+    --print("DT Logger: running DTdecreaseBodyPartHealth function");
+    --print("DT Logger: chance: " .. chance);
+    --print("DT Logger: health: " .. health);
+    if chance == 0 then
+        local allBodyPart = {"Head", "Neck", "Hand_L", "Hand_R", "ForeArm_L", "ForeArm_R", "UpperArm_L", "UpperArm_R", "Torso_Lower", "Torso_Upper", "Groin", "UpperLeg_L", "UpperLeg_R", "LowerLeg_L", "LowerLeg_R", "Foot_L", "Foot_R"};
+	    local randNumber = ZombRand(1, 18);
+	    local bodyPart = BodyPartType.FromString(allBodyPart[randNumber]);
+	    local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPart);
+        local currentHealth = playerBodyPart:getHealth();
+        playerBodyPart:SetHealth(currentHealth - health);
     end
 end

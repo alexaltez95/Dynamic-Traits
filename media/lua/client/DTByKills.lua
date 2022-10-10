@@ -94,9 +94,18 @@ function traitsGainsByKills(player)
                         end
                     end
                 end
+            ----- THE PLAYER STARTED WITH DESENSITIZED ----- 
+            elseif player:getModData().DTKillsPath == 3 then
+                --print("DT Logger: DTKillsPath is 3");
+                if not player:HasTrait("Bloodlust") then
+                    if DTrandomNumberForKills(player, 12000) == 0 then
+                        player:getTraits():add("Bloodlust");
+                        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Bloodlust"), true, HaloTextHelper.getColorRed());
+                    end
+                end
             ----- THE PLAYER STARTED WITHOUT TRAITS -----
             else
-                --print("DT Logger: DTKillsPath is 3");
+                --print("DT Logger: DTKillsPath is 4");
                 -- AFTER EVERY ZOMBIE KILL THERE ARE CHANCES OF REMOVING HEMOPHOBIC (AT 3000 KILL IF THE TRAIT IS STILL THERE IT IS REMOVED)
                 if player:HasTrait("Hemophobic") then
                     if DTrandomNumberForKills(player, 3000) == 0 then

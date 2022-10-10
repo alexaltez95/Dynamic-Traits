@@ -45,6 +45,13 @@ function DTEveryOneMinuteMain()
         end
 
         expandedMoodlesCheckStats(player);
+        checkReduceInfectionPower(player);
+        DTAllergy.allergyDecrease(player);
+        DTAllergy.allergyMoodleLv1(player);
+        DTAllergy.allergyMoodleLv2(player);
+        DTAllergy.allergyMoodleLv3(player);
+        DTAllergy.allergyMoodleLv4(player);
+        
     end
 end
 Events.EveryOneMinute.Add(DTEveryOneMinuteMain);
@@ -108,6 +115,9 @@ function DTEveryHoursMain()
         if player:HasTrait("Bloodlust") then
             bloodlustTrait(player);
         end
+        if player:getModData().DTisNervousWreck == false or player:getModData().DTisMelancholic == false then
+            pillsTraitsDevelopment(player);
+        end
         if player:getModData().DTisNervousWreck == true then
             nervousWreckTrait(player);
         end
@@ -136,7 +146,7 @@ function DTOnZombieDeadMain(zombie)
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE OnZombieDead EVENT
-        if not player:HasTrait("Bloodlust") or not player:HasTrait("Desensitized") then
+        if not player:HasTrait("Bloodlust") then
             traitsGainsByKills(player);
         end
         if player:HasTrait("Bloodlust") then

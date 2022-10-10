@@ -212,6 +212,8 @@ DTBaseGameCharacterDetails.DoTraits = function()
     local herbalist2 = TraitFactory.addTrait("Herbalist2", getText("UI_trait_Herbalist"), 0, getText("UI_trait_HerbalistDesc"), true);
     herbalist2:getFreeRecipes():add("Herbalist");
     TraitFactory.addTrait("Dextrous2", getText("UI_trait_Dexterous"), 0, getText("UI_trait_DexterousDesc"), true);
+    TraitFactory.addTrait("PillsAllergy", getText("UI_trait_PillsAllergy"), -6, getText("UI_trait_PillsAllergyDesc"), false);
+    TraitFactory.addTrait("WildPlantsAllergy", getText("UI_trait_WildPlantsAllergy"), -2, getText("UI_trait_WildPlantsAllergyDesc"), false);
 
     -- NEW TRAITS FROM MORE SIMPLE TRAITS
     if not getActivatedMods():contains("MoreSimpleTraits") then
@@ -331,11 +333,6 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.setMutualExclusive("Brave", "Claustophobic");
     TraitFactory.setMutualExclusive("Brave", "Hemophobic");
 
-    -- TRAITS THAT CAN'T BE PICKED WITH "Bloodlust" TRAIT.
-    --[[ TraitFactory.setMutualExclusive("Bloodlust", "Cowardly");
-    TraitFactory.setMutualExclusive("Bloodlust", "Pacifist");
-    TraitFactory.setMutualExclusive("Bloodlust", "Hemophobic"); ]]
-
     -- "Pluviophile" && "Pluviophobia" EXCLUSION.
     TraitFactory.setMutualExclusive("Pluviophile", "Pluviophobia");
 
@@ -352,8 +349,25 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.setMutualExclusive("Sedentary", "Athletic");
     TraitFactory.setMutualExclusive("Sedentary", "Fit");
 
-    -- "PhysicallyActive" && "PhysicallyActive2" EXCLUSION.
+    -- TRAITS THAT CAN'T BE PICKED WITH "PhysicallyActive" TRAIT.
     TraitFactory.setMutualExclusive("PhysicallyActive", "PhysicallyActive2");
+
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Very Underweight");
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Overweight");
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Obese");
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Feeble");
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Weak");
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Out of Shape");
+    TraitFactory.setMutualExclusive("PhysicallyActive", "Unfit");
+    
+    TraitFactory.setMutualExclusive("PhysicallyActive2", "Very Underweight");
+    TraitFactory.setMutualExclusive("PhysicallyActive2", "Overweight");
+    TraitFactory.setMutualExclusive("PhysicallyActive2", "Obese");
+    TraitFactory.setMutualExclusive("PhysicallyActive2", "Feeble");
+    TraitFactory.setMutualExclusive("PhysicallyActive2", "Weak");
+    TraitFactory.setMutualExclusive("PhysicallyActive2", "Out of Shape");
+    TraitFactory.setMutualExclusive("PhysicallyActive2", "Unfit");
+    
 
     -- "Desensitized" && "Pacifist" EXCLUSION.
     TraitFactory.setMutualExclusive("Desensitized", "Pacifist");
@@ -366,10 +380,6 @@ DTBaseGameCharacterDetails.DoTraits = function()
 
     -- "Herbalist" && "Herbalist2" EXCLUSION.
     TraitFactory.setMutualExclusive("Herbalist", "Herbalist2");
-
-    -- TRAITS THAT CAN'T BE PICKED WITH "Nightmares" TRAIT.
-    TraitFactory.setMutualExclusive("Nightmares", "Brave");
-    TraitFactory.setMutualExclusive("Nightmares", "Desensitized");
 
     -- "Pluviophobia" && "Outdoorsman" EXCLUSION.
     TraitFactory.setMutualExclusive("Outdoorsman", "Pluviophobia");
@@ -818,8 +828,10 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
             player:getModData().DTKillsPath = 1;
         elseif player:HasTrait("Brave") then
             player:getModData().DTKillsPath = 2;
-        else
+        elseif player:HasTrait("Desensitized") then
             player:getModData().DTKillsPath = 3;
+        else
+            player:getModData().DTKillsPath = 4;
         end
     end
     -- INITIALIZATION FOR KILLS SYSTEM
@@ -1069,6 +1081,14 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     if player:getModData().DTPlantsKnowledge == nil then
         player:getModData().DTPlantsKnowledge = 0;
     end
+    -- INITIALIZATION FOR ALLERY 
+    if player:getModData().DTLGAllergy == nil then
+        player:getModData().DTLGAllergy = 0;
+    end
+    -- INITIALIZATION FOR PASSING OUT
+    if player:getModData().DTpassingOut == nil then
+        player:getModData().DTpassingOut = 0;
+    end
 end
 
 ----------------------------------------------------
@@ -1090,14 +1110,30 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         player:getModData().DTOverdose == nil or player:getModData().DTstressIntelligence == nil or 
         player:getModData().DTunhappynessIntelligence == nil or player:getModData().DTboredomIntelligence == nil) then
 
+        -- TRAITS CHANGE
+        if player:HasTrait("PhysicallyActive2") then
+            player:getTraits():remove("PhysicallyActive2");
+            player:getTraits():add("PhysicallyActive");
+        end
+        if player:HasTrait("Handy2") then
+            player:getTraits():remove("Handy2");
+            player:getTraits():add("Handy");
+        end
+        if player:HasTrait("Dextrous2") then
+            player:getTraits():remove("Dextrous2");
+            player:getTraits():add("Dextrous");
+        end
+
         -- INITIALIZATION FOR KILLS PATH
         if player:getModData().DTKillsPath == nil then
             if player:HasTrait("Cowardly") then
                 player:getModData().DTKillsPath = 1;
             elseif player:HasTrait("Brave") then
                 player:getModData().DTKillsPath = 2;
-            else
+            elseif player:HasTrait("Desensitized") then
                 player:getModData().DTKillsPath = 3;
+            else
+                player:getModData().DTKillsPath = 4;
             end
         end
         -- INITIALIZATION FOR KILLS SYSTEM
@@ -1347,6 +1383,14 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         end
         if player:getModData().DTPlantsKnowledge == nil then
             player:getModData().DTPlantsKnowledge = 0;
+        end
+        -- INITIALIZATION FOR ALLERY 
+        if player:getModData().DTLGAllergy == nil then
+            player:getModData().DTLGAllergy = 0;
+        end
+        -- INITIALIZATION FOR PASSING OUT
+        if player:getModData().DTpassingOut == nil then
+            player:getModData().DTpassingOut = 0;
         end
     end
 end
