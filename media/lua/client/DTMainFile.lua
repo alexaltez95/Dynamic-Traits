@@ -115,6 +115,9 @@ function DTEveryHoursMain()
         if player:HasTrait("Bloodlust") then
             bloodlustTrait(player);
         end
+        if player:getModData().DTisNervousWreck == false or player:getModData().DTisMelancholic == false then
+            pillsTraitsDevelopment(player);
+        end
         if player:getModData().DTisNervousWreck == true then
             nervousWreckTrait(player);
         end

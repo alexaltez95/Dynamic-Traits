@@ -90,3 +90,27 @@ function melancholicTrait(player)
     end
     --print("DT Logger: DTPillsAntiDep value is " .. player:getModData().DTPillsAntiDep);
 end
+
+function pillsTraitsDevelopment(player)
+    --print("DT Logger: running pillsTraitsDevelopment function");
+    if player:getHoursSurvived() > 720 then
+        if player:getModData().DTisMelancholic == false and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) ~= 0 then
+            local range = player:getHoursSurvived() / player:getMoodles():getMoodleLevel(MoodleType.Unhappy);
+            --print("Hours survived: " .. player:getHoursSurvived());
+            --print("Unhappy moodle level: " .. player:getMoodles():getMoodleLevel(MoodleType.Unhappy));
+            --print("Range: " .. range);
+            if ZombRand(range) == 0 then
+                player:getModData().DTisMelancholic = true;
+            end
+        end
+        if player:getModData().DTisNervousWreck == false and player:getMoodles():getMoodleLevel(MoodleType.Stress) ~= 0 then
+            local range = player:getHoursSurvived() / player:getMoodles():getMoodleLevel(MoodleType.Stress);
+            --print("Hours survived: " .. player:getHoursSurvived());
+            --print("Stress moodle level: " .. player:getMoodles():getMoodleLevel(MoodleType.Stress));
+            --print("Range: " .. range);
+            if ZombRand(range) == 0 then
+                player:getModData().DTisNervousWreck = true;
+            end
+        end
+    end
+end
