@@ -633,4 +633,9 @@ F) Physically Active:
 G) Time to play the Bloodlust sounds when no zombie is killed was increased from 24 to 48 hours when no books read and from 72 to 120 hours when the books are read.
 H) Melancholic and Nervous Wreck trait:
    - The traits will now appear after 48 hours if no medicine are consumed (it was 24 before).
+   - Both traits can now be developed during the game (before this update they only appeared if the player picked them in the character creation).
+   - After the first month (720 hours) the mod will check: if the player already had them or they can be developed.
+   - Every hour the mod will do a roll if: the Stress/Unhappiness Moodles are different than 0 AND if the traits were not developed yet. If so, it will do a roll in a range of: hoursSurvived / Moodle Level. This means that while more Stress or Unhappiness we have, more chances of developing the traits we have, but while the more we survive, the greater the range is, and as a consequence, the harder it will be to develop them.
+   - The rolls are independant, so the player can develop one and not the other (or maybe do not develop them at all).
+   - Once developed, the traits will continue to work as always.
 I) Fixed a bug where starting with Desensitized would not give Bloodlust ever.

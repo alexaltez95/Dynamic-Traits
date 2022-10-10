@@ -33,16 +33,7 @@ function ISTakePillAction:perform()
     --elseif pill:getType() == "Pills" then
     end
     -- If too many pills are taken together an overdose can occur
-    if player:HasTrait("IronGut") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (12 * 0.7);
-	elseif player:HasTrait("WeakStomach") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (12 * 1.3);
-	else
-		player:getModData().DTOverdose = player:getModData().DTOverdose + 12;
-	end
-    if player:getModData().DTOverdose > 100 then
-		player:getModData().DTOverdose = 100;
-	end
+    DTOverdose.overdoseIncrease(player, 12);
     if player:HasTrait("PillsAllergy") then
         DTAllergy.allergyIncrease(player, 40);
     end
@@ -89,4 +80,28 @@ function melancholicTrait(player)
         DTincreaseUnhappyness(player, 0, 3);
     end
     --print("DT Logger: DTPillsAntiDep value is " .. player:getModData().DTPillsAntiDep);
+end
+
+function pillsTraitsDevelopment(player)
+    --print("DT Logger: running pillsTraitsDevelopment function");
+    if player:getHoursSurvived() > 720 then
+        if player:getModData().DTisMelancholic == false and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) ~= 0 then
+            local range = player:getHoursSurvived() / player:getMoodles():getMoodleLevel(MoodleType.Unhappy);
+            --print("Hours survived: " .. player:getHoursSurvived());
+            --print("Unhappy moodle level: " .. player:getMoodles():getMoodleLevel(MoodleType.Unhappy));
+            --print("Range: " .. range);
+            if ZombRand(range) == 0 then
+                player:getModData().DTisMelancholic = true;
+            end
+        end
+        if player:getModData().DTisNervousWreck == false and player:getMoodles():getMoodleLevel(MoodleType.Stress) ~= 0 then
+            local range = player:getHoursSurvived() / player:getMoodles():getMoodleLevel(MoodleType.Stress);
+            --print("Hours survived: " .. player:getHoursSurvived());
+            --print("Stress moodle level: " .. player:getMoodles():getMoodleLevel(MoodleType.Stress));
+            --print("Range: " .. range);
+            if ZombRand(range) == 0 then
+                player:getModData().DTisNervousWreck = true;
+            end
+        end
+    end
 end
