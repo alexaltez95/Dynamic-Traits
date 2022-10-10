@@ -61,47 +61,33 @@ DTOverdose = {}
 -- Snake's modpack energy drink & tragos overdose
 DTOverdose.energyDrinkOverdose = function(player)
 	--print("DT Logger: running DTOverdose.energyDrinkOverdose");
-	if player:HasTrait("IronGut") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (35 * 0.7);
-	elseif player:HasTrait("WeakStomach") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (35 * 1.3);
-	else
-		player:getModData().DTOverdose = player:getModData().DTOverdose + 35;
-	end
-	if player:getModData().DTOverdose > 100 then
-		player:getModData().DTOverdose = 100;
-	end
-	--print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
+	DTOverdose.overdoseIncrease(player, 35);
 end
 
 DTOverdose.maximumEnergyDrinkOverdose = function(player)
 	--print("DT Logger: running DTOverdose.energyDrinkOverdose");
-	if player:HasTrait("IronGut") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (70 * 0.7);
-	elseif player:HasTrait("WeakStomach") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (70 * 1.3);
-	else
-		player:getModData().DTOverdose = player:getModData().DTOverdose + 70;
-	end
-	if player:getModData().DTOverdose > 100 then
-		player:getModData().DTOverdose = 100;
-	end
-	--print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
+	DTOverdose.overdoseIncrease(player, 70);
 end
 
 DTOverdose.tragosOverdose = function(player)
 	--print("DT Logger: running DTOverdose.tragosOverdose");
+	DTOverdose.overdoseIncrease(player, 12);
+end
+
+DTOverdose.overdoseIncrease = function(player, overdose)
+	--print("DT Logger: running overdoseIncrease function");
+	--print("overdose: " .. overdose)
 	if player:HasTrait("IronGut") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (12 * 0.7);
+		player:getModData().DTOverdose = player:getModData().DTOverdose + (overdose * 0.7);
 	elseif player:HasTrait("WeakStomach") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (12 * 1.3);
+		player:getModData().DTOverdose = player:getModData().DTOverdose + (overdose * 1.3);
 	else
-		player:getModData().DTOverdose = player:getModData().DTOverdose + 12;
+		player:getModData().DTOverdose = player:getModData().DTOverdose + overdose;
 	end
 	if player:getModData().DTOverdose > 100 then
 		player:getModData().DTOverdose = 100;
 	end
-	--print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
+	--print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose)
 end
 
 DTOverdose.overdoseDecrease = function(player)

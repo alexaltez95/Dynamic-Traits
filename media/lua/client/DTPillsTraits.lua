@@ -33,16 +33,7 @@ function ISTakePillAction:perform()
     --elseif pill:getType() == "Pills" then
     end
     -- If too many pills are taken together an overdose can occur
-    if player:HasTrait("IronGut") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (12 * 0.7);
-	elseif player:HasTrait("WeakStomach") then
-		player:getModData().DTOverdose = player:getModData().DTOverdose + (12 * 1.3);
-	else
-		player:getModData().DTOverdose = player:getModData().DTOverdose + 12;
-	end
-    if player:getModData().DTOverdose > 100 then
-		player:getModData().DTOverdose = 100;
-	end
+    DTOverdose.overdoseIncrease(player, 12);
     if player:HasTrait("PillsAllergy") then
         DTAllergy.allergyIncrease(player, 40);
     end
