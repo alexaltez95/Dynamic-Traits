@@ -351,24 +351,25 @@ DTBaseGameCharacterDetails.DoTraits = function()
 
     -- TRAITS THAT CAN'T BE PICKED WITH "PhysicallyActive" TRAIT.
     TraitFactory.setMutualExclusive("PhysicallyActive", "PhysicallyActive2");
-
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Very Underweight");
+    
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Underweight");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Very Underweight");
     TraitFactory.setMutualExclusive("PhysicallyActive", "Overweight");
     TraitFactory.setMutualExclusive("PhysicallyActive", "Obese");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Feeble");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Weak");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Out of Shape");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Unfit");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Feeble");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Weak");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Out of Shape");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Unfit");
     
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Very Underweight");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Underweight");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Very Underweight");
     TraitFactory.setMutualExclusive("PhysicallyActive2", "Overweight");
     TraitFactory.setMutualExclusive("PhysicallyActive2", "Obese");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Feeble");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Weak");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Out of Shape");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Unfit");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Feeble");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Weak");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Out of Shape");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Unfit");
     
-
     -- "Desensitized" && "Pacifist" EXCLUSION.
     TraitFactory.setMutualExclusive("Desensitized", "Pacifist");
 
