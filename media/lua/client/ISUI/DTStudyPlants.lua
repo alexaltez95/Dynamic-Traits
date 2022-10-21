@@ -2,7 +2,7 @@
 StudyPlants = {};
 
 StudyPlants.doMenu = function(player, context, items)
-	if getSpecificPlayer(player):HasTrait("Herbalist") then
+	if getSpecificPlayer(player):HasTrait("Herbalist") or getSpecificPlayer(player):HasTrait("Herbalist2") then
 		return
 	end
 	local Plant = nil;
