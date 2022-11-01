@@ -174,11 +174,14 @@ function expandedMoodlesCheckStats(player)
         end
         --print("player:getModData().DTpassingOut: " .. player:getModData().DTpassingOut);
         if player:getModData().DTpassingOut >= 100 then
-
+            --print("Player reached the Pass out threshold");
             -- If the player player is not Running, Sprinting or Walking, then force to sleep
-            if not player:isPlayerMoving() and not player:isRunning() and not player:isSprinting() then
-                --print("Player is not moving, forcing the player to sleep");
-                ISWorldObjectContextMenu.onSleepWalkToComplete(player:getPlayerNum(), nil)
+            if not player:isPlayerMoving() and not player:isRunning() and not player:isSprinting() and not player:isAiming() then
+                --print("Player is not moving or aiming, forcing the player to sleep");
+                --ISWorldObjectContextMenu.onSleepWalkToComplete(player:getPlayerNum(), nil)
+                player:setAsleep(true);
+                UIManager.setFadeBeforeUI(player:getPlayerNum(), true)
+                UIManager.FadeOut(player:getPlayerNum(), 1)
                 player:getModData().DTpassingOut = 0;
             end
         end
