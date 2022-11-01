@@ -643,3 +643,9 @@ I) Fixed a bug where starting with Desensitized would not give Bloodlust ever.
 On Steam, Hotfix 13 Oct 2022:
 A) Updated Russian Translation.
 B) Reverted some exclusions to Physically Active leaving only: OVerweight and Obese (from latest update) as a hotfix until a better fix is developed for duplicated traits with Snake's modpack installed.
+
+Not on Steam yet:
+A) Fixed small bug to prevent Park Ranger to study the berries and mushrooms as it already has Herbalist trait.
+B) Pass Out:
+- Since 41.78 the Pass Out mechanic stopped working as the code to force the player to sleep is doing nothing, fixed this by using different code. 
+- Added a minor check for Pass Out mechanic that won't trigger the Pass Out if the player is Aiming (to avoid Pass Out while fighting without moving).
