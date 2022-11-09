@@ -32,7 +32,7 @@ function StudyPlantAction:perform()
 		if(self.item:getModData().DTAlreadyStudied == nil) then
 			self.character:getModData().DTPlantsKnowledge = self.character:getModData().DTPlantsKnowledge + ZombRand(5);
 			--print("DTPlantsKnowledge: " .. self.character:getModData().DTPlantsKnowledge);
-			if self.character:getModData().DTPlantsKnowledge > 175 and not player:HasTrait("Herbalist") and not player:HasTrait("Herbalist2") then
+			if self.character:getModData().DTPlantsKnowledge > 175 and not self.character:HasTrait("Herbalist") and not self.character:HasTrait("Herbalist2") then
 				self.character:getTraits():add("Herbalist");
 				HaloTextHelper.addTextWithArrow(self.character, getText("UI_trait_Herbalist"), true, HaloTextHelper.getColorGreen());
 				local playerRecipes = self.character:getKnownRecipes();
