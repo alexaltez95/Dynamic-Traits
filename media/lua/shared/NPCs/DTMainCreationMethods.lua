@@ -103,7 +103,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     backpacker:addXPBoost(Perks.Trapping, 1);
     backpacker:getFreeRecipes():add("Make Stick Trap");
     backpacker:getFreeRecipes():add("Make Snare Trap");
-    backpacker:getFreeRecipes():add("Make Wooden Cage Trap");
+    backpacker:getFreeRecipes():add("Make Wooden Box Trap");
     local hunter = TraitFactory.addTrait("Hunter", getText("UI_trait_Hunter"), 8, getText("UI_trait_HunterDesc"), false);
     hunter:addXPBoost(Perks.Aiming, 1);
     hunter:addXPBoost(Perks.Trapping, 1);
@@ -111,7 +111,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     hunter:addXPBoost(Perks.SmallBlade, 1);
     hunter:getFreeRecipes():add("Make Stick Trap");
     hunter:getFreeRecipes():add("Make Snare Trap");
-    hunter:getFreeRecipes():add("Make Wooden Cage Trap");
+    hunter:getFreeRecipes():add("Make Wooden Box Trap");
     hunter:getFreeRecipes():add("Make Trap Box");
     hunter:getFreeRecipes():add("Make Cage Trap");
 
@@ -469,7 +469,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         parkranger:addXPBoost(Perks.LongBlade, 1);
         parkranger:getFreeRecipes():add("Make Stick Trap");
         parkranger:getFreeRecipes():add("Make Snare Trap");
-        parkranger:getFreeRecipes():add("Make Wooden Cage Trap");
+        parkranger:getFreeRecipes():add("Make Wooden Box Trap");
         parkranger:getFreeRecipes():add("Make Trap Box");
         parkranger:getFreeRecipes():add("Make Cage Trap");
     else
@@ -482,7 +482,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         parkranger:addXPBoost(Perks.LongBlade, 1);
         parkranger:getFreeRecipes():add("Make Stick Trap");
         parkranger:getFreeRecipes():add("Make Snare Trap");
-        parkranger:getFreeRecipes():add("Make Wooden Cage Trap");
+        parkranger:getFreeRecipes():add("Make Wooden Box Trap");
         parkranger:getFreeRecipes():add("Make Trap Box");
         parkranger:getFreeRecipes():add("Make Cage Trap");
     end
