@@ -269,3 +269,11 @@ function OnEat_Waffles(food, player)
 		end
 	end
 end
+
+-- ROSEHIPS
+function OnEat_Rosehips(food, player)
+	--print("DT Logger: running OnEat_Rosehips function")
+	if player:HasTrait("WildPlantsAllergy") then
+		DTAllergy.allergyIncrease(player, 30);
+	end
+end
