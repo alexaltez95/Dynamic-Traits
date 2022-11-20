@@ -74,7 +74,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     gardener:getFreeRecipes():add("Make Flies Cure");
     local tailoring = TraitFactory.addTrait("Tailor", getText("UI_trait_Tailor"), 1, getText("UI_trait_TailorDesc"), false);
     tailoring:addXPBoost(Perks.Tailoring, 1);
-    local cook = TraitFactory.addTrait("Cook", getText("UI_trait_cook"), 3, getText("UI_trait_CookDesc"), false);
+    local cook = TraitFactory.addTrait("Cook", getText("UI_trait_Cook"), 3, getText("UI_trait_CookDesc"), false);
     cook:addXPBoost(Perks.Cooking, 2);
     cook:getFreeRecipes():add("Make Cake Batter");
     cook:getFreeRecipes():add("Make Pie Dough");
