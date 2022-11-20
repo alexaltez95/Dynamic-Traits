@@ -656,3 +656,4 @@ B) Added BerryPoisonIvy to study defs, now all berries can be studied to get Her
 C) Slighly increased the threshold to obtain Herbalist.
 D) Chef profession: Nutritionist trait added as a free trait.
 E) Entirely redone the trait by levels system, now each trait will require different levels based on the profession picked making all professions easier to obtain certain traits but harder to obtain others.
+F) Entirely reworked the fracture by heavy load system. It will now take into consideration new factors: Flimsy/Frail, Anorexia, Weak/Feeble/Stout/Strong, Lucky/Unlucky, Strongback/Metalstrongback from Snake's modpack, if the player is walking, running or sprinting.
