@@ -49,8 +49,8 @@ function carpentryRecipes(player, perkLevel, playerRecipes)
 
     ----- CARPENTRY ONLY RECIPES -----
     if perkLevel >= 2 then
-        if not playerRecipes:contains("Make Wooden Cage Trap") then
-            playerRecipes:add("Make Wooden Cage Trap");
+        if not playerRecipes:contains("Make Wooden Box Trap") then
+            playerRecipes:add("Make Wooden Box Trap");
         end
         if not playerRecipes:contains("Make Stick Trap") then
             playerRecipes:add("Make Stick Trap");

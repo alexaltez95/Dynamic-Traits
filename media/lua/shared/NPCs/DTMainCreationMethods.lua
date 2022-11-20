@@ -103,7 +103,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     backpacker:addXPBoost(Perks.Trapping, 1);
     backpacker:getFreeRecipes():add("Make Stick Trap");
     backpacker:getFreeRecipes():add("Make Snare Trap");
-    backpacker:getFreeRecipes():add("Make Wooden Cage Trap");
+    backpacker:getFreeRecipes():add("Make Wooden Box Trap");
     local hunter = TraitFactory.addTrait("Hunter", getText("UI_trait_Hunter"), 8, getText("UI_trait_HunterDesc"), false);
     hunter:addXPBoost(Perks.Aiming, 1);
     hunter:addXPBoost(Perks.Trapping, 1);
@@ -111,7 +111,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     hunter:addXPBoost(Perks.SmallBlade, 1);
     hunter:getFreeRecipes():add("Make Stick Trap");
     hunter:getFreeRecipes():add("Make Snare Trap");
-    hunter:getFreeRecipes():add("Make Wooden Cage Trap");
+    hunter:getFreeRecipes():add("Make Wooden Box Trap");
     hunter:getFreeRecipes():add("Make Trap Box");
     hunter:getFreeRecipes():add("Make Cage Trap");
 
@@ -351,24 +351,25 @@ DTBaseGameCharacterDetails.DoTraits = function()
 
     -- TRAITS THAT CAN'T BE PICKED WITH "PhysicallyActive" TRAIT.
     TraitFactory.setMutualExclusive("PhysicallyActive", "PhysicallyActive2");
-
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Very Underweight");
+    
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Underweight");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Very Underweight");
     TraitFactory.setMutualExclusive("PhysicallyActive", "Overweight");
     TraitFactory.setMutualExclusive("PhysicallyActive", "Obese");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Feeble");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Weak");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Out of Shape");
-    TraitFactory.setMutualExclusive("PhysicallyActive", "Unfit");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Feeble");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Weak");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Out of Shape");
+    --TraitFactory.setMutualExclusive("PhysicallyActive", "Unfit");
     
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Very Underweight");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Underweight");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Very Underweight");
     TraitFactory.setMutualExclusive("PhysicallyActive2", "Overweight");
     TraitFactory.setMutualExclusive("PhysicallyActive2", "Obese");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Feeble");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Weak");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Out of Shape");
-    TraitFactory.setMutualExclusive("PhysicallyActive2", "Unfit");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Feeble");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Weak");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Out of Shape");
+    --TraitFactory.setMutualExclusive("PhysicallyActive2", "Unfit");
     
-
     -- "Desensitized" && "Pacifist" EXCLUSION.
     TraitFactory.setMutualExclusive("Desensitized", "Pacifist");
 
@@ -468,7 +469,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         parkranger:addXPBoost(Perks.LongBlade, 1);
         parkranger:getFreeRecipes():add("Make Stick Trap");
         parkranger:getFreeRecipes():add("Make Snare Trap");
-        parkranger:getFreeRecipes():add("Make Wooden Cage Trap");
+        parkranger:getFreeRecipes():add("Make Wooden Box Trap");
         parkranger:getFreeRecipes():add("Make Trap Box");
         parkranger:getFreeRecipes():add("Make Cage Trap");
     else
@@ -481,7 +482,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         parkranger:addXPBoost(Perks.LongBlade, 1);
         parkranger:getFreeRecipes():add("Make Stick Trap");
         parkranger:getFreeRecipes():add("Make Snare Trap");
-        parkranger:getFreeRecipes():add("Make Wooden Cage Trap");
+        parkranger:getFreeRecipes():add("Make Wooden Box Trap");
         parkranger:getFreeRecipes():add("Make Trap Box");
         parkranger:getFreeRecipes():add("Make Cage Trap");
     end
@@ -533,6 +534,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    chef:addXPBoost(Perks.Maintenance, 1);
 	    chef:addXPBoost(Perks.SmallBlade, 1);
         chef:addFreeTrait("Dextrous2");
+        chef:addFreeTrait("Nutritionist2");
         chef:getFreeRecipes():add("Make Cake Batter");
         chef:getFreeRecipes():add("Make Pie Dough");
         chef:getFreeRecipes():add("Make Bread Dough");
@@ -549,6 +551,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    chef:addXPBoost(Perks.Maintenance, 1);
 	    chef:addXPBoost(Perks.SmallBlade, 1);
         chef:addFreeTrait("Dextrous2");
+        chef:addFreeTrait("Nutritionist2");
         chef:getFreeRecipes():add("Make Cake Batter");
         chef:getFreeRecipes():add("Make Pie Dough");
         chef:getFreeRecipes():add("Make Bread Dough");
