@@ -644,8 +644,23 @@ On Steam, Hotfix 13 Oct 2022:
 A) Updated Russian Translation.
 B) Reverted some exclusions to Physically Active leaving only: OVerweight and Obese (from latest update) as a hotfix until a better fix is developed for duplicated traits with Snake's modpack installed.
 
-Not on Steam yet:
+On Steam, Hotfix 1 Nov 2022:
 A) Fixed small bug to prevent Park Ranger to study the berries and mushrooms as it already has Herbalist trait.
 B) Pass Out:
 - Since 41.78 the Pass Out mechanic stopped working as the code to force the player to sleep is doing nothing, fixed this by using different code. 
 - Added a minor check for Pass Out mechanic that won't trigger the Pass Out if the player is Aiming (to avoid Pass Out while fighting without moving).
+
+On Steam, Hotfix 1 Nov 2022:
+A) Fixed small bug to prevent Park Ranger to study the berries and mushrooms as it already has Herbalist trait.
+B) Pass Out:
+- Since 41.78 the Pass Out mechanic stopped working as the code to force the player to sleep is doing nothing, fixed this by using different code. 
+- Added a minor check for Pass Out mechanic that won't trigger the Pass Out if the player is Aiming (to avoid Pass Out while fighting without moving).
+
+Not on Steam yet:
+A) Fix for Cook trait translation.
+B) Added BerryPoisonIvy to study defs, now all berries can be studied to get Herbalist.
+C) Slighly increased the threshold to obtain Herbalist.
+D) Chef profession: Nutritionist trait added as a free trait.
+E) Entirely redone the trait by levels system, now each trait will require different levels based on the profession picked making all professions easier to obtain certain traits but harder to obtain others.
+F) Entirely reworked the fracture by heavy load system. It will now take into consideration new factors: Flimsy/Frail, Anorexia, Weak/Feeble/Stout/Strong, Lucky/Unlucky, Strongback/Metalstrongback from Snake's modpack, if the player is walking, running or sprinting.
+G) Fix for recipe name "Make Wooden Box Trap"

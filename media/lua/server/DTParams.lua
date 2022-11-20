@@ -206,3 +206,9 @@ local waffles = ScriptManager.instance:getItem("Base.WafflesRecipe");
 if waffles then
 	waffles:DoParam("OnEat = OnEat_Waffles");
 end
+
+-- ROSEHIPS
+local rosehips = ScriptManager.instance:getItem("Base.Rosehips");
+if rosehips then
+	rosehips:DoParam("OnEat = OnEat_Rosehips");
+end

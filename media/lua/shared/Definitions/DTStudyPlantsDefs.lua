@@ -10,6 +10,7 @@ StudyPlantsDefs["BerryGeneric5"]    = {Type= "Berry", FullType="Base.BerryGeneri
 StudyPlantsDefs["BeautyBerry"]      = {Type= "Berry", FullType="Base.BeautyBerry" }
 StudyPlantsDefs["HollyBerry"]       = {Type= "Berry", FullType="Base.HollyBerry" }
 StudyPlantsDefs["WinterBerry"]      = {Type= "Berry", FullType="Base.WinterBerry" }
+StudyPlantsDefs["BerryPoisonIvy"]      = {Type= "Berry", FullType="Base.BerryPoisonIvy" }
 StudyPlantsDefs["MushroomGeneric1"] = {Type= "Mushroom", FullType="Base.MushroomGeneric1" }
 StudyPlantsDefs["MushroomGeneric2"] = {Type= "Mushroom", FullType="Base.MushroomGeneric2" }
 StudyPlantsDefs["MushroomGeneric3"] = {Type= "Mushroom", FullType="Base.MushroomGeneric3" }

@@ -51,6 +51,8 @@ function DTEveryOneMinuteMain()
         DTAllergy.allergyMoodleLv2(player);
         DTAllergy.allergyMoodleLv3(player);
         DTAllergy.allergyMoodleLv4(player);
+
+        fracturesIfHeavyLoad(player);
         
     end
 end
@@ -71,7 +73,6 @@ function DTEveryTenMinutesMain()
         activeSedentaryTraits(player);
         nightmaresTrait(player);
            
-        fracturesIfHeavyLoad(player);
         expandedWetnessMoodle(player);
         expandedHasAColdMoodle(player);
         expandedSickMoodle(player);
