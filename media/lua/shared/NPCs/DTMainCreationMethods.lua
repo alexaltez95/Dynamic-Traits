@@ -534,6 +534,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    chef:addXPBoost(Perks.Maintenance, 1);
 	    chef:addXPBoost(Perks.SmallBlade, 1);
         chef:addFreeTrait("Dextrous2");
+        chef:addFreeTrait("Nutritionist2");
         chef:getFreeRecipes():add("Make Cake Batter");
         chef:getFreeRecipes():add("Make Pie Dough");
         chef:getFreeRecipes():add("Make Bread Dough");
@@ -550,6 +551,7 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    chef:addXPBoost(Perks.Maintenance, 1);
 	    chef:addXPBoost(Perks.SmallBlade, 1);
         chef:addFreeTrait("Dextrous2");
+        chef:addFreeTrait("Nutritionist2");
         chef:getFreeRecipes():add("Make Cake Batter");
         chef:getFreeRecipes():add("Make Pie Dough");
         chef:getFreeRecipes():add("Make Bread Dough");

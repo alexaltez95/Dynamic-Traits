@@ -654,3 +654,5 @@ Not on Steam yet:
 A) Fix for Cook trait translation.
 B) Added BerryPoisonIvy to study defs, now all berries can be studied to get Herbalist.
 C) Slighly increased the threshold to obtain Herbalist.
+D) Chef profession: Nutritionist trait added as a free trait.
+E) Entirely redone the trait by levels system, now each trait will require different levels based on the profession picked making all professions easier to obtain certain traits but harder to obtain others.
