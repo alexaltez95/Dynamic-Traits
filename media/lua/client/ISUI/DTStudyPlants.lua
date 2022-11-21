@@ -91,8 +91,15 @@ end
 
 StudyPlants.EquipPlant = function(item, player)
 	if not item:isEquipped() then
-		-- equip the item first
-		ISTimedActionQueue.add(ISEquipWeaponAction:new(player, item, 50, true, false))
+		-- Equip the berry/mushroom to study it.
+		ISTimedActionQueue.add(ISEquipWeaponAction:new(player, item, 50, true, false));
+	end
+end
+
+StudyPlants.UnequipPlant = function(item, player)
+	if item:isEquipped() then
+		-- Unequip the berry/mushroom after it was studied.
+		ISTimedActionQueue.add(ISUnequipAction:new(player, item, 50));
 	end
 end
 
