@@ -46,6 +46,7 @@ function StudyPlantAction:perform()
 			self.character:Say(getText("IGUI_PlayerText_PlantStudyAlreadyDone"));
 		end
 	end
+	StudyPlants.UnequipPlant(self.item, self.character);
 end
 
 function StudyPlantAction:new(character, item, time)
@@ -54,7 +55,7 @@ function StudyPlantAction:new(character, item, time)
 	self.__index = self;
 	o.character = character;
 	o.item = item;
-	o.stopOnWalk = true;
+	o.stopOnWalk = false;
 	o.stopOnRun = true;
 	o.maxTime = time;
 	return o;
