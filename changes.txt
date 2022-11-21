@@ -665,3 +665,4 @@ E) Entirely redone the trait by levels system, now each trait will require diffe
 F) Entirely reworked the fracture by heavy load system. It will now take into consideration new factors: Flimsy/Frail, Anorexia, Weak/Feeble/Stout/Strong, Lucky/Unlucky, Strongback/Metalstrongback from Snake's modpack, if the player is walking, running or sprinting.
 G) Fix for recipe name "Make Wooden Box Trap".
 H) Added Rosehips to the Wild Plants Allergy trait.
+I) Heavily decreased the required threshold required to remove All Thumbs and Disorganized (it was very tedious to remove both of them). The positive ones remains the same.
