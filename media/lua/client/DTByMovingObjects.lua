@@ -96,14 +96,14 @@ function traitsByMovingObjects(player)
     --print("DT Logger: running traitsByMovingObjects function");
     -- CHECK IF THE PLAYER ACHIEVED THE REQUIREMENTS TO REMOVE/GAIN THE TRAITS
     -- ALL THUMBS/DEXTROUS
-    if player:getModData().DTatdTraits >= 0 and player:HasTrait("AllThumbs") then
+    if player:getModData().DTatdTraits >= -75000 and player:HasTrait("AllThumbs") then
         player:getTraits():remove("AllThumbs");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AllThumbs"), false, HaloTextHelper.getColorGreen());
     elseif player:getModData().DTatdTraits >= 200000 and not player:HasTrait("Dextrous") then
         player:getTraits():add("Dextrous");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Dexterous"), true, HaloTextHelper.getColorGreen());
     -- ORGANIZED/DISORGANIZED
-    elseif player:getModData().DTdoTraits >= 0 and player:HasTrait("Disorganized") then
+    elseif player:getModData().DTdoTraits >= -100000 and player:HasTrait("Disorganized") then
         player:getTraits():remove("Disorganized");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Disorganized"), false, HaloTextHelper.getColorGreen());
     elseif player:getModData().DTdoTraits >= 300000 and not player:HasTrait("Organized") then
