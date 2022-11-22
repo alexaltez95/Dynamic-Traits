@@ -669,3 +669,7 @@ E) Entirely reworked the fracture by heavy load system. It will now take into co
 F) Fix for recipe name "Make Wooden Box Trap".
 G) Added Rosehips to the Wild Plants Allergy trait.
 H) Heavily decreased the required threshold required to remove All Thumbs and Disorganized (it was very tedious to remove both of them). The positive ones remains the same.
+I) Anorexia trait:
+- Renamed it to Anorexia from Anorexy.
+- Code improvement (Logic remains the same).
+J) Angler trait and Fisherman profession now reduces negative Moodles while fishing.
