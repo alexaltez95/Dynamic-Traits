@@ -672,3 +672,4 @@ H) Heavily decreased the required threshold required to remove All Thumbs and Di
 I) Anorexia trait:
 - Renamed it to Anorexia from Anorexy.
 - Code improvement (Logic remains the same).
+J) Angler trait and Fisherman profession now reduces negative Moodles while fishing.
