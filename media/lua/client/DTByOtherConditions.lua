@@ -589,12 +589,11 @@ function alcoholicTrait(player)
     --print("DT Logger: DTthresholdToObtainAlcoholic value is " .. player:getModData().DTthresholdToObtainAlcoholic);
 end
 
--- ANOREXY TRAIT
+-- ANOREXIA TRAIT
 function anorexyTrait(player)
     --print("DT Logger: running anorexyTrait function");
-    local currentWeight = player:getNutrition():getWeight();
-    if currentWeight < 65 then
-        -- Based on the Unhapyness the rate to obtain Anorexy is lower/higher.
+    if player:HasTrait("Emaciated") or player:HasTrait("Very Underweight") then
+        -- Based on the Unhapyness the rate to obtain Anorexia is lower/higher.
         if player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 1 then
             player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy - 2;
         elseif player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 2 then
@@ -606,7 +605,7 @@ function anorexyTrait(player)
         else
             player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy - 1;
         end
-        -- Based on the Stress the rate to obtain Anorexy is lower/higher.
+        -- Based on the Stress the rate to obtain Anorexia is lower/higher.
         if player:getMoodles():getMoodleLevel(MoodleType.Stress) == 1 then
             player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy - 2;
         elseif player:getMoodles():getMoodleLevel(MoodleType.Stress) == 2 then
@@ -618,25 +617,27 @@ function anorexyTrait(player)
         else
             player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy - 1;
         end
-        -- Being Lucky or Unlucky may increase/decrease the counter to obtain/remove Anorexy.
+        -- Being Lucky or Unlucky may increase/decrease the counter to obtain/remove Anorexia.
+        if ZombRand(10) == 0 then
+            player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + DTluckyUnluckyModifier(player, 7);
+        end
+    elseif player:HasTrait("Underweight") then
+        if player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Stress) == 0 then
+            player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 2;
+        else
+            player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 1;
+        end
+        -- Being Lucky or Unlucky may increase/decrease the counter to obtain/remove Anorexia.
         if ZombRand(10) == 0 then
             player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + DTluckyUnluckyModifier(player, 7);
         end
     else
-        if currentWeight >= 65 and currentWeight < 75 then
-            if player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Stress) == 0 then
-                player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 2;
-            else
-                player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 1;
-            end
-        elseif currentWeight >= 75 then
-            if player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Stress) == 0 then
-                player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 3;
-            else
-                player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 2;
-            end
+        if player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Stress) == 0 then
+            player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 3;
+        else
+            player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + 2;
         end
-        -- Being Lucky or Unlucky may increase/decrease the counter to obtain/remove Anorexy.
+        -- Being Lucky or Unlucky may increase/decrease the counter to obtain/remove Anorexia.
         if ZombRand(10) == 0 then
             player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + DTluckyUnluckyModifier(player, 7);
         end
@@ -647,7 +648,7 @@ function anorexyTrait(player)
     elseif player:getModData().DTthresholdToObtainLoseAnorexy > 1080 then
         player:getModData().DTthresholdToObtainLoseAnorexy = 1080;
     end 
-    -- CHECK IF THE PLAYER ACHIEVED THE REQUIREMENTS TO OBTAIN OR REMOVE ANOREXY TRAIT
+    -- CHECK IF THE PLAYER ACHIEVED THE REQUIREMENTS TO OBTAIN OR REMOVE ANOREXIA TRAIT
     if player:getModData().DTthresholdToObtainLoseAnorexy >= 720 and player:HasTrait("Anorexy") then
         player:getTraits():remove("Anorexy");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Anorexy"), false, HaloTextHelper.getColorGreen());
@@ -699,9 +700,8 @@ function anorexyTraitPassiveSymptoms(player)
         DTincreaseFatigue(player, ZombRand(3), 0.10);
         -- ENDURANCE
         DTdecreaseEndurance(player, ZombRand(3), 0.10);
-        local currentWeight = player:getNutrition():getWeight();
-        -- IF ANOREXY AND MORE THAN 65KG's
-        if currentWeight >= 65 then
+        -- IF ANOREXIA AND MORE THAN 65KG's
+        if not player:HasTrait("Emaciated") and not player:HasTrait("Very Underweight") then
             -- UNHAPPYNESS
             DTincreaseUnhappyness(player, ZombRand(5), 10);
             -- STRESS
