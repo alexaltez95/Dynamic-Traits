@@ -673,3 +673,4 @@ I) Anorexia trait:
 - Renamed it to Anorexia from Anorexy.
 - Code improvement (Logic remains the same).
 J) Angler trait and Fisherman profession now reduces negative Moodles while fishing.
+L) Gum when consumed will remove the stressFromCigarettes without affecting the progress to remove Smoker trait.

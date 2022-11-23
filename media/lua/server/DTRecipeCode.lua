@@ -277,3 +277,11 @@ function OnEat_Rosehips(food, player)
 		DTAllergy.allergyIncrease(player, 30);
 	end
 end
+
+-- GUM
+function OnEat_Gum(food, player)
+	--print("DT Logger: running OnEat_Gum function")
+	if player:HasTrait("Smoker") then
+		player:getStats():setStressFromCigarettes(0);
+	end
+end
