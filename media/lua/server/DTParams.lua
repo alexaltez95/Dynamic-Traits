@@ -212,3 +212,9 @@ local rosehips = ScriptManager.instance:getItem("Base.Rosehips");
 if rosehips then
 	rosehips:DoParam("OnEat = OnEat_Rosehips");
 end
+
+-- GUM
+local gum = ScriptManager.instance:getItem("Base.Gum");
+if gum then
+	gum:DoParam("OnEat = OnEat_Gum");
+end
