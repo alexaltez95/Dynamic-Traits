@@ -4,11 +4,6 @@
 function DTOnPlayerUpdateMain(player)
     -- INITIALIZATIONS FOR AN EXISTING CHARACTER
     DTBaseGameCharacterDetails.DoExistingCharacterInitializations(player);
-    
-    -- MORE TRAITS COMPATIBILITY EVENTS CALL
-    if getActivatedMods():contains("DynamicMoreTraits") then
-        MTDBaseGameCharacterDetails.DoExistingCharacterInitializations(player);
-    end
 end
 Events.OnPlayerUpdate.Add(DTOnPlayerUpdateMain);
 
@@ -88,11 +83,6 @@ function DTEveryTenMinutesMain()
 
         if player:HasTrait("Bloodlust") then
             bloodlustTraitEffects(player);
-        end
-
-        -- MORE TRAITS COMPATIBILITY EVENTS CALL
-        if getActivatedMods():contains("DynamicMoreTraits") then
-            checkPeriodicallyCurrentTraits();
         end
     end
 end
