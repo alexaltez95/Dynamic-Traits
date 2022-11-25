@@ -54,7 +54,7 @@ function traitsGainsByKills(player)
                                 end
                             else
                                 if not player:HasTrait("Bloodlust") and player:HasTrait("Desensitized") then
-                                    if DTrandomNumberForKills(player, 12000) == 0 then
+                                    if DTrandomNumberForKills2(player, 15000) == 0 then
                                         player:getTraits():add("Bloodlust");
                                         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Bloodlust"), true, HaloTextHelper.getColorRed());
                                     end
@@ -88,7 +88,7 @@ function traitsGainsByKills(player)
                     end
                 else
                     if not player:HasTrait("Bloodlust") and player:HasTrait("Desensitized") then
-                        if DTrandomNumberForKills(player, 12000) == 0 then
+                        if DTrandomNumberForKills2(player, 15000) == 0 then
                             player:getTraits():add("Bloodlust");
                             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Bloodlust"), true, HaloTextHelper.getColorRed());
                         end
@@ -98,7 +98,7 @@ function traitsGainsByKills(player)
             elseif player:getModData().DTKillsPath == 3 then
                 --print("DT Logger: DTKillsPath is 3");
                 if not player:HasTrait("Bloodlust") then
-                    if DTrandomNumberForKills(player, 12000) == 0 then
+                    if DTrandomNumberForKills2(player, 15000) == 0 then
                         player:getTraits():add("Bloodlust");
                         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Bloodlust"), true, HaloTextHelper.getColorRed());
                     end
@@ -142,7 +142,7 @@ function traitsGainsByKills(player)
                             end
                         else
                             if not player:HasTrait("Bloodlust") and player:HasTrait("Desensitized") then
-                                if DTrandomNumberForKills(player, 12000) == 0 then
+                                if DTrandomNumberForKills2(player, 15000) == 0 then
                                     player:getTraits():add("Bloodlust");
                                     HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Bloodlust"), true, HaloTextHelper.getColorRed());
                                 end

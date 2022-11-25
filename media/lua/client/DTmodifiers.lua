@@ -233,6 +233,15 @@ function DTrandomNumberForKills(player, range)
     return randNum;
 end
 
+function DTrandomNumberForKills2(player, range)
+    --print("DT Logger: running DTrandomNumberForKills2 function");
+    local randNum = ZombRand(range - player:getZombieKills() + DTluckyUnluckyModifier(player, (range / 10)));
+    if randNum < 0 then
+        randNum = 0;
+    end
+    return randNum;
+end
+
 function DTincreaseWetness(player, chance, wetness)
     --print("DT Logger: running DTincreaseWetness function");
     --print("DT Logger: chance: " .. chance);

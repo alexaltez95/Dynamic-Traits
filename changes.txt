@@ -656,7 +656,7 @@ B) Pass Out:
 - Since 41.78 the Pass Out mechanic stopped working as the code to force the player to sleep is doing nothing, fixed this by using different code. 
 - Added a minor check for Pass Out mechanic that won't trigger the Pass Out if the player is Aiming (to avoid Pass Out while fighting without moving).
 
-On Steam, Update 22 Nov 2022:
+On Steam, Update 25 Nov 2022:
 A) Fix for Cook trait translation.
 B) Herbalist trait: 
 - Added BerryPoisonIvy to study defs, now all berries can be studied to get Herbalist.
@@ -674,4 +674,7 @@ I) Anorexia trait:
 - Code improvement (Logic remains the same).
 - Icon updated.
 J) Angler trait and Fisherman profession now reduces negative Moodles while fishing.
-L) Gum when consumed will remove the stressFromCigarettes without affecting the progress to remove Smoker trait.
+K) Gum when consumed will remove the stressFromCigarettes without affecting the progress to remove Smoker trait.
+L) Bloodlust trait:
+- Base range to be obtained changed from 12000 to 15000.
+- The system will now only consider the kills to decide if add the trait instead of kills + time survived as the other traits in the system.
