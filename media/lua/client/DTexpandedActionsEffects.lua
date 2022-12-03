@@ -103,6 +103,49 @@ function tweaksToSwingWeapon(player, weapon)
 	--print("player:getModData().DTObtainLoseActiveSedentary: " .. player:getModData().DTObtainLoseActiveSedentary);
 end
 
+function tweaksToPlayerMoving(player)
+    --print("DT Logger: running tweaksToPlayerMoving function");
+    -- Player is walking 
+    if player:isPlayerMoving() and not player:isRunning() and not player:isSprinting() then
+        --print("Player is walking");
+        if player:HasTrait("PhysicallyActive") then
+            DTdecreaseStress(player, 0.005);
+            DTdecreaseStressFromCigarettes(player, 0.005);
+            DTdecreaseBoredom(player, 0.5);
+            DTdecreaseUnhappyness(player, 0.5);
+            DTdecreaseAnger(player, 0.005);
+        end
+        -- Player is running 
+    elseif player:isRunning() then 
+        --print("Player is running");
+        if player:HasTrait("PhysicallyActive") then
+            DTdecreaseStress(player, 0.01);
+            DTdecreaseStressFromCigarettes(player, 0.01);
+            DTdecreaseBoredom(player, 1);
+            DTdecreaseUnhappyness(player, 1);
+            DTdecreaseAnger(player, 0.01);
+        end
+        if player:HasTrait("Prodigy") then 
+			player:getXp():AddXP(Perks.Fitness, 3);
+		end
+        player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary + 1;
+        -- Player is sprinting
+    elseif player:isSprinting() then 
+        --print("Player is sprinting");
+        if player:HasTrait("PhysicallyActive") then
+            DTdecreaseStress(player, 0.015);
+            DTdecreaseStressFromCigarettes(player, 0.015);
+            DTdecreaseBoredom(player, 1.5);
+            DTdecreaseUnhappyness(player, 1.5);
+            DTdecreaseAnger(player, 0.015);
+        end
+        if player:HasTrait("Prodigy") then 
+			player:getXp():AddXP(Perks.Fitness, 5);
+		end
+        player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary + 2;
+    end
+end
+
 function onPlayerHittingAZombie(player, target, weapon, damage)
     --print("DT Logger: running onPlayerHittingAZombie function");
     if target:isZombie() then
