@@ -678,3 +678,6 @@ K) Gum when consumed will remove the stressFromCigarettes without affecting the 
 L) Bloodlust trait:
 - Base range to be obtained changed from 12000 to 15000.
 - The system will now only consider the kills to decide if add the trait instead of kills + time survived as the other traits in the system.
+
+Not on Steam yet:
+A) Buffed a little bit the benefits to remove Smoker, Alcoholic and Anorexia by doing exercise.

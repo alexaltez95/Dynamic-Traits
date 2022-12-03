@@ -256,16 +256,16 @@ function ISFitnessAction:exeLooped()
 	    player:getModData().DTObtainLoseActiveSedentary = 70000;
 	end
     -- IF THE ROLL IS 0 THEN THE NEXT TRAITS ARE POSITIVELY AFFECTED: SMOKER, ALCOHOLIC, ANOREXIC
-    if ZombRand(15) == 0 then
+    if ZombRand(10) == 0 then
         -- SMOKER
         if player:HasTrait("Smoker") then
-            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + ZombRand(5);
+            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + ZombRand(7);
         end
         -- ALCOHOLIC
-        player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink + ZombRand(3);
-        player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic - ZombRand(3);
+        player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink + ZombRand(7);
+        player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic - ZombRand(7);
         -- ANOREXIC
-        player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + ZombRand(7);
+        player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + ZombRand(10);
     end
     DTincreaseWetness(player, 0, 1);
     --print("DT Logger: end of ISFitnessAction:exeLooped function")
