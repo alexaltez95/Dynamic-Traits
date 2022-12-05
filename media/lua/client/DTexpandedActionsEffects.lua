@@ -109,11 +109,11 @@ function tweaksToPlayerMoving(player)
     if player:isPlayerMoving() and not player:isRunning() and not player:isSprinting() then
         --print("Player is walking");
         if player:HasTrait("PhysicallyActive") then
-            DTdecreaseStress(player, 0.005);
-            DTdecreaseStressFromCigarettes(player, 0.005);
-            DTdecreaseBoredom(player, 0.5);
-            DTdecreaseUnhappyness(player, 0.5);
-            DTdecreaseAnger(player, 0.005);
+            DTdecreaseStress(player, 0.003);
+            DTdecreaseStressFromCigarettes(player, 0.003);
+            DTdecreaseBoredom(player, 0.3);
+            DTdecreaseUnhappyness(player, 0.3);
+            DTdecreaseAnger(player, 0.003);
         end
         -- Player is running 
     elseif player:isRunning() then 

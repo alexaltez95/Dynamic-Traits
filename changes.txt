@@ -681,3 +681,12 @@ L) Bloodlust trait:
 
 Not on Steam yet:
 A) Buffed a little bit the benefits to remove Smoker, Alcoholic and Anorexia by doing exercise.
+B) Buffed/Nerfed Lucky/Unlucky modifier for Agora/Claustro traits. (If you have Lucky, it will be a buff, if you have Unlucky, it will be a debuff).
+C) Physically active trait:
+- Running and Sprinting will now help to obtain the trait (Chopping trees, Fighting and doing exercise are still valid ways to obtain it).
+- Walking, Running and Sprinting will now apply the positive effects. (Walking being the one with the lower effect).
+D) Prodigy Trait:
+- Running and Sprinting will grant extra XP if the trait is present.
+E) Overdose: 
+- Energy drinks overdose reduced from 35 to 30.
+- Maximum energy drinks overdose reduced from 70 to 65 (Now even with Weak Stomach, the player won't fall under the latest level of the Moodle which can kill the player).
