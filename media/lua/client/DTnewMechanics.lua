@@ -61,12 +61,12 @@ DTOverdose = {}
 -- Snake's modpack energy drink & tragos overdose
 DTOverdose.energyDrinkOverdose = function(player)
 	--print("DT Logger: running DTOverdose.energyDrinkOverdose");
-	DTOverdose.overdoseIncrease(player, 35);
+	DTOverdose.overdoseIncrease(player, 30);
 end
 
 DTOverdose.maximumEnergyDrinkOverdose = function(player)
 	--print("DT Logger: running DTOverdose.energyDrinkOverdose");
-	DTOverdose.overdoseIncrease(player, 70);
+	DTOverdose.overdoseIncrease(player, 65);
 end
 
 DTOverdose.tragosOverdose = function(player)
