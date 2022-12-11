@@ -48,6 +48,8 @@ function DTEveryOneMinuteMain()
         DTAllergy.allergyMoodleLv4(player);
 
         fracturesIfHeavyLoad(player);
+
+        tweaksToPlayerMoving(player)
         
     end
 end

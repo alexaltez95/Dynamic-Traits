@@ -483,7 +483,7 @@ function agoraphobicClaustrophobicTraits(player)
 end
 function luckyUnluckyEffectsForAgoraClaustroTraits(player)
     --print("DT Logger: running luckyUnluckyEffectsForAgoraClaustroTraits function");
-    if ZombRand(15) == 0 then
+    if ZombRand(10) == 0 then
         player:getModData().DTagoraClaustroCounter = player:getModData().DTagoraClaustroCounter + DTluckyUnluckyModifier(player, 10);
     end
 end
