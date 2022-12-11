@@ -114,6 +114,11 @@ function tweaksToPlayerMoving(player)
             DTdecreaseBoredom(player, 0.3);
             DTdecreaseUnhappyness(player, 0.3);
             DTdecreaseAnger(player, 0.003);
+        elseif player:HasTrait("Sedentary") then
+            DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(5));
+            DTapplyPain(player, ZombRand(3), "UpperLeg_R", ZombRand(5));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_L", ZombRand(5));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_R", ZombRand(5));
         end
         -- Player is running 
     elseif player:isRunning() then 
@@ -124,6 +129,11 @@ function tweaksToPlayerMoving(player)
             DTdecreaseBoredom(player, 1);
             DTdecreaseUnhappyness(player, 1);
             DTdecreaseAnger(player, 0.01);
+        elseif player:HasTrait("Sedentary") then
+            DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(7));
+            DTapplyPain(player, ZombRand(3), "UpperLeg_R", ZombRand(7));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_L", ZombRand(7));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_R", ZombRand(7));
         end
         if player:HasTrait("Prodigy") then 
 			player:getXp():AddXP(Perks.Fitness, 3);
@@ -138,12 +148,21 @@ function tweaksToPlayerMoving(player)
             DTdecreaseBoredom(player, 1.5);
             DTdecreaseUnhappyness(player, 1.5);
             DTdecreaseAnger(player, 0.015);
+        elseif player:HasTrait("Sedentary") then
+            DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(10));
+            DTapplyPain(player, ZombRand(3), "UpperLeg_R", ZombRand(10));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_L", ZombRand(10));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_R", ZombRand(10));
         end
         if player:HasTrait("Prodigy") then 
 			player:getXp():AddXP(Perks.Fitness, 5);
 		end
         player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary + 2;
     end
+    if player:getModData().DTObtainLoseActiveSedentary > 70000 then
+        player:getModData().DTObtainLoseActiveSedentary = 70000;
+    end
+    --print("player:getModData().DTObtainLoseActiveSedentary: " .. player:getModData().DTObtainLoseActiveSedentary);
 end
 
 function onPlayerHittingAZombie(player, target, weapon, damage)
