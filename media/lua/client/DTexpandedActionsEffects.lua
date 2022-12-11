@@ -114,11 +114,6 @@ function tweaksToPlayerMoving(player)
             DTdecreaseBoredom(player, 0.3);
             DTdecreaseUnhappyness(player, 0.3);
             DTdecreaseAnger(player, 0.003);
-        elseif player:HasTrait("Sedentary") then
-            DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(5));
-            DTapplyPain(player, ZombRand(3), "UpperLeg_R", ZombRand(5));
-            DTapplyPain(player, ZombRand(3), "LowerLeg_L", ZombRand(5));
-            DTapplyPain(player, ZombRand(3), "LowerLeg_R", ZombRand(5));
         end
         -- Player is running 
     elseif player:isRunning() then 
