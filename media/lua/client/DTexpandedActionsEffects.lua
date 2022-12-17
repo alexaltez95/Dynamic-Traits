@@ -103,6 +103,63 @@ function tweaksToSwingWeapon(player, weapon)
 	--print("player:getModData().DTObtainLoseActiveSedentary: " .. player:getModData().DTObtainLoseActiveSedentary);
 end
 
+function tweaksToPlayerMoving(player)
+    --print("DT Logger: running tweaksToPlayerMoving function");
+    -- Player is walking 
+    if player:isPlayerMoving() and not player:isRunning() and not player:isSprinting() then
+        --print("Player is walking");
+        if player:HasTrait("PhysicallyActive") then
+            DTdecreaseStress(player, 0.003);
+            DTdecreaseStressFromCigarettes(player, 0.003);
+            DTdecreaseBoredom(player, 0.3);
+            DTdecreaseUnhappyness(player, 0.3);
+            DTdecreaseAnger(player, 0.003);
+        end
+        -- Player is running 
+    elseif player:isRunning() then 
+        --print("Player is running");
+        if player:HasTrait("PhysicallyActive") then
+            DTdecreaseStress(player, 0.01);
+            DTdecreaseStressFromCigarettes(player, 0.01);
+            DTdecreaseBoredom(player, 1);
+            DTdecreaseUnhappyness(player, 1);
+            DTdecreaseAnger(player, 0.01);
+        elseif player:HasTrait("Sedentary") then
+            DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(7));
+            DTapplyPain(player, ZombRand(3), "UpperLeg_R", ZombRand(7));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_L", ZombRand(7));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_R", ZombRand(7));
+        end
+        if player:HasTrait("Prodigy") then 
+			player:getXp():AddXP(Perks.Fitness, 3);
+		end
+        player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary + 1;
+        -- Player is sprinting
+    elseif player:isSprinting() then 
+        --print("Player is sprinting");
+        if player:HasTrait("PhysicallyActive") then
+            DTdecreaseStress(player, 0.015);
+            DTdecreaseStressFromCigarettes(player, 0.015);
+            DTdecreaseBoredom(player, 1.5);
+            DTdecreaseUnhappyness(player, 1.5);
+            DTdecreaseAnger(player, 0.015);
+        elseif player:HasTrait("Sedentary") then
+            DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(10));
+            DTapplyPain(player, ZombRand(3), "UpperLeg_R", ZombRand(10));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_L", ZombRand(10));
+            DTapplyPain(player, ZombRand(3), "LowerLeg_R", ZombRand(10));
+        end
+        if player:HasTrait("Prodigy") then 
+			player:getXp():AddXP(Perks.Fitness, 5);
+		end
+        player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary + 2;
+    end
+    if player:getModData().DTObtainLoseActiveSedentary > 70000 then
+        player:getModData().DTObtainLoseActiveSedentary = 70000;
+    end
+    --print("player:getModData().DTObtainLoseActiveSedentary: " .. player:getModData().DTObtainLoseActiveSedentary);
+end
+
 function onPlayerHittingAZombie(player, target, weapon, damage)
     --print("DT Logger: running onPlayerHittingAZombie function");
     if target:isZombie() then
@@ -256,16 +313,16 @@ function ISFitnessAction:exeLooped()
 	    player:getModData().DTObtainLoseActiveSedentary = 70000;
 	end
     -- IF THE ROLL IS 0 THEN THE NEXT TRAITS ARE POSITIVELY AFFECTED: SMOKER, ALCOHOLIC, ANOREXIC
-    if ZombRand(15) == 0 then
+    if ZombRand(10) == 0 then
         -- SMOKER
         if player:HasTrait("Smoker") then
-            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + ZombRand(5);
+            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + ZombRand(7);
         end
         -- ALCOHOLIC
-        player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink + ZombRand(3);
-        player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic - ZombRand(3);
+        player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink + ZombRand(7);
+        player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic - ZombRand(7);
         -- ANOREXIC
-        player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + ZombRand(7);
+        player:getModData().DTthresholdToObtainLoseAnorexy = player:getModData().DTthresholdToObtainLoseAnorexy + ZombRand(10);
     end
     DTincreaseWetness(player, 0, 1);
     --print("DT Logger: end of ISFitnessAction:exeLooped function")

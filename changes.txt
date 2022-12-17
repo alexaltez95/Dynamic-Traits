@@ -678,3 +678,17 @@ K) Gum when consumed will remove the stressFromCigarettes without affecting the 
 L) Bloodlust trait:
 - Base range to be obtained changed from 12000 to 15000.
 - The system will now only consider the kills to decide if add the trait instead of kills + time survived as the other traits in the system.
+
+Not on Steam yet:
+A) Buffed a little bit the benefits to remove Smoker, Alcoholic and Anorexia by doing exercise.
+B) Buffed/Nerfed Lucky/Unlucky modifier for Agora/Claustro traits. (If you have Lucky, it will be a buff, if you have Unlucky, it will be a debuff).
+C) Physically active trait:
+- Running and Sprinting will now help to obtain the trait (Chopping trees, Fighting and doing exercise are still valid ways to obtain it).
+- Walking, Running and Sprinting will now apply the positive effects. (Walking being the one with the lower effect).
+D) Sedentary trait:
+- Running and sprinting now generates pain in the legs.
+E) Prodigy Trait:
+- Running and Sprinting will grant extra XP if the trait is present.
+F) Overdose:
+- Energy drinks overdose reduced from 35 to 30.
+- Maximum energy drinks overdose reduced from 70 to 65 (Now even with Weak Stomach, the player won't fall under the latest level of the Moodle which can kill the player).
