@@ -61,3 +61,56 @@ MoodleAPI.AddMoodle("DTLGAllergy1", "media/ui/moodles/dtlgallergy.png", "BAD", g
 MoodleAPI.AddMoodle("DTLGAllergy2", "media/ui/moodles/dtlgallergy.png", "BAD", getDTLGAllergyMoodleValue2);
 MoodleAPI.AddMoodle("DTLGAllergy3", "media/ui/moodles/dtlgallergy.png", "BAD", getDTLGAllergyMoodleValue3);
 MoodleAPI.AddMoodle("DTLGAllergy4", "media/ui/moodles/dtlgallergy.png", "BAD", getDTLGAllergyMoodleValue4);
+
+
+local function getBloodlustMoodleValue2()
+    local player = getPlayer();
+    if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and
+            player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
+        if player:getModData().DTtimesinceLastKill >= 36 and player:getModData().DTtimesinceLastKill <= 72 then
+            return 2;
+        end
+        return 0;
+    else
+        if player:getModData().DTtimesinceLastKill >= 12 and player:getModData().DTtimesinceLastKill <= 24 then
+            return 2;
+        end
+        return 0;
+    end
+end
+
+local function getBloodlustMoodleValue3()
+    local player = getPlayer();
+    if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and
+            player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
+        if player:getModData().DTtimesinceLastKill > 72 and player:getModData().DTtimesinceLastKill <= 120 then
+            return 3;
+        end
+        return 0;
+    else
+        if player:getModData().DTtimesinceLastKill > 24 and player:getModData().DTtimesinceLastKill <= 48 then
+            return 3;
+        end
+        return 0;
+    end
+end
+
+local function getBloodlustMoodleValue4()
+    local player = getPlayer();
+    if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and
+            player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
+        if player:getModData().DTtimesinceLastKill > 120 then
+            return 4;
+        end
+        return 0;
+    else
+        if player:getModData().DTtimesinceLastKill > 48 then
+            return 4;
+        end
+        return 0;
+    end
+end
+
+MoodleAPI.AddMoodle("DTBloodlust2", "media/ui/moodles/dtbloodlust.png", "BAD", getBloodlustMoodleValue2);
+MoodleAPI.AddMoodle("DTBloodlust3", "media/ui/moodles/dtbloodlust.png", "BAD", getBloodlustMoodleValue3);
+MoodleAPI.AddMoodle("DTBloodlust4", "media/ui/moodles/dtbloodlust.png", "BAD", getBloodlustMoodleValue4);

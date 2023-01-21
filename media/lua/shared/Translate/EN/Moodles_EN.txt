@@ -15,5 +15,12 @@ Moodles_EN = {
 	Moodles_Desc_DTLGAllergy3_lvl3 = "Itching almost all over the body. The pain increases a lot.",
 	Moodles_DTLGAllergy4_lvl4 = "Anaphylaxis",
 	Moodles_Desc_DTLGAllergy4_lvl4 = "The allergy has taken over your whole body. You are suffocating, your fatigue, tiredness and health decrease.",
+	
+	Moodles_DTBloodlust2_lvl2 = "Bloodlust",
+	Moodles_Desc_DTBloodlust2_lvl2 = "You start thinking about your next victim.",
+	Moodles_DTBloodlust3_lvl3 = "Bloodlust",
+	Moodles_Desc_DTBloodlust3_lvl3 = "Long time without killing anyone, your mood is affected.",
+	Moodles_DTBloodlust4_lvl4 = "Bloodlust",
+	Moodles_Desc_DTBloodlust4_lvl4 = "Too long without killing anyone. You start to hear things.",
 
 }
