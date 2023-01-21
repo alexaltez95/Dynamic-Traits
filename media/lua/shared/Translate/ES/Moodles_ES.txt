@@ -15,5 +15,12 @@ Moodles_ES = {
 	Moodles_Desc_DTLGAllergy3_lvl3 = "Comezón en casi todo el cuerpo. El dolor aumenta mucho.",
 	Moodles_DTLGAllergy4_lvl4 = "Anafilaxia",
 	Moodles_Desc_DTLGAllergy4_lvl4 = "La alergia ha tomado todo tu cuerpo. Te estas asfixiando, tu fatiga, cansancio y salud disminuyen.",
+	
+	Moodles_DTBloodlust2_lvl2 = "Sed de sangre",
+	Moodles_Desc_DTBloodlust2_lvl2 = "Comienzas a pensar en tu próxima víctima.",
+	Moodles_DTBloodlust3_lvl3 = "Sed de sangre",
+	Moodles_Desc_DTBloodlust3_lvl3 = "Mucho tiempo sin matar a nadie, tu estado de ánimo se ve afectado.",
+	Moodles_DTBloodlust4_lvl4 = "Sed de sangre",
+	Moodles_Desc_DTBloodlust4_lvl4 = "Demasiado tiempo sin matar a nadie. Comienzas a escuchar cosas.",
 
 }
