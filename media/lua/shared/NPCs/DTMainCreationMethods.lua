@@ -1092,6 +1092,9 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     if player:getModData().DTpassingOut == nil then
         player:getModData().DTpassingOut = 0;
     end
+    if player:getModData().DTpassingOutQuietTime == nil then
+        player:getModData().DTpassingOutQuietTime = 0;
+    end
 end
 
 ----------------------------------------------------
@@ -1394,6 +1397,9 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         -- INITIALIZATION FOR PASSING OUT
         if player:getModData().DTpassingOut == nil then
             player:getModData().DTpassingOut = 0;
+        end
+        if player:getModData().DTpassingOutQuietTime == nil then
+            player:getModData().DTpassingOutQuietTime = 0;
         end
     end
 end
