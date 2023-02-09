@@ -702,3 +702,8 @@ A) Passing Out mechanic:
 - Slightly decreased the rate the threshold increases every minute.
 - After the threshold is reached, the player needs to stay quiet for 7 in-game minutes (about 15 seconds real life) before passing out. (Quiet means no walking, running, sprinting or aiming). This gives enough time to put a bonfire for example. Doing one of those actions is considered as being "Active" which resets the quiet counter.
 - Added a new condition to when the threshold doesn't increase: having Lv3 or Lv4 of Hypothermia Moodle.
+B) Cats eyes trait:
+- Entirely reworked how it works.
+- Now it will be based on the square light levels instead of specific night hours, this means that even during the day the trait can be earned if in dark places.
+- If light level is under 0.5 the trait makes progress to be obtained. If above 0.5 the trait decreases progress and can be even removed.
+- Security Guard, Burglar, Fire Officer and Police Officer keeps having buffs to obtain the trait as they had before.

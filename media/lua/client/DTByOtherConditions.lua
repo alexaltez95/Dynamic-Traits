@@ -181,7 +181,47 @@ function outdoorsmanTrait(player)
     --print("DT Logger: DTOutdoorsCounter value is " .. player:getModData().DTOutdoorsCounter);
 end
 
+function catsEyes(player)
+    --print("DT Logger: running catsEyes function");
+    if not player:isAsleep() then
+        local playerSquare = player:getCurrentSquare();
+        if playerSquare == nil then
+            return
+        end
+        local lightLevel = playerSquare:getLightLevel(player:getPlayerNum());
+        --print("Square light level: " .. lightLevel);
+        if lightLevel <= 0.5 then
+            if player:getDescriptor():getProfession() == "securityguard" then
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 5 + (lightLevel * 4);
+            elseif player:getDescriptor():getProfession() == "burglar" then
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 4 + (lightLevel * 3);
+            elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 3 + (lightLevel * 2);
+            else
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 2 + lightLevel;
+            end
+        else
+            player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter - 0.2;
+        end
+    end
+    if player:getModData().DTCatsEyesCounter > 150000 then
+        player:getModData().DTCatsEyesCounter = 150000;
+    elseif player:getModData().DTCatsEyesCounter < 0 then
+        player:getModData().DTCatsEyesCounter = 0;
+    end
+    -- CHECK IF THE PLAYER ACHIEVED THE NECESSARY TO WIN CATS EYES
+    if not player:HasTrait("NightVision") and player:getModData().DTCatsEyesCounter >= 100000 then
+        player:getTraits():add("NightVision");
+        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NightVision"), true, HaloTextHelper.getColorGreen());
+    elseif player:HasTrait("NightVision") and player:getModData().DTCatsEyesCounter < 100000 then
+        player:getTraits():remove("NightVision");
+        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NightVision"), false, HaloTextHelper.getColorRed());
+    end
+    --print("DT Logger: DTCatsEyesCounter value is " .. player:getModData().DTCatsEyesCounter);
+end
+
 -- CATS EYES TRAIT
+--[[
 function catsEyes(player)
     --print("DT Logger: running catsEyes function");
     local gameTime = getGameTime();
@@ -240,6 +280,7 @@ function catsEyes(player)
     end
     --print("DT Logger: DTCatsEyesCounter value is " .. player:getModData().DTCatsEyesCounter);
 end
+--]]
 
 -- RAIN TRAITS
 function rainTraits(player)
