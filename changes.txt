@@ -679,7 +679,7 @@ L) Bloodlust trait:
 - Base range to be obtained changed from 12000 to 15000.
 - The system will now only consider the kills to decide if add the trait instead of kills + time survived as the other traits in the system.
 
-Not on Steam yet:
+On Steam, Update 17 Dec 2022:
 A) Buffed a little bit the benefits to remove Smoker, Alcoholic and Anorexia by doing exercise.
 B) Buffed/Nerfed Lucky/Unlucky modifier for Agora/Claustro traits. (If you have Lucky, it will be a buff, if you have Unlucky, it will be a debuff).
 C) Physically active trait:
@@ -692,3 +692,13 @@ E) Prodigy Trait:
 F) Overdose:
 - Energy drinks overdose reduced from 35 to 30.
 - Maximum energy drinks overdose reduced from 70 to 65 (Now even with Weak Stomach, the player won't fall under the latest level of the Moodle which can kill the player).
+
+On Steam, Update 06 Feb 2023:
+A) Added a Bloodlust Moodle.
+
+Not On Steam Yet:
+A) Passing Out mechanic:
+- Slightly increased the threshold before passing out.
+- Slightly decreased the rate the threshold increases every minute.
+- After the threshold is reached, the player needs to stay quiet for 7 in-game minutes (about 15 seconds real life) before passing out. (Quiet means no walking, running, sprinting or aiming). This gives enough time to put a bonfire for example. Doing one of those actions is considered as being "Active" which resets the quiet counter.
+- Added a new condition to when the threshold doesn't increase: having Lv3 or Lv4 of Hypothermia Moodle.
