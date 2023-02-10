@@ -201,7 +201,7 @@ function catsEyes(player)
                 player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 2 + lightLevel;
             end
         else
-            player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter - 0.2;
+            player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter - 0.3;
         end
     end
     if player:getModData().DTCatsEyesCounter > 150000 then
