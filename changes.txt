@@ -703,7 +703,12 @@ A) Passing Out mechanic:
 - After the threshold is reached, the player needs to stay quiet for 7 in-game minutes (about 15 seconds real life) before passing out. (Quiet means no walking, running, sprinting or aiming). This gives enough time to put a bonfire for example. Doing one of those actions is considered as being "Active" which resets the quiet counter.
 - Added a new condition to when the threshold doesn't increase: having Lv3 or Lv4 of Hypothermia Moodle.
 B) Cats eyes trait:
-- Entirely reworked how it works.
 - Now it will be based on the square light levels instead of specific night hours, this means that even during the day the trait can be earned if in dark places.
-- If light level is under 0.5 the trait makes progress to be obtained. If above 0.5 the trait decreases progress and can be even removed.
+- The trait can now be also removed (in the past once obtained, it was permanent).
+- If light level is under 0.5 the trait makes progress to be obtained. If above 0.5 the trait decreases progress and can be even removed. If the player already has Cats Eyes when above 0.5 an extra removal progress is added.
 - Security Guard, Burglar, Fire Officer and Police Officer keeps having buffs to obtain the trait as they had before.
+C) Outdoorsman traits:
+- Points changed from 6 to 8.
+- The trait can now be also removed (in the past once obtained, it was permanent).
+- The way to obtain it remains the same. To remove it the player needs to stay inside. If the trait is present and the player is inside or in a vehicle while weather conditions, it is removed faster (as the player would like to be outside). Having Pluviophile while inside and raining, removes it faster. Having Hiker while inside and snowing, removes it faster.
+- If the trait is present and the player is outside and not in a vehicle while raining or snowing, the Stress, Unhappiness and Anger decreases (fog and wind not considered as most of the time there's one of them).

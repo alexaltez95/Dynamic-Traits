@@ -27,10 +27,8 @@ function DTEveryOneMinuteMain()
         end
 
         catsEyes(player);
+        outdoorsmanTrait(player);
 
-        if not player:HasTrait("Outdoorsman") then
-            outdoorsmanTrait(player);
-        end
         increaseClothingWetnessUnderRain(player);
 
         if player:HasTrait("Bloodlust") then
