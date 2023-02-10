@@ -161,7 +161,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("SundayDriver", getText("UI_trait_SundayDriver"), -1, getText("UI_trait_SundayDriverDesc"), false);
     TraitFactory.addTrait("Nutritionist", getText("UI_trait_nutritionist"), 4, getText("UI_trait_nutritionistdesc"), false);
     TraitFactory.addTrait("Nutritionist2", getText("UI_trait_nutritionist"), 0, getText("UI_trait_nutritionistdesc"), true);
-    TraitFactory.addTrait("Outdoorsman", getText("UI_trait_outdoorsman"), 6, getText("UI_trait_outdoorsmandesc"), false);
+    TraitFactory.addTrait("Outdoorsman", getText("UI_trait_outdoorsman"), 8, getText("UI_trait_outdoorsmandesc"), false);
     TraitFactory.addTrait("NightVision", getText("UI_trait_NightVision"), 4, getText("UI_trait_NightVisionDesc"), false);
     TraitFactory.addTrait("Smoker", getText("UI_trait_Smoker"), -4, getText("UI_trait_SmokerDesc"), false);
     TraitFactory.addTrait("WeakStomach", getText("UI_trait_WeakStomach"), -3, getText("UI_trait_WeakStomachDesc"), false);
@@ -1114,7 +1114,10 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         player:getModData().DTisNervousWreck == nil or player:getModData().DTisMelancholic == nil or 
         player:getModData().DTPillsBeta == nil or player:getModData().DTPillsAntiDep == nil or 
         player:getModData().DTOverdose == nil or player:getModData().DTstressIntelligence == nil or 
-        player:getModData().DTunhappynessIntelligence == nil or player:getModData().DTboredomIntelligence == nil) then
+        player:getModData().DTunhappynessIntelligence == nil or player:getModData().DTboredomIntelligence == nil or
+        player:getModData().DTangerIntelligence == nil or player:getModData().DTPlantsKnowledge == nil or
+        player:getModData().DTLGAllergy == nil or player:getModData().DTpassingOut == nil or
+        player:getModData().DTpassingOutQuietTime == nil) then
 
         -- TRAITS CHANGE
         if player:HasTrait("PhysicallyActive2") then
