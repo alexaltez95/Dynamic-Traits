@@ -142,109 +142,16 @@ function rainTraits(player)
     --print("DT Logger: running rainTraits function");
     local climateManager = getClimateManager();
     local rainIntensity = climateManager:getRainIntensity();
-
+    --print("Rain Intensity: " .. rainIntensity)
     if player:isOutside() and player:getVehicle() == nil and rainIntensity > 0 then -- THE PLAYER NEEDS TO BE OUTSIDE, NOT IN A VEHICLE AND IT MUST BE RAINING
-        
-        -- Intensity 10
-        if rainIntensity > 0.90 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.033, 3.33, 0.033);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.033, 3.33, 0.033);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.8;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.8;
-            end
-        -- Intensity 9    
-        elseif rainIntensity > 0.80 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.031, 3.1, 0.031);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.031, 3.1, 0.031);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.6;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.6;
-            end
-        -- Intensity 8    
-        elseif rainIntensity > 0.70 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.029, 2.9, 0.029);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.029, 2.9, 0.029);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.4;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.4;
-            end
-        -- Intensity 7    
-        elseif rainIntensity > 0.60 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.027, 2.7, 0.027);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.027, 2.7, 0.027);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.2;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.2;
-            end
-        -- Intensity 6    
-        elseif rainIntensity > 0.50 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.025, 2.5, 0.025);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.025, 2.5, 0.025);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2;
-            end
-        -- Intensity 5    
-        elseif rainIntensity > 0.40 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.019, 1.9, 0.019);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.019, 1.9, 0.019);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.8;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.8;
-            end
-        -- Intensity 4    
-        elseif rainIntensity > 0.30 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.017, 1.7, 0.017);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.017, 1.7, 0.017);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.6;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.6;
-            end
-        -- Intensity 3    
-        elseif rainIntensity > 0.20 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.015, 1.5, 0.015);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.015, 1.5, 0.015);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.4;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.4;
-            end
-        -- Intensity 2    
-        elseif rainIntensity > 0.10 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.013, 1.3, 0.013);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.013, 1.3, 0.013);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.2;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.2;
-            end
-        -- Intensity 1
-        elseif rainIntensity > 0 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.011, 1.11, 0.011);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.011, 1.11, 0.011);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1;
-            end
+
+        if player:HasTrait("Pluviophile") then
+            pluviophileTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
+        elseif player:HasTrait("Pluviophobia") then
+            pluviophobiaTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
+            player:getModData().DTRainTraits = player:getModData().DTRainTraits + (rainIntensity * 10);
+        else
+            player:getModData().DTRainTraits = player:getModData().DTRainTraits + (rainIntensity * 10);
         end
 
         -- IF THE PLAYER HAVEN'T OBTAINED PLUVIOPHILE, THEN SOME EXTRA POINTS ARE ADDED IF "Outdoorsman", "Former Scout" AND/OR "Hiker" ARE PRESENT
