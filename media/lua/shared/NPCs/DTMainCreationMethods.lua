@@ -1095,6 +1095,10 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     if player:getModData().DTpassingOutQuietTime == nil then
         player:getModData().DTpassingOutQuietTime = 0;
     end
+
+    if player:getModData().DTCurrentStrXPLevel == nil then
+        player:getModData().DTCurrentStrXPLevel = 0;
+    end
 end
 
 ----------------------------------------------------
@@ -1403,6 +1407,10 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         end
         if player:getModData().DTpassingOutQuietTime == nil then
             player:getModData().DTpassingOutQuietTime = 0;
+        end
+
+        if player:getModData().DTCurrentStrXPLevel == nil then
+            player:getModData().DTCurrentStrXPLevel = 0;
         end
     end
 end
