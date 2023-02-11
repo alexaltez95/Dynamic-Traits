@@ -714,3 +714,5 @@ C) Outdoorsman traits:
 - If the trait is present and the player is outside and not in a vehicle while raining or snowing, the Stress, Unhappiness and Anger decreases (fog and wind not considered as most of the time there's one of them).
 D) Flimsy and Frail Strength reduction:
 - The mechanic before entirely removed one level and all its XP. Now the mod will store the current XP, remove the lvl and add back the XP stored. In low level this may generate that the stored XP was enough to level up so the player would end up having the same level BUT with less XP. So it is much less impactful in low levels now compared to high levels where the XP difference between levels is enough to not be able to gain it back.
+E) Rain Traits:
+- Code clean up.
