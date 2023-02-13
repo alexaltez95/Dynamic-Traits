@@ -26,13 +26,9 @@ function DTEveryOneMinuteMain()
             agoraphobicClaustrophobicTraits(player);
         end
 
-        if not player:HasTrait("NightVision") then
-            catsEyes(player);
-        end
+        catsEyes(player);
+        outdoorsmanTrait(player);
 
-        if not player:HasTrait("Outdoorsman") then
-            outdoorsmanTrait(player);
-        end
         increaseClothingWetnessUnderRain(player);
 
         if player:HasTrait("Bloodlust") then

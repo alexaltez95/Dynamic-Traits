@@ -8,235 +8,131 @@ function outdoorsmanTrait(player)
     local fogIntensity = climateManager:getFogIntensity();
     local isThunderstorming = climateManager:getIsThunderStorming();
     if player:isOutside() and player:getVehicle() == nil then -- THE PLAYER IS OUTSIDE AND NOT IN A VEHICLE SO IS GETTING THE OUTDOORSMAN TRAIT
-        -- RAIN WEATHER
-        if rainIntensity > 0.90 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 10;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 10;
-            end
-        elseif rainIntensity > 0.80 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 9;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 9;
-            end
-        elseif rainIntensity > 0.70 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 8;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 8;
-            end
-        elseif rainIntensity > 0.60 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 7;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 7;
-            end
-        elseif rainIntensity > 0.50 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 6;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 6;
-            end
-        elseif rainIntensity > 0.40 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
-            end
-        elseif rainIntensity > 0.30 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 4;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 4;
-            end
-        elseif rainIntensity > 0.20 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
-            end
-        elseif rainIntensity > 0.10 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
-            end
-        elseif rainIntensity > 0 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
-            if player:HasTrait("Pluviophile") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
-            end
-        end
+        --print("Player is outside and not in a vehicle, obtaining Outdoorsman");
+        player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (rainIntensity * 10);
+        player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (snowIntensity * 10);
+        player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (windIntensity * 10);
+        player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (fogIntensity * 10);
 
-        -- IS THUNDERSTORMING
         if isThunderstorming then
             player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 10;
         end
 
-        -- SNOW WEATHER
-        if snowIntensity > 0.90 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 10;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 10;
-            end
-        elseif snowIntensity > 0.80 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 9;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 9;
-            end
-        elseif snowIntensity > 0.70 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 8;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 8;
-            end
-        elseif snowIntensity > 0.60 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 7;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 7;
-            end
-        elseif snowIntensity > 0.50 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 6;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 6;
-            end
-        elseif snowIntensity > 0.40 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
-            end
-        elseif snowIntensity > 0.30 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 4;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 4;
-            end
-        elseif snowIntensity > 0.20 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
-            end
-        elseif snowIntensity > 0.10 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
-            end
-        elseif snowIntensity > 0 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
-            end
+        -- BUFFS/DEBUFFS BY OTHER TRAITS
+        if player:HasTrait("Pluviophile") then
+            --print("Buff by Pluviophile");
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (rainIntensity * 10);
+        elseif player:HasTrait("Pluviophobia") then
+            --print("Debuff by Pluviophobe");
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - (rainIntensity * 10);
         end
-
-        -- WINDY WEATHER
-        if windIntensity > 0.80 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
-            end
-        elseif windIntensity > 0.60 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 4;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter +4;
-            end
-        elseif windIntensity > 0.40 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
-            end
-        elseif windIntensity > 0.20 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
-            end
-        elseif windIntensity > 0 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
-            if player:HasTrait("Hiker") then
-                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
-            end
+        if player:HasTrait("Hiker") then
+            --print("Buff by Hiker");
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (snowIntensity * 10);
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (windIntensity * 10);
         end
-
-        -- FOG
-        if fogIntensity > 0.80 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
-        elseif fogIntensity > 0.60 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 4;
-        elseif fogIntensity > 0.40 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
-        elseif fogIntensity > 0.20 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
-        elseif fogIntensity > 0 then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
-        end
-
         if player:HasTrait("Formerscout") then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
+            --print("Buff by Formerscout");
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
         end
 
         -- EXTRA POINTS WHEN BEING OUTSIDE AND HAVING ONE OF THE NEXT PROFESSIONS
         if player:getDescriptor():getProfession() == "parkranger" then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 5;
         elseif player:getDescriptor():getProfession() == "farmer" or player:getDescriptor():getProfession() == "fisherman" then
-            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 2;
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 3;
         elseif player:getDescriptor():getProfession() == "lumberjack" then
             player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + 1;
         end
+
+        if player:HasTrait("Outdoorsman") then
+            --print("Player has Outdoorsman, decreasing stress, unhappiness and anger");
+            -- IF THE TRAIT IS PRESENT WHILE THE PLAYER IS OUTSIDE AND NOT IN A VEHICLE THE STRESS, UNHAPPINESS AND ANGER DECREASES WITH RAIN AND SNOW.
+            DTdecreaseStress(player, rainIntensity / 100);
+            DTdecreaseStress(player, snowIntensity / 100);
+            DTdecreaseStressFromCigarettes(player, 1);
+            DTdecreaseStressFromCigarettes(player, 1);
+            DTdecreaseUnhappyness(player, rainIntensity);
+            DTdecreaseUnhappyness(player, snowIntensity);
+            DTdecreaseAnger(player, rainIntensity / 100);
+            DTdecreaseAnger(player, snowIntensity / 100);
+        end
+    else
+        if not player:isAsleep() then
+            --print("Player is either inside or in a vehicle and not sleeping, removing Outdoorsman");
+            player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - 1;
+            if player:HasTrait("Outdoorsman") then
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - rainIntensity;
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - snowIntensity;
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - windIntensity;
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - fogIntensity;
+            end
+            if player:HasTrait("Pluviophile") and rainIntensity > 0 then
+                --print("Player is either inside or in a vehicle and it is raining, removing Outdoorsman");
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - rainIntensity;
+            end
+            if player:HasTrait("Pluviophile") and snowIntensity > 0 then
+                --print("Player is either inside or in a vehicle and it is snowing, removing Outdoorsman");
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - snowIntensity;
+            end
+        end
+    end
+    -- CHECK THE VALUES TO KEEP IT BETWEEN THE LIMITS
+    if player:getModData().DTOutdoorsCounter > 600000 then
+        player:getModData().DTOutdoorsCounter = 600000;
+    elseif player:getModData().DTOutdoorsCounter < 0 then
+        player:getModData().DTOutdoorsCounter = 0;
     end
     -- CHECK IF THE PLAYER ACHIEVED THE NECESSARY TO WIN OUTDOORSMAN
-    if player:getModData().DTOutdoorsCounter >= 500000 then
+    if not player:HasTrait("Outdoorsman") and player:getModData().DTOutdoorsCounter >= 500000 then
         player:getTraits():add("Outdoorsman");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_outdoorsman"), true, HaloTextHelper.getColorGreen());
+    elseif player:HasTrait("Outdoorsman") and player:getModData().DTOutdoorsCounter < 500000 then
+        player:getTraits():remove("Outdoorsman");
+        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_outdoorsman"), false, HaloTextHelper.getColorRed());
     end
     --print("DT Logger: DTOutdoorsCounter value is " .. player:getModData().DTOutdoorsCounter);
 end
 
--- CATS EYES TRAIT
 function catsEyes(player)
     --print("DT Logger: running catsEyes function");
-    local gameTime = getGameTime();
-    local currentHour = gameTime:getHour();
     if not player:isAsleep() then
-        if currentHour == 22 or currentHour == 23 or currentHour == 4 or currentHour == 5 then
-            if player:isOutside() then
-                if player:getDescriptor():getProfession() == "securityguard" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 20;
-                elseif player:getDescriptor():getProfession() == "burglar" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 18.5;
-                elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 16.5;
-                else
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 15;
-                end
+        local playerSquare = player:getCurrentSquare();
+        if playerSquare == nil then
+            return
+        end
+        local lightLevel = playerSquare:getLightLevel(player:getPlayerNum());
+        --print("Square light level: " .. lightLevel);
+        if lightLevel <= 0.5 then
+            if player:getDescriptor():getProfession() == "securityguard" then
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 5 + (lightLevel * 4);
+            elseif player:getDescriptor():getProfession() == "burglar" then
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 4 + (lightLevel * 3);
+            elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 3 + (lightLevel * 2);
             else
-                if player:getDescriptor():getProfession() == "securityguard" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 15;
-                elseif player:getDescriptor():getProfession() == "burglar" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 13.5;
-                elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 11.5;
-                else
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 10;
-                end
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 2 + lightLevel;
             end
-        elseif currentHour == 0 or currentHour == 1 or currentHour == 2 or currentHour == 3 then
-            if player:isOutside() then
-                if player:getDescriptor():getProfession() == "securityguard" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 30;
-                elseif player:getDescriptor():getProfession() == "burglar" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 28.5;
-                elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 26.5;
-                else
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 25;
-                end
-            else
-                if player:getDescriptor():getProfession() == "securityguard" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 25;
-                elseif player:getDescriptor():getProfession() == "burglar" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 23.5;
-                elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 21.5;
-                else
-                    player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter + 20;
-                end
+        else
+            player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter - 0.3;
+            if player:HasTrait("NightVision") then
+                player:getModData().DTCatsEyesCounter = player:getModData().DTCatsEyesCounter - (0.3 * lightLevel);
             end
         end
     end
+    -- CHECK THE VALUES TO KEEP IT BETWEEN THE LIMITS
+    if player:getModData().DTCatsEyesCounter > 150000 then
+        player:getModData().DTCatsEyesCounter = 150000;
+    elseif player:getModData().DTCatsEyesCounter < 0 then
+        player:getModData().DTCatsEyesCounter = 0;
+    end
     -- CHECK IF THE PLAYER ACHIEVED THE NECESSARY TO WIN CATS EYES
-    if player:getModData().DTCatsEyesCounter >= 150000 then
+    if not player:HasTrait("NightVision") and player:getModData().DTCatsEyesCounter >= 100000 then
         player:getTraits():add("NightVision");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NightVision"), true, HaloTextHelper.getColorGreen());
+    elseif player:HasTrait("NightVision") and player:getModData().DTCatsEyesCounter < 100000 then
+        player:getTraits():remove("NightVision");
+        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NightVision"), false, HaloTextHelper.getColorRed());
     end
     --print("DT Logger: DTCatsEyesCounter value is " .. player:getModData().DTCatsEyesCounter);
 end
@@ -246,109 +142,16 @@ function rainTraits(player)
     --print("DT Logger: running rainTraits function");
     local climateManager = getClimateManager();
     local rainIntensity = climateManager:getRainIntensity();
-
+    --print("Rain Intensity: " .. rainIntensity)
     if player:isOutside() and player:getVehicle() == nil and rainIntensity > 0 then -- THE PLAYER NEEDS TO BE OUTSIDE, NOT IN A VEHICLE AND IT MUST BE RAINING
-        
-        -- Intensity 10
-        if rainIntensity > 0.90 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.033, 3.33, 0.033);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.033, 3.33, 0.033);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.8;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.8;
-            end
-        -- Intensity 9    
-        elseif rainIntensity > 0.80 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.031, 3.1, 0.031);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.031, 3.1, 0.031);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.6;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.6;
-            end
-        -- Intensity 8    
-        elseif rainIntensity > 0.70 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.029, 2.9, 0.029);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.029, 2.9, 0.029);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.4;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.4;
-            end
-        -- Intensity 7    
-        elseif rainIntensity > 0.60 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.027, 2.7, 0.027);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.027, 2.7, 0.027);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.2;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2.2;
-            end
-        -- Intensity 6    
-        elseif rainIntensity > 0.50 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.025, 2.5, 0.025);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.025, 2.5, 0.025);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 2;
-            end
-        -- Intensity 5    
-        elseif rainIntensity > 0.40 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.019, 1.9, 0.019);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.019, 1.9, 0.019);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.8;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.8;
-            end
-        -- Intensity 4    
-        elseif rainIntensity > 0.30 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.017, 1.7, 0.017);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.017, 1.7, 0.017);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.6;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.6;
-            end
-        -- Intensity 3    
-        elseif rainIntensity > 0.20 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.015, 1.5, 0.015);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.015, 1.5, 0.015);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.4;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.4;
-            end
-        -- Intensity 2    
-        elseif rainIntensity > 0.10 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.013, 1.3, 0.013);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.013, 1.3, 0.013);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.2;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1.2;
-            end
-        -- Intensity 1
-        elseif rainIntensity > 0 then
-            if player:HasTrait("Pluviophile") then
-                pluviophileTrait(player, 0.011, 1.11, 0.011);
-            elseif player:HasTrait("Pluviophobia") then
-                pluviophobiaTrait(player, 0.011, 1.11, 0.011);
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1;
-            else
-                player:getModData().DTRainTraits = player:getModData().DTRainTraits + 1;
-            end
+
+        if player:HasTrait("Pluviophile") then
+            pluviophileTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
+        elseif player:HasTrait("Pluviophobia") then
+            pluviophobiaTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
+            player:getModData().DTRainTraits = player:getModData().DTRainTraits + (rainIntensity * 10);
+        else
+            player:getModData().DTRainTraits = player:getModData().DTRainTraits + (rainIntensity * 10);
         end
 
         -- IF THE PLAYER HAVEN'T OBTAINED PLUVIOPHILE, THEN SOME EXTRA POINTS ARE ADDED IF "Outdoorsman", "Former Scout" AND/OR "Hiker" ARE PRESENT

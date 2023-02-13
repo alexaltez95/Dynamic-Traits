@@ -10,6 +10,9 @@ function traitsGainsByBodyConditions(player)
         if player:HasTrait("Flimsy") then
             player:getTraits():remove("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), false, HaloTextHelper.getColorGreen());
+            if player:getModData().DTCurrentStrXPLevel == 0 then
+                saveCurrentStrXPLevel(player);
+            end
             player:LevelPerk(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
         end
@@ -23,10 +26,15 @@ function traitsGainsByBodyConditions(player)
         if not player:HasTrait("Frail") then
             player:getTraits():add("Frail");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Frail"), true, HaloTextHelper.getColorRed());
+            if player:getModData().DTCurrentStrXPLevel == 0 then
+                saveCurrentStrXPLevel(player);
+            end
             player:LoseLevel(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
             player:LoseLevel(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
+            player:getXp():AddXP(Perks.Strength, player:getModData().DTCurrentStrXPLevel);
+            player:getModData().DTCurrentStrXPLevel = 0;
         end
         if not player:HasTrait("Thinskinned") then
             player:getTraits():add("Thinskinned");
@@ -52,6 +60,9 @@ function traitsGainsByBodyConditions(player)
         if player:HasTrait("Frail") then
             player:getTraits():remove("Frail");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Frail"), false, HaloTextHelper.getColorGreen());
+            if player:getModData().DTCurrentStrXPLevel == 0 then
+                saveCurrentStrXPLevel(player);
+            end
             player:LevelPerk(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
             --player:LevelPerk(Perks.Strength);
@@ -85,8 +96,13 @@ function traitsGainsByBodyConditions(player)
         if not player:HasTrait("Flimsy") then
             player:getTraits():add("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), true, HaloTextHelper.getColorRed());
+            if player:getModData().DTCurrentStrXPLevel == 0 then
+                saveCurrentStrXPLevel(player);
+            end
             player:LoseLevel(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
+            player:getXp():AddXP(Perks.Strength, player:getModData().DTCurrentStrXPLevel);
+            player:getModData().DTCurrentStrXPLevel = 0;
         end
         -- If "Athletic" is present "Resilient" is removed but ProneToIllness is not obtained.
         if player:HasTrait("Athletic") then
@@ -293,4 +309,31 @@ function traitsGainsByBodyConditions(player)
             end
         end
     end
+end
+
+DTXPPerLevel = {
+    1500,
+    3000,
+    6000,
+    9000,
+    18000,
+    30000,
+    60000,
+    90000,
+    120000,
+    150000
+}
+
+function saveCurrentStrXPLevel(player)
+    local currentLevel = player:getPerkLevel(Perks.Strength);
+    --print("Current level: " .. currentLevel);
+    local currentTotalXP = player:getXp():getXP(Perks.Strength);
+    --print("Current Total XP: " .. currentTotalXP)
+    local currentLevelXP = currentTotalXP;
+    for i = 1, currentLevel do
+        currentLevelXP = currentLevelXP - DTXPPerLevel[i]
+        --print("Current Level XP: " .. currentLevelXP)
+    end
+    player:getModData().DTCurrentStrXPLevel = currentLevelXP;
+    --print("player:getModData().DTCurrentStrXPLevel: " .. player:getModData().DTCurrentStrXPLevel);
 end

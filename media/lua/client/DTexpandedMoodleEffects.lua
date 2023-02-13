@@ -190,21 +190,32 @@ function expandedMoodlesCheckStats(player)
     DTincreaseWetness(player, ZombRand(30), currentStress * 10);
 
     -- PASSING OUT MECHANIC
-    if player:getMoodles():getMoodleLevel(MoodleType.Tired) == 4 and player:getMoodles():getMoodleLevel(MoodleType.Panic) == 0 and not player:isAsleep() then
-        if (ZombRand(2)) == 0 then
+    if player:getMoodles():getMoodleLevel(MoodleType.Tired) == 4 and player:getMoodles():getMoodleLevel(MoodleType.Panic) == 0 and
+            not player:isAsleep() and player:getMoodles():getMoodleLevel(MoodleType.Hypothermia) < 3 then
+        if (ZombRand(3)) == 0 then
             player:getModData().DTpassingOut = player:getModData().DTpassingOut + ZombRand(3) + (DTluckyUnluckyModifier(player, 3) * -1) + 1;
         end
         --print("player:getModData().DTpassingOut: " .. player:getModData().DTpassingOut);
-        if player:getModData().DTpassingOut >= 100 then
+        if player:getModData().DTpassingOut >= 125 then
             --print("Player reached the Pass out threshold");
             -- If the player player is not Running, Sprinting or Walking, then force to sleep
             if not player:isPlayerMoving() and not player:isRunning() and not player:isSprinting() and not player:isAiming() then
-                --print("Player is not moving or aiming, forcing the player to sleep");
+                --print("Player is not moving or aiming, increasing quiet time");
                 --ISWorldObjectContextMenu.onSleepWalkToComplete(player:getPlayerNum(), nil)
-                player:setAsleep(true);
-                UIManager.setFadeBeforeUI(player:getPlayerNum(), true)
-                UIManager.FadeOut(player:getPlayerNum(), 1)
-                player:getModData().DTpassingOut = 0;
+                player:getModData().DTpassingOutQuietTime = player:getModData().DTpassingOutQuietTime + 1;
+                --print("player:getModData().DTpassingOutQuietTime: " .. player:getModData().DTpassingOutQuietTime);
+                if player:getModData().DTpassingOutQuietTime > 7 then
+                    --print("Player is not moving or aiming, and was quiet for a while. Forcing player to sleep");
+                    player:setAsleep(true);
+                    UIManager.setFadeBeforeUI(player:getPlayerNum(), true)
+                    UIManager.FadeOut(player:getPlayerNum(), 1)
+                    player:getModData().DTpassingOut = 0;
+                    player:getModData().DTpassingOutQuietTime = 0;
+                end
+            else
+                --print("The player is not quiet, can't fall asleep");
+                player:getModData().DTpassingOutQuietTime = 0;
+                --print("player:getModData().DTpassingOutQuietTime: " .. player:getModData().DTpassingOutQuietTime);
             end
         end
     else

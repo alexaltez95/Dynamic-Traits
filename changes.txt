@@ -679,7 +679,7 @@ L) Bloodlust trait:
 - Base range to be obtained changed from 12000 to 15000.
 - The system will now only consider the kills to decide if add the trait instead of kills + time survived as the other traits in the system.
 
-Not on Steam yet:
+On Steam, Update 17 Dec 2022:
 A) Buffed a little bit the benefits to remove Smoker, Alcoholic and Anorexia by doing exercise.
 B) Buffed/Nerfed Lucky/Unlucky modifier for Agora/Claustro traits. (If you have Lucky, it will be a buff, if you have Unlucky, it will be a debuff).
 C) Physically active trait:
@@ -692,3 +692,27 @@ E) Prodigy Trait:
 F) Overdose:
 - Energy drinks overdose reduced from 35 to 30.
 - Maximum energy drinks overdose reduced from 70 to 65 (Now even with Weak Stomach, the player won't fall under the latest level of the Moodle which can kill the player).
+
+On Steam, Update 06 Feb 2023:
+A) Added a Bloodlust Moodle.
+
+Not On Steam Yet:
+A) Passing Out mechanic:
+- Slightly increased the threshold before passing out.
+- Slightly decreased the rate the threshold increases every minute.
+- After the threshold is reached, the player needs to stay quiet for 7 in-game minutes (about 15 seconds real life) before passing out. (Quiet means no walking, running, sprinting or aiming). This gives enough time to put a bonfire for example. Doing one of those actions is considered as being "Active" which resets the quiet counter.
+- Added a new condition to when the threshold doesn't increase: having Lv3 or Lv4 of Hypothermia Moodle.
+B) Cats eyes trait:
+- Now it will be based on the square light levels instead of specific night hours, this means that even during the day the trait can be earned if in dark places.
+- The trait can now be also removed (in the past once obtained, it was permanent).
+- If light level is under 0.5 the trait makes progress to be obtained. If above 0.5 the trait decreases progress and can be even removed. If the player already has Cats Eyes when above 0.5 an extra removal progress is added.
+- Security Guard, Burglar, Fire Officer and Police Officer keeps having buffs to obtain the trait as they had before.
+C) Outdoorsman traits:
+- Points changed from 6 to 8.
+- The trait can now be also removed (in the past once obtained, it was permanent).
+- The way to obtain it remains the same. To remove it the player needs to stay inside. If the trait is present and the player is inside or in a vehicle while weather conditions, it is removed faster (as the player would like to be outside). Having Pluviophile while inside and raining, removes it faster. Having Hiker while inside and snowing, removes it faster.
+- If the trait is present and the player is outside and not in a vehicle while raining or snowing, the Stress, Unhappiness and Anger decreases (fog and wind not considered as most of the time there's one of them).
+D) Flimsy and Frail Strength reduction:
+- The mechanic before entirely removed one level and all its XP. Now the mod will store the current XP, remove the lvl and add back the XP stored. In low level this may generate that the stored XP was enough to level up so the player would end up having the same level BUT with less XP. So it is much less impactful in low levels now compared to high levels where the XP difference between levels is enough to not be able to gain it back.
+E) Rain Traits:
+- Code clean up.
