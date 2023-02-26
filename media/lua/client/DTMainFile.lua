@@ -158,10 +158,6 @@ function DTLevelPerkMain(player, perk, perkLevel, addBuffer)
     traitsGainsByLevel(player, perk, perkLevel);
     recipesByPerksLevel(player, perk, perkLevel);
 
-    -- MORE TRAITS COMPATIBILITY EVENTS CALL
-    if getActivatedMods():contains("DynamicMoreTraits") then
-        MTDtraitsGainsByLevel(player, perk, perkLevel);
-    end
 end
 Events.LevelPerk.Add(DTLevelPerkMain);
 
