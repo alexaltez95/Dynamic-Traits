@@ -62,6 +62,40 @@ MoodleAPI.AddMoodle("DTFoodAllergy2", "media/ui/moodles/dtfoodallergy.png", "BAD
 MoodleAPI.AddMoodle("DTFoodAllergy3", "media/ui/moodles/dtfoodallergy.png", "BAD", getDTFoodAllergyMoodleValue3);
 MoodleAPI.AddMoodle("DTFoodAllergy4", "media/ui/moodles/dtfoodallergy.png", "BAD", getDTFoodAllergyMoodleValue4);
 
+local function getDTDrugsAllergyMoodleValue1()
+    local player = getPlayer();
+    if player:getModData().DTDrugsAllergy > 20 and player:getModData().DTDrugsAllergy <= 40 then
+        return 1;
+    end
+    return 0;
+end
+local function getDTDrugsAllergyMoodleValue2()
+    local player = getPlayer();
+    if player:getModData().DTDrugsAllergy > 40 and player:getModData().DTDrugsAllergy <= 60 then
+        return 2;
+    end
+    return 0;
+end
+local function getDTDrugsAllergyMoodleValue3()
+    local player = getPlayer();
+    if player:getModData().DTDrugsAllergy > 60 and player:getModData().DTDrugsAllergy <= 80 then
+        return 3;
+    end
+    return 0;
+end
+local function getDTDrugsAllergyMoodleValue4()
+    local player = getPlayer();
+    if player:getModData().DTDrugsAllergy > 80 and player:getModData().DTDrugsAllergy <= 100 then
+        return 4;
+    end
+    return 0;
+end
+
+MoodleAPI.AddMoodle("DTDrugsAllergy1", "media/ui/moodles/dtdrugsallergy.png", "BAD", getDTDrugsAllergyMoodleValue1);
+MoodleAPI.AddMoodle("DTDrugsAllergy2", "media/ui/moodles/dtdrugsallergy.png", "BAD", getDTDrugsAllergyMoodleValue2);
+MoodleAPI.AddMoodle("DTDrugsAllergy3", "media/ui/moodles/dtdrugsallergy.png", "BAD", getDTDrugsAllergyMoodleValue3);
+MoodleAPI.AddMoodle("DTDrugsAllergy4", "media/ui/moodles/dtdrugsallergy.png", "BAD", getDTDrugsAllergyMoodleValue4);
+
 
 local function getBloodlustMoodleValue2()
     local player = getPlayer();

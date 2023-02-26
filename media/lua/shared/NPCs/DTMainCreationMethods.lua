@@ -1084,9 +1084,12 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     if player:getModData().DTPlantsKnowledge == nil then
         player:getModData().DTPlantsKnowledge = 0;
     end
-    -- INITIALIZATION FOR ALLERY 
+    -- INITIALIZATION FOR ALLERGIES
     if player:getModData().DTFoodAllergy == nil then
         player:getModData().DTFoodAllergy = 0;
+    end
+    if player:getModData().DTDrugsAllergy == nil then
+        player:getModData().DTDrugsAllergy = 0;
     end
     -- INITIALIZATION FOR PASSING OUT
     if player:getModData().DTpassingOut == nil then
@@ -1120,8 +1123,9 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         player:getModData().DTOverdose == nil or player:getModData().DTstressIntelligence == nil or 
         player:getModData().DTunhappynessIntelligence == nil or player:getModData().DTboredomIntelligence == nil or
         player:getModData().DTangerIntelligence == nil or player:getModData().DTPlantsKnowledge == nil or
-        player:getModData().DTFoodAllergy == nil or player:getModData().DTpassingOut == nil or
-        player:getModData().DTpassingOutQuietTime == nil) then
+        player:getModData().DTFoodAllergy == nil or player:getModData().DTDrugsAllergy == nil or
+        player:getModData().DTpassingOut == nil or player:getModData().DTpassingOutQuietTime == nil or
+        player:getModData().DTCurrentStrXPLevel == nil) then
 
         -- TRAITS CHANGE
         if player:HasTrait("PhysicallyActive2") then
@@ -1397,9 +1401,12 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         if player:getModData().DTPlantsKnowledge == nil then
             player:getModData().DTPlantsKnowledge = 0;
         end
-        -- INITIALIZATION FOR ALLERY 
+        -- INITIALIZATION FOR ALLERGIES
         if player:getModData().DTFoodAllergy == nil then
             player:getModData().DTFoodAllergy = 0;
+        end
+        if player:getModData().DTDrugsAllergy == nil then
+            player:getModData().DTDrugsAllergy = 0;
         end
         -- INITIALIZATION FOR PASSING OUT
         if player:getModData().DTpassingOut == nil then
