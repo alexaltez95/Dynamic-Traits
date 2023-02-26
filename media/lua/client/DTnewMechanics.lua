@@ -205,10 +205,32 @@ DTFoodAllergy = {}
 DTFoodAllergy.allergyIncrease = function(player, allergy)
 	--print("DT Logger: running DTFoodAllergy.allergyIncrease function")
 	--print("allergy: " .. allergy)
+	if player:HasTrait("WeakStomach") then
+		allergy = allergy * 1.1;
+		--print("DT Logger: player has trait WeakStomach");
+		--print("DT Logger: allergy: " .. allergy);
+	elseif player:HasTrait("IronGut") then
+		allergy = allergy * 0.9;
+		--print("DT Logger: player has trait IronGut");
+		--print("DT Logger: allergy: " .. allergy);
+	end
+	if player:HasTrait("SlowHealer") then
+		allergy = allergy * 1.2;
+		--print("DT Logger: player has trait SlowHealer");
+		--print("DT Logger: allergy: " .. allergy);
+	elseif player:HasTrait("FastHealer") then
+		allergy = allergy * 0.8;
+		--print("DT Logger: player has trait FastHealer");
+		--print("DT Logger: allergy: " .. allergy);
+	end
 	if player:HasTrait("ProneToIllness") then
 		allergy = allergy * 1.3;
+		--print("DT Logger: player has trait ProneToIllness");
+		--print("DT Logger: allergy: " .. allergy);
 	elseif player:HasTrait("Resilient") then
 		allergy = allergy * 0.7;
+		--print("DT Logger: player has trait Resilient");
+		--print("DT Logger: allergy: " .. allergy);
 	end
 	--print("allergy: " .. allergy)
 	player:getModData().DTFoodAllergy = player:getModData().DTFoodAllergy + allergy;
@@ -222,10 +244,32 @@ DTFoodAllergy.allergyDecrease = function(player)
 	if ZombRand(5) == 0 then
 		local decrease = ZombRand(5);
 		--print("decrease: " .. decrease)
-		if player:HasTrait("FastHealer") then
-			decrease = decrease * 1.3;
-		elseif player:HasTrait("SlowHealer") then
+		if player:HasTrait("WeakStomach") then
+			decrease = decrease * 0.9;
+			--("DT Logger: player has trait WeakStomach");
+			--print("DT Logger: decrease: " .. decrease);
+		elseif player:HasTrait("IronGut") then
+			decrease = decrease * 1.1;
+			--print("DT Logger: player has trait IronGut");
+			--print("DT Logger: decrease: " .. decrease);
+		end
+		if player:HasTrait("SlowHealer") then
+			decrease = decrease * 0.8;
+			--print("DT Logger: player has trait SlowHealer");
+			--print("DT Logger: decrease: " .. decrease);
+		elseif player:HasTrait("FastHealer") then
+			decrease = decrease * 1.2;
+			--print("DT Logger: player has trait FastHealer");
+			--print("DT Logger: decrease: " .. decrease);
+		end
+		if player:HasTrait("ProneToIllness") then
 			decrease = decrease * 0.7;
+			--print("DT Logger: player has trait ProneToIllness");
+			--print("DT Logger: decrease: " .. decrease);
+		elseif player:HasTrait("Resilient") then
+			decrease = decrease * 1.3;
+			--print("DT Logger: player has trait Resilient");
+			--print("DT Logger: decrease: " .. decrease);
 		end
 		--print("decrease: " .. decrease)
 		player:getModData().DTFoodAllergy = player:getModData().DTFoodAllergy - decrease;
@@ -318,6 +362,7 @@ DTFoodAllergy.allergyMoodleLv4 = function(player)
 		if ZombRand(3) == 0 then
 			player:playEmote("dtfeelfeint");
 			DTapplyPain(player, 0, "Head", ZombRand(15));
+			DTincreasePoison(player, 3, 3);
 		end
 	end
 end

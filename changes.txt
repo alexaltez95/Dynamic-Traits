@@ -696,7 +696,7 @@ F) Overdose:
 On Steam, Update 06 Feb 2023:
 A) Added a Bloodlust Moodle.
 
-Not On Steam Yet:
+On Steam, Update 13 Feb 2023:
 A) Passing Out mechanic:
 - Slightly increased the threshold before passing out.
 - Slightly decreased the rate the threshold increases every minute.
@@ -716,3 +716,12 @@ D) Flimsy and Frail Strength reduction:
 - The mechanic before entirely removed one level and all its XP. Now the mod will store the current XP, remove the lvl and add back the XP stored. In low level this may generate that the stored XP was enough to level up so the player would end up having the same level BUT with less XP. So it is much less impactful in low levels now compared to high levels where the XP difference between levels is enough to not be able to gain it back.
 E) Rain Traits:
 - Code clean up.
+
+Not on Steam yet:
+A) Poison function (used across several traits and moodles)
+- Will now also consider Slow Healer and Fast Healer to increase/decrease the poison.
+B) Allergies:
+- Current allergy renamed to Food Allergy, and created a new one for Drugs Allergy (pills) that now has the Pills Allergy trait assigned to it.
+- Food Allergy will now increase more/less if Iron Gut/Weak Stomach and/or Resilient/Prone To Illness are present (Fast Healer and Slow Healer are also affecting as they did before).
+- Food Allergy will now decrease faster/slower if Iron Gut/Weak Stomach and/or Resilient/Prone To Illness are present (Fast Healer and Slow Healer are also affecting as before).
+- Food Allergy Moodle Lv4 will now also increase sickness.
