@@ -1085,8 +1085,8 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
         player:getModData().DTPlantsKnowledge = 0;
     end
     -- INITIALIZATION FOR ALLERY 
-    if player:getModData().DTLGAllergy == nil then
-        player:getModData().DTLGAllergy = 0;
+    if player:getModData().DTFoodAllergy == nil then
+        player:getModData().DTFoodAllergy = 0;
     end
     -- INITIALIZATION FOR PASSING OUT
     if player:getModData().DTpassingOut == nil then
@@ -1120,7 +1120,7 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         player:getModData().DTOverdose == nil or player:getModData().DTstressIntelligence == nil or 
         player:getModData().DTunhappynessIntelligence == nil or player:getModData().DTboredomIntelligence == nil or
         player:getModData().DTangerIntelligence == nil or player:getModData().DTPlantsKnowledge == nil or
-        player:getModData().DTLGAllergy == nil or player:getModData().DTpassingOut == nil or
+        player:getModData().DTFoodAllergy == nil or player:getModData().DTpassingOut == nil or
         player:getModData().DTpassingOutQuietTime == nil) then
 
         -- TRAITS CHANGE
@@ -1398,8 +1398,8 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
             player:getModData().DTPlantsKnowledge = 0;
         end
         -- INITIALIZATION FOR ALLERY 
-        if player:getModData().DTLGAllergy == nil then
-            player:getModData().DTLGAllergy = 0;
+        if player:getModData().DTFoodAllergy == nil then
+            player:getModData().DTFoodAllergy = 0;
         end
         -- INITIALIZATION FOR PASSING OUT
         if player:getModData().DTpassingOut == nil then

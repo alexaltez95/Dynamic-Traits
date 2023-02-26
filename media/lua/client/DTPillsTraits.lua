@@ -38,7 +38,7 @@ function ISTakePillAction:perform()
         DTAllergy.allergyIncrease(player, 40);
     end
     --print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
-    --print("DT Logger: DTLGAllergy value is " .. player:getModData().DTLGAllergy);
+    --print("DT Logger: DTFoodAllergy value is " .. player:getModData().DTFoodAllergy);
 end
 
 function checkReduceInfectionPower(player)

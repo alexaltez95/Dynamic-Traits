@@ -211,9 +211,9 @@ DTAllergy.allergyIncrease = function(player, allergy)
 		allergy = allergy * 0.7;
 	end
 	--print("allergy: " .. allergy)
-	player:getModData().DTLGAllergy = player:getModData().DTLGAllergy + allergy;
-    if player:getModData().DTLGAllergy > 100 then
-        player:getModData().DTLGAllergy = 100;
+	player:getModData().DTFoodAllergy = player:getModData().DTFoodAllergy + allergy;
+    if player:getModData().DTFoodAllergy > 100 then
+        player:getModData().DTFoodAllergy = 100;
     end
 end
 
@@ -228,18 +228,18 @@ DTAllergy.allergyDecrease = function(player)
 			decrease = decrease * 0.7;
 		end
 		--print("decrease: " .. decrease)
-		player:getModData().DTLGAllergy = player:getModData().DTLGAllergy - decrease;
-		if player:getModData().DTLGAllergy < 0 then
-			player:getModData().DTLGAllergy = 0;
+		player:getModData().DTFoodAllergy = player:getModData().DTFoodAllergy - decrease;
+		if player:getModData().DTFoodAllergy < 0 then
+			player:getModData().DTFoodAllergy = 0;
 		end
 	end
-	--print("player:getModData().DTLGAllergy: " .. player:getModData().DTLGAllergy);
+	--print("player:getModData().DTFoodAllergy: " .. player:getModData().DTFoodAllergy);
 end
 
 DTAllergy.allergyMoodleLv1 = function(player)
 	--print("DT Logger: running allergyMoodleLv1 function");
 	-- Sneezes with this frecueny will only occur in the Moodle Lv1.
-	if player:getModData().DTLGAllergy > 20 and player:getModData().DTLGAllergy <= 40 then
+	if player:getModData().DTFoodAllergy > 20 and player:getModData().DTFoodAllergy <= 40 then
 		if ZombRand(30) == 0 then
 			player:playEmote("dtsneeze");
 			player:Say(getText("IGUI_PlayerText_Sneeze"));    
@@ -250,9 +250,9 @@ end
 
 DTAllergy.allergyMoodleLv2 = function(player)
 	--print("DT Logger: running allergyMoodleLv2 function");
-	if player:getModData().DTLGAllergy > 40 then
+	if player:getModData().DTFoodAllergy > 40 then
 		-- Sneezes with this frecueny will only occur in the Moodle Lv2.
-		if player:getModData().DTLGAllergy <= 60 then
+		if player:getModData().DTFoodAllergy <= 60 then
 			if ZombRand(15) == 0 then
 				player:playEmote("dtsneeze");
 				player:Say(getText("IGUI_PlayerText_Sneeze"));    
@@ -287,7 +287,7 @@ end
 
 DTAllergy.allergyMoodleLv3 = function(player)
 	--print("DT Logger: running allergyMoodleLv3 function");
-	if player:getModData().DTLGAllergy > 60 then
+	if player:getModData().DTFoodAllergy > 60 then
 		if ZombRand(5) == 0 then
 			local randNumb = ZombRand(3)
 			if randNumb == 0 then
@@ -311,7 +311,7 @@ end
 
 DTAllergy.allergyMoodleLv4 = function(player)
 	--print("DT Logger: running allergyMoodleLv4 function");
-	if player:getModData().DTLGAllergy > 80 then
+	if player:getModData().DTFoodAllergy > 80 then
 		DTincreaseFatigue(player, ZombRand(10), 0.07);
 		DTdecreaseEndurance(player, ZombRand(10), 0.07);
 		DTdecreaseBodyPartHealth(player, 0, 2);
