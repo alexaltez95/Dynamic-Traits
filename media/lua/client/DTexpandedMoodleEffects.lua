@@ -4,9 +4,9 @@ function fracturesIfHeavyLoad(player)
     --print("DT Logger: running fracturesIfHeavyLoad function");
 	
     -- The player has Heavy Load and is not in a vehicle
-    if player:getMoodles():getMoodleLevel(MoodleType.HeavyLoad) == 3 or player:getMoodles():getMoodleLevel(MoodleType.HeavyLoad) == 4 and player:getVehicle() == nil then
-        --print("Heavy load is Lv3 or Lv4, running chances");
-        local baseChance = 15000;
+    if player:getMoodles():getMoodleLevel(MoodleType.HeavyLoad) == 4 and player:getVehicle() == nil then
+        --print("Heavy load is Lv4, running chances");
+        local baseChance = 20000;
         --print("baseChance: " .. baseChance);
 
         -- Increase the fracture chance if Flimsy or Frail are present
@@ -19,7 +19,7 @@ function fracturesIfHeavyLoad(player)
 
         -- Increase the fracture chance if Anorexia is present 
         if player:HasTrait("Anorexy") then 
-            baseChance = baseChance - 1000;
+            baseChance = baseChance - 2000;
         end
         --print("baseChance: " .. baseChance);
 
@@ -65,11 +65,8 @@ function fracturesIfHeavyLoad(player)
         elseif player:isSprinting() then 
             --print("Player is sprinting");
             -- Player is sprinting 
-            baseChance = baseChance - 1500;
+            baseChance = baseChance - 2000;
         end
-        --print("baseChance: " .. baseChance);
-
-        baseChance = baseChance / player:getMoodles():getMoodleLevel(MoodleType.HeavyLoad);
         --print("baseChance: " .. baseChance);
 
         if ZombRand(baseChance) == 0 then
