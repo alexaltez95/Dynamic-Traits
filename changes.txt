@@ -727,5 +727,4 @@ B) Allergies:
 - Food Allergy Moodle Lv4 will now also increase sickness.
 c) Fractures:
 - Fractures can now only happen at Lv4 of the Overloaded Moodle.
-- Increased the baseChance to occur (this means the fractures will be less often).
 - Removed one division the code was making that heavily increased the fracture chances based on the Moodle LvL (3 or 4), as now it only occurs at Lv4, the division no longer makes sense. So basically, the fractures are even much less often now.

@@ -6,7 +6,7 @@ function fracturesIfHeavyLoad(player)
     -- The player has Heavy Load and is not in a vehicle
     if player:getMoodles():getMoodleLevel(MoodleType.HeavyLoad) == 4 and player:getVehicle() == nil then
         --print("Heavy load is Lv4, running chances");
-        local baseChance = 20000;
+        local baseChance = 15000;
         --print("baseChance: " .. baseChance);
 
         -- Increase the fracture chance if Flimsy or Frail are present
