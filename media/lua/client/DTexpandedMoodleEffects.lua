@@ -87,7 +87,6 @@ function expandedWetnessMoodle(player)
         player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 1;
     elseif player:getMoodles():getMoodleLevel(MoodleType.Wet) == 2 then
         player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 2;
-        generateACold(player, 700, ZombRand(25, 50));
     elseif player:getMoodles():getMoodleLevel(MoodleType.Wet) == 3 then
         player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 3;
         generateACold(player, 500, ZombRand(25, 50));
