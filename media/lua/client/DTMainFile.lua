@@ -106,7 +106,11 @@ function DTEveryHoursMain()
         if player:HasTrait("Anorexy") then
             anorexyTraitPassiveSymptoms(player);
         end
-        exerciseMultiplierIfMaxRegularity(player);
+
+        if not getActivatedMods():contains("FWOFitnessWorkoutOverhaul") then
+            exerciseMultiplierIfMaxRegularity(player);
+        end
+
         if player:HasTrait("Bloodlust") then
             bloodlustTrait(player);
         end
