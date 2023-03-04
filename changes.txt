@@ -722,11 +722,12 @@ A) Poison function (used across several traits and moodles)
 - Will now also consider Slow Healer and Fast Healer to increase/decrease the poison.
 B) Allergies:
 - Current allergy renamed to Food Allergy, and created a new one for Drugs Allergy (pills) that now has the Pills Allergy trait assigned to it.
-- Food Allergy will now increase more/less if Iron Gut/Weak Stomach and/or Resilient/Prone To Illness are present (Fast Healer and Slow Healer are also affecting as they did before).
-- Food Allergy will now decrease faster/slower if Iron Gut/Weak Stomach and/or Resilient/Prone To Illness are present (Fast Healer and Slow Healer are also affecting as before).
+- Food/Drugs Allergy will now increase more/less if Iron Gut/Weak Stomach and/or Resilient/Prone To Illness are present.
+- Food/Drugs Allergy will now decrease faster/slower if Iron Gut/Weak Stomach and/or Fast Healer/Slow Healer are present.
 - Food Allergy Moodle Lv4 will now also increase sickness.
-c) Fractures:
+C) Fractures:
 - Fractures can now only happen at Lv4 of the Overloaded Moodle.
 - Removed one division the code was making that heavily increased the fracture chances based on the Moodle LvL (3 or 4), as now it only occurs at Lv4, the division no longer makes sense. So basically, the fractures are even much less often now.
 D) Colds:
 - Now the cold by wetness can only be triggered at Lv3 and Lv4 of Wetness only (removed Lv2)
+E) If FWOFitnessWorkoutOverhaul module of Fitness & Workout Overhaul mod is activated, my XP multiplier code by fitness regularity won't be executed, instead that mod will take over that functionality.
