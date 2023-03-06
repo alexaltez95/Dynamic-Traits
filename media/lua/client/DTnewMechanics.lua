@@ -413,11 +413,11 @@ end
 
 DTDrugsAllergy.allergyMoodleLv1 = function(player)
 	--print("DT Logger: running DTDrugsAllergy.allergyMoodleLv1 function");
-	-- Sneezes with this frecueny will only occur in the Moodle Lv1.
+	-- Cough with this frecueny will only occur in the Moodle Lv1.
 	if player:getModData().DTDrugsAllergy > 20 and player:getModData().DTDrugsAllergy <= 40 then
-		if ZombRand(30) == 0 then
-			player:playEmote("dtsneeze");
-			player:Say(getText("IGUI_PlayerText_Sneeze"));
+		if ZombRand(20) == 0 then
+			player:playEmote("dtcough");
+			player:Say(getText("IGUI_PlayerText_Cough"));
 			addSound(player, player:getX(), player:getY(), player:getZ(), 10, 10);
 		end
 	end
@@ -426,16 +426,16 @@ end
 DTDrugsAllergy.allergyMoodleLv2 = function(player)
 	--print("DT Logger: running DTDrugsAllergy.allergyMoodleLv2 function");
 	if player:getModData().DTDrugsAllergy > 40 then
-		-- Sneezes with this frecueny will only occur in the Moodle Lv2.
+		-- Cough with this frecueny will only occur in the Moodle Lv2.
 		if player:getModData().DTDrugsAllergy <= 60 then
-			if ZombRand(15) == 0 then
-				player:playEmote("dtsneeze");
-				player:Say(getText("IGUI_PlayerText_Sneeze"));
+			if ZombRand(10) == 0 then
+				player:playEmote("dtcough");
+				player:Say(getText("IGUI_PlayerText_Cough"));
 				addSound(player, player:getX(), player:getY(), player:getZ(), 10, 10);
 			end
 		end
 		-- These next effects will be part of Moodle Lv2, Lv3 and Lv4
-		if ZombRand(5) == 0 then
+		if ZombRand(3) == 0 then
 			local randNumb = ZombRand(4)
 			if randNumb == 0 then
 				--print("dtallergyleftarm")
@@ -463,7 +463,7 @@ end
 DTDrugsAllergy.allergyMoodleLv3 = function(player)
 	--print("DT Logger: running DTDrugsAllergy.allergyMoodleLv3 function");
 	if player:getModData().DTDrugsAllergy > 60 then
-		if ZombRand(5) == 0 then
+		if ZombRand(3) == 0 then
 			local randNumb = ZombRand(3)
 			if randNumb == 0 then
 				--print("dtallergyleftleg")
@@ -480,6 +480,8 @@ DTDrugsAllergy.allergyMoodleLv3 = function(player)
 				DTapplyPain(player, 0, "UpperLeg_R", ZombRand(15));
 				DTapplyPain(player, 0, "LowerLeg_R", ZombRand(15));
 			end
+			DTdecreaseEndurance(player, ZombRand(15), 0.07);
+			DTincreasePoison(player, 0, 3);
 		end
 	end
 end

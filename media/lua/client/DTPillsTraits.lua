@@ -35,7 +35,7 @@ function ISTakePillAction:perform()
     -- If too many pills are taken together an overdose can occur
     DTOverdose.overdoseIncrease(player, 12);
     if player:HasTrait("PillsAllergy") then
-        DTDrugsAllergy.allergyIncrease(player, 40);
+        DTDrugsAllergy.allergyIncrease(player, 30);
     end
     --print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
     --print("DT Logger: DTDrugsAllergy value is " .. player:getModData().DTDrugsAllergy);

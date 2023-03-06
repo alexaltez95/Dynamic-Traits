@@ -326,7 +326,7 @@ function smokerCough(player)
     local currentEndurance = player:getStats():getEndurance();
     if (currentEndurance < 0.5 or currentTimeSinceLastSmoke < 2) and ZombRand(10) == 0 then
         player:Say(getText("IGUI_PlayerText_Cough"));   
-        player:playEmote("dtsmokercough");   
+        player:playEmote("dtcough");
         addSound(player, player:getX(), player:getY(), player:getZ(), 10, 10);
     end
 end

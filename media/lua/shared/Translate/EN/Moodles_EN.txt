@@ -17,11 +17,11 @@ Moodles_EN = {
 	Moodles_Desc_DTFoodAllergy4_lvl4 = "The allergy has taken over your whole body. You are suffocating, your fatigue, tiredness and health decrease.",
 	
 	Moodles_DTDrugsAllergy1_lvl1 = "Drugs Allergy",
-	Moodles_Desc_DTDrugsAllergy1_lvl1 = "Sporadic sneezing.",
+	Moodles_Desc_DTDrugsAllergy1_lvl1 = "Frequent cough.",
 	Moodles_DTDrugsAllergy2_lvl2 = "Drugs Allergy",
-	Moodles_Desc_DTDrugsAllergy2_lvl2 = "Frequent sneezing and itching in various parts of the body. You feel pain from scratching.",
+	Moodles_Desc_DTDrugsAllergy2_lvl2 = "Frequent cough and itching in various parts of the body. You feel pain from scratching.",
 	Moodles_DTDrugsAllergy3_lvl3 = "Drugs Allergy",
-	Moodles_Desc_DTDrugsAllergy3_lvl3 = "Itching almost all over the body. The pain increases a lot.",
+	Moodles_Desc_DTDrugsAllergy3_lvl3 = "Malaise and tiredness. Itching almost all over the body. The pain increases a lot.",
 	Moodles_DTDrugsAllergy4_lvl4 = "Anaphylaxis",
 	Moodles_Desc_DTDrugsAllergy4_lvl4 = "The allergy has taken over your whole body. You are suffocating, your fatigue, tiredness and health decrease.",
 	
