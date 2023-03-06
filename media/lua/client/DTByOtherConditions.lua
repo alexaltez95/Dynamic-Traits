@@ -70,10 +70,18 @@ function outdoorsmanTrait(player)
             if player:HasTrait("Pluviophile") and rainIntensity > 0 then
                 --print("Player is either inside or in a vehicle and it is raining, removing Outdoorsman");
                 player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - rainIntensity;
+            elseif player:HasTrait("Pluviophile") and rainIntensity > 0 then
+                --print("Player is either inside or in a vehicle and it is raining, removing Outdoorsman");
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - rainIntensity;
             end
-            if player:HasTrait("Pluviophile") and snowIntensity > 0 then
-                --print("Player is either inside or in a vehicle and it is snowing, removing Outdoorsman");
+            if player:HasTrait("Hiker") then
+                --print("Debuff by Hiker");
                 player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - snowIntensity;
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - windIntensity;
+            end
+            if player:HasTrait("Formerscout") then
+                --print("Debuff by Formerscout");
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - 1;
             end
         end
     end

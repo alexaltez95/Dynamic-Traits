@@ -733,3 +733,5 @@ C) Fractures:
 D) Colds:
 - Now the cold by wetness can only be triggered at Lv3 and Lv4 of Wetness only (removed Lv2)
 E) If FWOFitnessWorkoutOverhaul module of Fitness & Workout Overhaul mod is activated, my XP multiplier code by fitness regularity won't be executed, instead that mod will take over that functionality.
+F) Outdoorsman trait:
+- Minor bug fix from latest update.
