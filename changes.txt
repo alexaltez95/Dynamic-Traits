@@ -725,8 +725,9 @@ B) Allergies:
 - Food/Drugs Allergy will now increase more/less if Iron Gut/Weak Stomach and/or Resilient/Prone To Illness are present.
 - Food/Drugs Allergy will now decrease faster/slower if Iron Gut/Weak Stomach and/or Fast Healer/Slow Healer are present.
 - Food Allergy Moodle Lv4 will now also increase sickness.
+- Berries now generates 10 allergy each instead of 30, Rosehips generates 20, Mushrooms generates 30.
 - Drugs allergy effects: Moodle Lv1: Cough (more frequent than Food Allergy sneezes); Moodle Lv2: Cough plus Itching in certain body parts (more frequent than Food Allergy); Moodle Lv3: Itching in almost the entire body, endurance decrease and poison increase; Moodle Lv4: Moodle Lv3 effects plus itching in the missing parts, fatigue decrease, endurance decrease and health decrease.
-- Pills now increases 30 drug allergy instead of 40 (now with two pills taken together the player reaches the top of Lv2 Moodle which makes it a little bit safer as deadly effects starts at Lv3).
+- Pills now increases 30 drug allergy instead of 40 (now with two pills taken together the player reaches the top of Lv2 Moodle which makes it a little bit safer as deadly effects starts at Lv3). Except for Vitamins that increases only 15.
 C) Fractures:
 - Fractures can now only happen at Lv4 of the Overloaded Moodle.
 - Removed one division the code was making that heavily increased the fracture chances based on the Moodle LvL (3 or 4), as now it only occurs at Lv4, the division no longer makes sense. So basically, the fractures are even much less often now.
@@ -735,3 +736,5 @@ D) Colds:
 E) If FWOFitnessWorkoutOverhaul module of Fitness & Workout Overhaul mod is activated, my XP multiplier code by fitness regularity won't be executed, instead that mod will take over that functionality.
 F) Outdoorsman trait:
 - Minor bug fix from latest update.
+G) Overdoose:
+- Vitamins now generate 8 overdose instead of 12 (all others pills remains in 12)
