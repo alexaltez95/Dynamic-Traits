@@ -725,7 +725,9 @@ B) Allergies:
 - Food/Drugs Allergy will now increase more/less if Iron Gut/Weak Stomach and/or Resilient/Prone To Illness are present.
 - Food/Drugs Allergy will now decrease faster/slower if Iron Gut/Weak Stomach and/or Fast Healer/Slow Healer are present.
 - Food Allergy Moodle Lv4 will now also increase sickness.
-- Berries now generates 10 allergy each instead of 30, Rosehips generates 20, Mushrooms generates 30.
+- Berries now generates 15 instead of 30, Rosehips generates 20, Mushrooms generates 30 instead of 40.
+- Wild Plants Allergy trait cost changed from -2 to -4.
+- Added new food to the Wild Plants Allergy trait: Violets, 5 Allergy; Sunflower Seeds, 5 Allergy; Grape Leaves, 5 Allergy; Acorn, 20 Allergy; Dandelions, 5 Allergy; Nettles, 5 Allergy; Thistle, 5 Allergy.
 - Drugs allergy effects: Moodle Lv1: Cough (more frequent than Food Allergy sneezes); Moodle Lv2: Cough plus Itching in certain body parts (more frequent than Food Allergy); Moodle Lv3: Itching in almost the entire body, endurance decrease and poison increase; Moodle Lv4: Moodle Lv3 effects plus itching in the missing parts, fatigue decrease, endurance decrease and health decrease.
 - Pills now increases 30 drug allergy instead of 40 (now with two pills taken together the player reaches the top of Lv2 Moodle which makes it a little bit safer as deadly effects starts at Lv3). Except for Vitamins that increases only 15.
 C) Fractures:
