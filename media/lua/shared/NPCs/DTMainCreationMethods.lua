@@ -199,7 +199,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Anorexy", getText("UI_trait_Anorexy"), -10, getText("UI_trait_AnorexyDesc"), false);
     -- TraitFactory.addTrait("Bigorexia", getText("UI_trait_Bigorexia"), -8, getText("UI_trait_BigorexiaDesc"), false);
     TraitFactory.addTrait("Prodigy", getText("UI_trait_Prodigy"), 6, getText("UI_trait_ProdigyDesc"), false);
-    TraitFactory.addTrait("PhysicallyActive", getText("UI_trait_PhysicallyActive"), 5, getText("UI_trait_PhysicallyActiveDesc"), false);
+    TraitFactory.addTrait("PhysicallyActive", getText("UI_trait_PhysicallyActive"), 6, getText("UI_trait_PhysicallyActiveDesc"), false);
     TraitFactory.addTrait("PhysicallyActive2", getText("UI_trait_PhysicallyActive"), 0, getText("UI_trait_PhysicallyActiveDesc"), true);
     TraitFactory.addTrait("Sedentary", getText("UI_trait_Sedentary"), -7, getText("UI_trait_SedentaryDesc"), false);
     TraitFactory.addTrait("Nightmares", getText("UI_trait_Nightmares"), 0, getText("UI_trait_NightmaresDesc"), true, not sleepOK);

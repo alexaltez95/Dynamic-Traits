@@ -735,8 +735,14 @@ C) Fractures:
 - Removed one division the code was making that heavily increased the fracture chances based on the Moodle LvL (3 or 4), as now it only occurs at Lv4, the division no longer makes sense. So basically, the fractures are even much less often now.
 D) Colds:
 - Now the cold by wetness can only be triggered at Lv3 and Lv4 of Wetness only (removed Lv2)
-E) If FWOFitnessWorkoutOverhaul module of Fitness & Workout Overhaul mod is activated, my XP multiplier code by fitness regularity won't be executed, instead that mod will take over that functionality.
+E)
+- If FWOFitnessWorkoutOverhaul module of Fitness & Workout Overhaul mod is activated, my XP multiplier code by fitness regularity won't be executed, instead that mod will take over that functionality.
+- Prodigy, Sedentary and Physically Active traits will now apply their effects to the new exercises added by FWOBenchPress&Treadmill module.
 F) Outdoorsman trait:
 - Minor bug fix from latest update.
 G) Overdoose:
 - Vitamins now generate 8 overdose instead of 12 (all others pills remains in 12)
+H) Prodigy trait:
+- Drastically reduced the extra XP obtained by Prodigy when doing exercise. (Other bonuses as Chopping trees, fighting etc remains the same).
+J) Physically Active:
+- Cost changed from 5 to 6.
