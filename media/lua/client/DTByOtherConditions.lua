@@ -70,10 +70,18 @@ function outdoorsmanTrait(player)
             if player:HasTrait("Pluviophile") and rainIntensity > 0 then
                 --print("Player is either inside or in a vehicle and it is raining, removing Outdoorsman");
                 player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - rainIntensity;
+            elseif player:HasTrait("Pluviophile") and rainIntensity > 0 then
+                --print("Player is either inside or in a vehicle and it is raining, removing Outdoorsman");
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - rainIntensity;
             end
-            if player:HasTrait("Pluviophile") and snowIntensity > 0 then
-                --print("Player is either inside or in a vehicle and it is snowing, removing Outdoorsman");
+            if player:HasTrait("Hiker") then
+                --print("Debuff by Hiker");
                 player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - snowIntensity;
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - windIntensity;
+            end
+            if player:HasTrait("Formerscout") then
+                --print("Debuff by Formerscout");
+                player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter - 1;
             end
         end
     end
@@ -326,7 +334,7 @@ function smokerCough(player)
     local currentEndurance = player:getStats():getEndurance();
     if (currentEndurance < 0.5 or currentTimeSinceLastSmoke < 2) and ZombRand(10) == 0 then
         player:Say(getText("IGUI_PlayerText_Cough"));   
-        player:playEmote("dtsmokercough");   
+        player:playEmote("dtcough");
         addSound(player, player:getX(), player:getY(), player:getZ(), 10, 10);
     end
 end

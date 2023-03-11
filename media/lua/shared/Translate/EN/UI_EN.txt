@@ -66,5 +66,5 @@ UI_EN = {
 	UI_trait_PillsAllergy = "Allergic to pills",
 	UI_trait_PillsAllergyDesc = "Taking pills is not good for you. Perhaps the books are friendlier.",
 	UI_trait_WildPlantsAllergy = "Allergic to wild plants",
-	UI_trait_WildPlantsAllergyDesc = "Berries and mushrooms make you sick. It would be better for you to avoid them.",
+	UI_trait_WildPlantsAllergyDesc = "Wild plants generate allergies, some more, some less. Better to avoid them.",
 }

@@ -37,11 +37,17 @@ function DTEveryOneMinuteMain()
 
         expandedMoodlesCheckStats(player);
         checkReduceInfectionPower(player);
-        DTAllergy.allergyDecrease(player);
-        DTAllergy.allergyMoodleLv1(player);
-        DTAllergy.allergyMoodleLv2(player);
-        DTAllergy.allergyMoodleLv3(player);
-        DTAllergy.allergyMoodleLv4(player);
+        DTFoodAllergy.allergyDecrease(player);
+        DTFoodAllergy.allergyMoodleLv1(player);
+        DTFoodAllergy.allergyMoodleLv2(player);
+        DTFoodAllergy.allergyMoodleLv3(player);
+        DTFoodAllergy.allergyMoodleLv4(player);
+
+        DTDrugsAllergy.allergyDecrease(player);
+        DTDrugsAllergy.allergyMoodleLv1(player);
+        DTDrugsAllergy.allergyMoodleLv2(player);
+        DTDrugsAllergy.allergyMoodleLv3(player);
+        DTDrugsAllergy.allergyMoodleLv4(player);
 
         fracturesIfHeavyLoad(player);
 
@@ -100,7 +106,11 @@ function DTEveryHoursMain()
         if player:HasTrait("Anorexy") then
             anorexyTraitPassiveSymptoms(player);
         end
-        exerciseMultiplierIfMaxRegularity(player);
+
+        if not getActivatedMods():contains("FWOFitnessWorkoutOverhaul") then
+            exerciseMultiplierIfMaxRegularity(player);
+        end
+
         if player:HasTrait("Bloodlust") then
             bloodlustTrait(player);
         end
@@ -152,10 +162,6 @@ function DTLevelPerkMain(player, perk, perkLevel, addBuffer)
     traitsGainsByLevel(player, perk, perkLevel);
     recipesByPerksLevel(player, perk, perkLevel);
 
-    -- MORE TRAITS COMPATIBILITY EVENTS CALL
-    if getActivatedMods():contains("DynamicMoreTraits") then
-        MTDtraitsGainsByLevel(player, perk, perkLevel);
-    end
 end
 Events.LevelPerk.Add(DTLevelPerkMain);
 

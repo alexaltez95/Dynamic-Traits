@@ -1,7 +1,7 @@
 function DTincreasePoison(player, chance, poison)
+    --print("DT Logger: running DTincreasePoison function");
     --print("DT Logger: Chance: " .. chance);
     --print("DT Logger: Poison: " .. poison);
-    --print("DT Logger: running DTincreasePoison function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
         if ZombRand(2) == 0 then
@@ -9,25 +9,36 @@ function DTincreasePoison(player, chance, poison)
         else
             player:playEmote("dtsmellgag");
         end
-        if player:HasTrait("WeakStomach") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.3));
-        elseif player:HasTrait("WeakStomach") and player:HasTrait("ProneToIllness") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.5));
-        elseif player:HasTrait("WeakStomach") and player:HasTrait("Resilient") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.1));
-        elseif player:HasTrait("ProneToIllness") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.2));
-        elseif player:HasTrait("ProneToIllness") and player:HasTrait("IronGut") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 0.9));
-        elseif player:HasTrait("IronGut") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 0.7));
-        elseif player:HasTrait("IronGut") and player:HasTrait("Resilient") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 0.5));
-        elseif player:HasTrait("Resilient") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 0.8));
-        else
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + poison);
+
+        if player:HasTrait("SlowHealer") then
+            poison = poison * 1.1;
+            --print("DT Logger: player has trait SlowHealer");
+            --print("DT Logger: Poison: " .. poison);
+        elseif player:HasTrait("FastHealer") then
+            poison = poison * 0.9;
+            --print("DT Logger: player has trait FastHealer");
+            --print("DT Logger: Poison: " .. poison);
         end
+        if player:HasTrait("WeakStomach") then
+            poison = poison * 1.2;
+            --print("DT Logger: player has trait WeakStomach");
+            --print("DT Logger: Poison: " .. poison);
+        elseif player:HasTrait("IronGut") then
+            poison = poison * 0.8;
+            --print("DT Logger: player has trait IronGut");
+            --print("DT Logger: Poison: " .. poison);
+        end
+        if player:HasTrait("ProneToIllness") then
+            poison = poison * 1.3;
+            --print("DT Logger: player has trait ProneToIllness");
+            --print("DT Logger: Poison: " .. poison);
+        elseif player:HasTrait("Resilient") then
+            poison = poison * 0.7;
+            --print("DT Logger: player has trait Resilient");
+            --print("DT Logger: Poison: " .. poison);
+        end
+
+        player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + poison);
         if player:getBodyDamage():getFoodSicknessLevel() > 100 then
             player:getBodyDamage():setFoodSicknessLevel(100);
         end
