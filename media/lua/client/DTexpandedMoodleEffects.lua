@@ -152,13 +152,13 @@ function expandedSickMoodle(player)
         if bodyPart:HasInjury() then
             if player:getBodyDamage():IsScratched(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a scratch is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.15);
+                DTincreaseStress(player, ZombRand(5), 0.10);
             elseif player:getBodyDamage():IsCut(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a laceration is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.20);
+                DTincreaseStress(player, ZombRand(5), 0.13);
             elseif player:getBodyDamage():IsWounded(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a deep wound is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.25);
+                DTincreaseStress(player, ZombRand(5), 0.15);
             end
         end
     end
