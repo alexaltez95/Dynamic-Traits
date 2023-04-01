@@ -136,28 +136,29 @@ function expandedSickMoodle(player)
     --print("DT Logger: running expandedSickMoodle function");
     for i = 0, player:getBodyDamage():getBodyParts():size() - 1 do
         local bodyPart = player:getBodyDamage():getBodyParts():get(i);
+        --print("bodyPart:getWoundInfectionLevel(): " .. bodyPart:getWoundInfectionLevel())
         if bodyPart:getWoundInfectionLevel() > 0 then
             if player:getBodyDamage():IsScratched(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a scratch is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(15));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(10));
             elseif player:getBodyDamage():IsCut(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a laceration is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(20));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(13));
             elseif player:getBodyDamage():IsWounded(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a deep wound is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(25));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(15));
             end
         end
         if bodyPart:HasInjury() then
             if player:getBodyDamage():IsScratched(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a scratch is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.15);
+                DTincreaseStress(player, ZombRand(5), 0.10);
             elseif player:getBodyDamage():IsCut(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a laceration is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.20);
+                DTincreaseStress(player, ZombRand(5), 0.13);
             elseif player:getBodyDamage():IsWounded(bodyPart:getType()) then
                 --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a deep wound is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.25);
+                DTincreaseStress(player, ZombRand(5), 0.15);
             end
         end
     end
