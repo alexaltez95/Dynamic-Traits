@@ -302,18 +302,6 @@ function generateACold(player, baseRange, coldStrength)
     end
 end
 
-function DTincreaseItemWetness(item, rainIntensity, windIntensity, extraValue)
-    --print("DT Logger: running DTincreaseItemWetness function");
-    local currentWetness = item:getWetness();
-    local waterResistance = item:getWaterResistance();
-    local newWetness = currentWetness + rainIntensity + windIntensity + extraValue - waterResistance;
-    if newWetness >= 99 then
-        item:setWetness(99);
-    else
-        item:setWetness(newWetness);
-    end
-end
-
 function DTPlaySound(player, chance, sound)
     --print("Chance: " .. chance);
     --print("Sound: " .. sound);

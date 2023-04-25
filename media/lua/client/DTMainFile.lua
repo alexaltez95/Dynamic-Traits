@@ -29,8 +29,6 @@ function DTEveryOneMinuteMain()
         catsEyes(player);
         outdoorsmanTrait(player);
 
-        increaseClothingWetnessUnderRain(player);
-
         if player:HasTrait("Bloodlust") then
             bloodlustTraitSounds(player);
         end
@@ -75,7 +73,6 @@ function DTEveryTenMinutesMain()
         expandedWetnessMoodle(player);
         expandedHasAColdMoodle(player);
         expandedSickMoodle(player);
-        increaseBodyWetnessByItemWetness(player);
 
         DTOverdose.overdoseMoodleLv2(player);
         DTOverdose.overdoseMoodleLv3(player);
