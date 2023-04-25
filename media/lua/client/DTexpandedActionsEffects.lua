@@ -213,15 +213,15 @@ DTfitness.ISFitnessAction.exeLooped = ISFitnessAction.exeLooped
 function ISFitnessAction:exeLooped()
     DTfitness.ISFitnessAction.exeLooped(self)
     --print("DT Logger: running ISFitnessAction:exeLooped function");
+    --print("self.exercise: " .. self.exercise)
     player = self.character;
     -- If the player has the trait "Prodigy", extra experience is added to Strength or/and Fitness on each loop (depending on the exercise)
     -- If the player has the trait "Physically Active" the negative moods are reduced when doing exercise
     -- If the player has the trait "Sedentary" extra pain is added the the bodyparts based on the exercise
     if self.exercise == "squats" then
         if player:HasTrait("Prodigy") then
-            -- Adding 5.0XP
-            player:getXp():AddXP(Perks.Fitness, (self.exeData.xpMod * 20));
-        end 
+            player:getXp():AddXP(Perks.Fitness, (self.exeData.xpMod * 3));
+        end
         if player:HasTrait("Sedentary") then
             DTapplyPain(player, 0, "UpperLeg_L", ZombRand(7));
             DTapplyPain(player, 0, "UpperLeg_R", ZombRand(7));
@@ -230,8 +230,7 @@ function ISFitnessAction:exeLooped()
         end
     elseif self.exercise == "pushups" then
         if player:HasTrait("Prodigy") then
-            -- Adding 5.0XP
-            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 20));
+            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 3));
         end
         if player:HasTrait("Sedentary") then
             DTapplyPain(player, 0, "ForeArm_L", ZombRand(7));
@@ -241,17 +240,15 @@ function ISFitnessAction:exeLooped()
         end
     elseif self.exercise == "situp" then
         if player:HasTrait("Prodigy") then
-            -- Adding 5.0XP
-            player:getXp():AddXP(Perks.Fitness, (self.exeData.xpMod * 20));
+            player:getXp():AddXP(Perks.Fitness, (self.exeData.xpMod * 3));
         end
         if player:HasTrait("Sedentary") then
             DTapplyPain(player, 0, "Torso_Lower", ZombRand(15));
         end
     elseif self.exercise == "burpees" then
         if player:HasTrait("Prodigy") then
-            -- Adding 4.0XP
-            player:getXp():AddXP(Perks.Fitness, (self.exeData.xpMod * 20));
-            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 20));
+            player:getXp():AddXP(Perks.Fitness, (self.exeData.xpMod * 3));
+            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 3));
         end
         if player:HasTrait("Sedentary") then
             DTapplyPain(player, 0, "UpperLeg_L", ZombRand(5));
@@ -265,8 +262,7 @@ function ISFitnessAction:exeLooped()
         end
     elseif self.exercise == "barbellcurl" then
         if player:HasTrait("Prodigy") then
-            -- Adding 6.0XP
-            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 20));
+            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 3));
         end
         if player:HasTrait("Sedentary") then
             DTapplyPain(player, 0, "ForeArm_L", ZombRand(10));
@@ -276,8 +272,7 @@ function ISFitnessAction:exeLooped()
         end
     elseif self.exercise == "dumbbellpress" then
         if player:HasTrait("Prodigy") then
-            -- Adding 9.0XP
-            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 20));
+            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 3));
         end
         if player:HasTrait("Sedentary") then
             DTapplyPain(player, 0, "ForeArm_L", ZombRand(10));
@@ -287,14 +282,39 @@ function ISFitnessAction:exeLooped()
         end
     elseif self.exercise == "bicepscurl" then
         if player:HasTrait("Prodigy") then
-            -- Adding 9.0XP
-            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 20));
+            player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 3));
         end
         if player:HasTrait("Sedentary") then
             DTapplyPain(player, 0, "ForeArm_L", ZombRand(10));
             DTapplyPain(player, 0, "ForeArm_R", ZombRand(10));
             DTapplyPain(player, 0, "UpperArm_L", ZombRand(13));
             DTapplyPain(player, 0, "UpperArm_R", ZombRand(13));
+        end
+    end
+    if getActivatedMods():contains("FWOBenchPress&Treadmill") then
+        if self.exercise == "treadmill" then
+            --print("DT Logger: FWO treadmill exercise");
+            if player:HasTrait("Prodigy") then
+                player:getXp():AddXP(Perks.Fitness, (self.exeData.xpMod * 3));
+            end
+            if player:HasTrait("Sedentary") then
+                DTapplyPain(player, 0, "UpperLeg_L", ZombRand(3));
+                DTapplyPain(player, 0, "UpperLeg_R", ZombRand(3));
+                DTapplyPain(player, 0, "LowerLeg_L", ZombRand(3));
+                DTapplyPain(player, 0, "LowerLeg_R", ZombRand(3));
+                DTapplyPain(player, 0, "Torso_Lower", ZombRand(3));
+            end
+        elseif self.exercise == "benchpress" then
+            --print("DT Logger: FWO benchpress exercise");
+            if player:HasTrait("Prodigy") then
+                player:getXp():AddXP(Perks.Strength, (self.exeData.xpMod * 3));
+            end
+            if player:HasTrait("Sedentary") then
+                DTapplyPain(player, 0, "ForeArm_L", ZombRand(3));
+                DTapplyPain(player, 0, "ForeArm_R", ZombRand(3));
+                DTapplyPain(player, 0, "UpperArm_L", ZombRand(3));
+                DTapplyPain(player, 0, "UpperArm_R", ZombRand(3));
+            end
         end
     end
     -- IMPROVE THE MOODLE IF PHYSICALLY ACTIVE IS PRESENT
@@ -304,14 +324,14 @@ function ISFitnessAction:exeLooped()
         DTdecreaseUnhappyness(player, 5);
         DTdecreaseBoredom(player, 5);
         DTdecreaseAnger(player, 0.05);
-    -- GIVE BOREDOM IF SEDENTARY IS PRESENT
+        -- GIVE BOREDOM IF SEDENTARY IS PRESENT
     elseif player:HasTrait("Sedentary") then
-        DTincreaseBoredom(player, 0, 7);
+        DTincreaseBoredom(player, 3, 7);
     end
     player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary + 10;
     if player:getModData().DTObtainLoseActiveSedentary > 70000 then
-	    player:getModData().DTObtainLoseActiveSedentary = 70000;
-	end
+        player:getModData().DTObtainLoseActiveSedentary = 70000;
+    end
     -- IF THE ROLL IS 0 THEN THE NEXT TRAITS ARE POSITIVELY AFFECTED: SMOKER, ALCOHOLIC, ANOREXIC
     if ZombRand(10) == 0 then
         -- SMOKER

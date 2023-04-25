@@ -207,10 +207,52 @@ if waffles then
 	waffles:DoParam("OnEat = OnEat_Waffles");
 end
 
+-- VIOLETS
+local violets = ScriptManager.instance:getItem("Base.Violets");
+if violets then
+	violets:DoParam("OnEat = OnEat_Violets");
+end
+
+-- SUNFLOWERSEEDS
+local sunflowerseeds = ScriptManager.instance:getItem("Base.SunflowerSeeds");
+if sunflowerseeds then
+	sunflowerseeds:DoParam("OnEat = OnEat_SunFlowerSeeds");
+end
+
+-- GRAPELEAVES
+local grapeLeaves = ScriptManager.instance:getItem("Base.GrapeLeaves");
+if grapeLeaves then
+	grapeLeaves:DoParam("OnEat = OnEat_GrapeLeaves");
+end
+
 -- ROSEHIPS
 local rosehips = ScriptManager.instance:getItem("Base.Rosehips");
 if rosehips then
 	rosehips:DoParam("OnEat = OnEat_Rosehips");
+end
+
+-- ACORN
+local acorns = ScriptManager.instance:getItem("Base.Acorn");
+if acorns then
+	acorns:DoParam("OnEat = OnEat_Acorns");
+end
+
+-- DANDELIONS
+local dandelions = ScriptManager.instance:getItem("Base.Dandelions");
+if dandelions then
+	dandelions:DoParam("OnEat = OnEat_Dandelions");
+end
+
+-- NETTLES
+local nettles = ScriptManager.instance:getItem("Base.Nettles");
+if nettles then
+	nettles:DoParam("OnEat = OnEat_Nettles");
+end
+
+-- THISTLE
+local thistle = ScriptManager.instance:getItem("Base.Thistle");
+if thistle then
+	thistle:DoParam("OnEat = OnEat_Thistle");
 end
 
 -- GUM
