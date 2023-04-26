@@ -1,12 +1,20 @@
 function traitsByMoods(player)
     --print("DT Logger: running traitsByMoods function");
+    if player:getMoodles():getMoodleLevel(MoodleType.Bored) < 2 and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) < 3 and
+    player:getMoodles():getMoodleLevel(MoodleType.Stress) < 3 and player:getMoodles():getMoodleLevel(MoodleType.Hungry) < 3 then
+        if not player:HasTrait("NeedsLessSleep") then
+            player:getTraits():add("NeedsLessSleep");
+            HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LessSleep"), true, HaloTextHelper.getColorGreen());
+        end
+    else
+        if player:HasTrait("NeedsLessSleep") then
+            player:getTraits():remove("NeedsLessSleep");
+            HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LessSleep"), false, HaloTextHelper.getColorRed());
+        end
+    end
     -- Gain trait "Needs More Sleep" when Bored Moodle is Lv2 or more and remove it otherwise.
     if player:getMoodles():getMoodleLevel(MoodleType.Bored) >= 2 then
         if not player:HasTrait("NeedsMoreSleep") then
-            if player:HasTrait("NeedsLessSleep") then
-                player:getTraits():remove("NeedsLessSleep");
-                HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LessSleep"), false, HaloTextHelper.getColorRed());
-            end
             player:getTraits():add("NeedsMoreSleep");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_MoreSleep"), true, HaloTextHelper.getColorRed());
         end
@@ -19,10 +27,6 @@ function traitsByMoods(player)
     -- Gain trait "Insomniac" when Unhappy or Hungry Moodles are at Lv3 or more and remove it otherwise.
     if player:getMoodles():getMoodleLevel(MoodleType.Unhappy) >= 3 or player:getMoodles():getMoodleLevel(MoodleType.Hungry) >= 3 then
         if not player:HasTrait("Insomniac") then
-            if player:HasTrait("NeedsLessSleep") then
-                player:getTraits():remove("NeedsLessSleep");
-                HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LessSleep"), false, HaloTextHelper.getColorRed());
-            end
             player:getTraits():add("Insomniac");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Insomniac"), true, HaloTextHelper.getColorRed());
         end
@@ -35,10 +39,6 @@ function traitsByMoods(player)
     -- Gain trait "Nightmares" when Stress Moodle is Lv3 or more and remove it otherwise.
     if player:getMoodles():getMoodleLevel(MoodleType.Stress) >= 3 and not player:HasTrait("Desensitized") then
         if not player:HasTrait("Nightmares") then
-            if player:HasTrait("NeedsLessSleep") then
-                player:getTraits():remove("NeedsLessSleep");
-                HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LessSleep"), false, HaloTextHelper.getColorRed());
-            end
             player:getTraits():add("Nightmares");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Nightmares"), true, HaloTextHelper.getColorRed());
         end
@@ -59,7 +59,8 @@ function traitsByMoods(player)
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), true, HaloTextHelper.getColorRed());
         end
     else
-        if player:HasTrait("HeartyAppitite") and not (player:HasTrait("Overweight") or player:HasTrait("Obese")) then
+        if player:HasTrait("HeartyAppitite") and not (player:HasTrait("Overweight") or player:HasTrait("Obese")) or
+        player:HasTrait("Strong") or player:HasTrait("Stout") then
             player:getTraits():remove("HeartyAppitite");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), false, HaloTextHelper.getColorGreen());
         end
