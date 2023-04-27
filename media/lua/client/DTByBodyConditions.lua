@@ -206,15 +206,19 @@ function traitsGainsByBodyConditions(player)
         if player:HasTrait("Weak") or player:HasTrait("Feeble") then
             if not player:HasTrait("LightEater") and player:getMoodles():getMoodleLevel(MoodleType.Stress) < 3 and
             player:getMoodles():getMoodleLevel(MoodleType.Unhappy) < 3 then
-                player:getTraits():add("LightEater");
-                HaloTextHelper.addTextWithArrow(player, getText("UI_trait_lighteater"), true, HaloTextHelper.getColorGreen());
                 if player:HasTrait("HeartyAppitite") then
                     player:getTraits():remove("HeartyAppitite");
                     HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), false, HaloTextHelper.getColorGreen());
                 end
+                player:getTraits():add("LightEater");
+                HaloTextHelper.addTextWithArrow(player, getText("UI_trait_lighteater"), true, HaloTextHelper.getColorGreen());
             end
         elseif player:HasTrait("Strong") or player:HasTrait("Stout") then
             if not player:HasTrait("HeartyAppitite") then
+                if player:HasTrait("LightEater") then
+                    player:getTraits():remove("LightEater");
+                    HaloTextHelper.addTextWithArrow(player, getText("UI_trait_lighteater"), false, HaloTextHelper.getColorGreen());
+                end
                 player:getTraits():add("HeartyAppitite");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), true, HaloTextHelper.getColorRed());
             end
@@ -231,15 +235,19 @@ function traitsGainsByBodyConditions(player)
         --- If "Unfit" or "Out of Shape" are present, gain "LowThirst", if "Athletic" or "Fit" are present, gain "HighThirst", otherwise, both are removed. ---
         if player:HasTrait("Unfit") or player:HasTrait("Out of Shape") then
             if not player:HasTrait("LowThirst") then
-                player:getTraits():add("LowThirst");
-                HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LowThirst"), true, HaloTextHelper.getColorGreen());
                 if player:HasTrait("HighThirst") then
                     player:getTraits():remove("HighThirst");
                     HaloTextHelper.addTextWithArrow(player, getText("UI_trait_HighThirst"), false, HaloTextHelper.getColorGreen());
                 end
+                player:getTraits():add("LowThirst");
+                HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LowThirst"), true, HaloTextHelper.getColorGreen());
             end
         elseif player:HasTrait("Athletic") or player:HasTrait("Fit") then
             if not player:HasTrait("HighThirst") then
+                if player:HasTrait("LowThirst") then
+                    player:getTraits():remove("LowThirst");
+                    HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LowThirst"), false, HaloTextHelper.getColorGreen());
+                end
                 player:getTraits():add("HighThirst");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_HighThirst"), true, HaloTextHelper.getColorRed());
             end
