@@ -1,7 +1,7 @@
 function traitsByMoods(player)
     --print("DT Logger: running traitsByMoods function");
-    if player:getMoodles():getMoodleLevel(MoodleType.Bored) < 2 and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) < 3 and
-    player:getMoodles():getMoodleLevel(MoodleType.Stress) < 3 and player:getMoodles():getMoodleLevel(MoodleType.Hungry) < 3 then
+    if player:getMoodles():getMoodleLevel(MoodleType.Bored) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 0 and
+    player:getMoodles():getMoodleLevel(MoodleType.Stress) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Hungry) == 0 then
         if not player:HasTrait("NeedsLessSleep") then
             player:getTraits():add("NeedsLessSleep");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_LessSleep"), true, HaloTextHelper.getColorGreen());
@@ -59,8 +59,8 @@ function traitsByMoods(player)
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), true, HaloTextHelper.getColorRed());
         end
     else
-        if player:HasTrait("HeartyAppitite") and not (player:HasTrait("Overweight") or player:HasTrait("Obese")) or
-        player:HasTrait("Strong") or player:HasTrait("Stout") then
+        if player:HasTrait("HeartyAppitite") and not (player:HasTrait("Overweight") or player:HasTrait("Obese") or
+        player:HasTrait("Strong") or player:HasTrait("Stout")) then
             player:getTraits():remove("HeartyAppitite");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), false, HaloTextHelper.getColorGreen());
         end
