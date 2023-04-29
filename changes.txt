@@ -752,4 +752,7 @@ A) Body condition:
 - Low Thirst and High Thirst are now tied to Fitness traits at normal weight. If Unfit or Out of Shape are present, Low Thirst will be present, if Fit or Athletic are present, High Thirst will be present.
 - If Underweight or Very Underweight and also Stout or Strong are present at the same time, no trait is added.
 - If Overweight or Obese, both Hearty Appitite and High thirst will be present.
-- Added Prone to Illness and Slow Healer to Overweight and Obese with the same behavior than it already was for Underweigth and Very Underweight
+- Added Prone to Illness and Slow Healer to Overweight and Obese with the same behavior than it already was for Underweigth and Very Underweight.
+- Added 2 new traits: Flabby and Brittle Knees which will works exactly the same as Flimsy and Frail but for Fitness when getting Overweight or Obese.
+B) Obese and Very Underweight:
+- Due to the changes related to Body Condition both traits changed from -10 to -16.
