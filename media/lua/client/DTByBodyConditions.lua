@@ -92,7 +92,8 @@ function traitsGainsByBodyConditions(player)
             --player:LevelPerk(Perks.Strength);
             --player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
         end
-        if player:HasTrait("HeartyAppitite") then
+        if player:HasTrait("HeartyAppitite") and player:getMoodles():getMoodleLevel(MoodleType.Stress) < 3 and
+        player:getMoodles():getMoodleLevel(MoodleType.Unhappy) < 3 then
             player:getTraits():remove("HeartyAppitite");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), false, HaloTextHelper.getColorGreen());
         end
@@ -233,7 +234,8 @@ function traitsGainsByBodyConditions(player)
                 player:getTraits():remove("LightEater");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_lighteater"), false, HaloTextHelper.getColorRed());
             end
-            if player:HasTrait("HeartyAppitite") then
+            if player:HasTrait("HeartyAppitite") and player:getMoodles():getMoodleLevel(MoodleType.Stress) < 3 and
+            player:getMoodles():getMoodleLevel(MoodleType.Unhappy) < 3 then
                 player:getTraits():remove("HeartyAppitite");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), false, HaloTextHelper.getColorGreen());
             end
