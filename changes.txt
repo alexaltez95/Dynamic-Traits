@@ -756,5 +756,11 @@ A) Body condition:
 - Added 2 new traits: Flabby and Brittle Knees which will works exactly the same as Flimsy and Frail but for Fitness when getting Overweight or Obese.
 B) Obese and Very Underweight:
 - Due to the changes related to Body Condition both traits changed from -10 to -16.
-C) Bloodlust:
-- Severely decreased the rate of hearing sounds.
+C) Wakeful:
+- The trait is no longer part of the body condition system, it will now depend on mood only and will be present if Stress, Unhappiness, Boredom and Hungry Moodles are 0.
+D) Bloodlust:
+- Removed sounds.
+- After 24 hours (48 hours with the books read) the effects starts as always, after 48 hours (72 hours with the books read) the negative effects are higher.
+- The Moodle now has 4 levels, the Lv4 of the Moodle will now trigger the function for Pills Traits Development which means that if Bloodlust is not controlled, Melancholic and Nervous Wreck can be obtained.
+E) Pills Traits:
+- Melancholic and Nervous Wreck can now be developed after first week instead of first month

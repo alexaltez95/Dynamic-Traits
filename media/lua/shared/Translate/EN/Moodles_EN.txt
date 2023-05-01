@@ -25,11 +25,13 @@ Moodles_EN = {
 	Moodles_DTDrugsAllergy4_lvl4 = "Anaphylaxis",
 	Moodles_Desc_DTDrugsAllergy4_lvl4 = "The allergy has taken over your whole body. You are suffocating, your fatigue, tiredness and health decrease.",
 	
+	Moodles_DTBloodlust1_lvl1 = "Bloodlust",
+	Moodles_Desc_DTBloodlust1_lvl1 = "You start thinking about your next victim.",
 	Moodles_DTBloodlust2_lvl2 = "Bloodlust",
-	Moodles_Desc_DTBloodlust2_lvl2 = "You start thinking about your next victim.",
+	Moodles_Desc_DTBloodlust2_lvl2 = "Long time without killing anyone, your mood is affected.",
 	Moodles_DTBloodlust3_lvl3 = "Bloodlust",
-	Moodles_Desc_DTBloodlust3_lvl3 = "Long time without killing anyone, your mood is affected.",
+	Moodles_Desc_DTBloodlust3_lvl3 = "Too long without killing anyone, your mood is affected even more.",
 	Moodles_DTBloodlust4_lvl4 = "Bloodlust",
-	Moodles_Desc_DTBloodlust4_lvl4 = "Too long without killing anyone. You start to hear things.",
+	Moodles_Desc_DTBloodlust4_lvl4 = "In danger of developing permanent mood problems.",
 
 }

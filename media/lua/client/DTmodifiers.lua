@@ -302,13 +302,13 @@ function generateACold(player, baseRange, coldStrength)
     end
 end
 
-function DTPlaySound(player, chance, sound)
+--[[function DTPlaySound(player, chance, sound)
     --print("Chance: " .. chance);
     --print("Sound: " .. sound);
     if chance == 0 then
         player:playSound(sound);
     end
-end
+end]]
 
 function DTincreaseAnger(player, chance, anger)
     --print("DT Logger: running DTincreaseAnger function");

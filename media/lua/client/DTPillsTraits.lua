@@ -92,7 +92,7 @@ end
 
 function pillsTraitsDevelopment(player)
     --print("DT Logger: running pillsTraitsDevelopment function");
-    if player:getHoursSurvived() > 720 then
+    if player:getHoursSurvived() > 168 then
         if player:getModData().DTisMelancholic == false and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) ~= 0 then
             local range = player:getHoursSurvived() / player:getMoodles():getMoodleLevel(MoodleType.Unhappy);
             --print("Hours survived: " .. player:getHoursSurvived());
