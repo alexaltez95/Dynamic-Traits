@@ -37,8 +37,8 @@ function bloodlustTraitEffects(player)
     -- CHECKS IF THE PLAYER READ ALL THE BOOKS TO LEARN HOW TO CONTROL THE EMOTIONS
     if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and 
     player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
-        if player:getModData().DTtimesinceLastKill > 120 then
-            --print("DT Logger: All the books were read and 120 hours without a kill passed");
+        if player:getModData().DTtimesinceLastKill > 72 then
+            --print("DT Logger: All the books were read and 72 hours without a kill passed");
             -- STRESS
             DTincreaseStress(player, ZombRand(5), 0.30);
             -- BOREDOM
@@ -48,8 +48,8 @@ function bloodlustTraitEffects(player)
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.45);
         -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
-        elseif player:getModData().DTtimesinceLastKill > 72 then
-            --print("DT Logger: All the books were read and 72 hours without a kill passed");
+        elseif player:getModData().DTtimesinceLastKill > 48 then
+            --print("DT Logger: All the books were read and 48 hours without a kill passed");
             -- STRESS
             DTincreaseStress(player, ZombRand(5), 0.20);
             -- BOREDOM
@@ -58,6 +58,10 @@ function bloodlustTraitEffects(player)
             DTincreaseUnhappyness(player, ZombRand(5), 10);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.30);
+        end
+
+        if player:getModData().DTtimesinceLastKill > 120 then
+            pillsTraitsDevelopment(player);
         end
     else
         if player:getModData().DTtimesinceLastKill > 48 then
@@ -81,6 +85,10 @@ function bloodlustTraitEffects(player)
             DTincreaseUnhappyness(player, ZombRand(5), 10);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.30);
+        end
+
+        if player:getModData().DTtimesinceLastKill > 72 then
+            pillsTraitsDevelopment(player);
         end
     end
 end
