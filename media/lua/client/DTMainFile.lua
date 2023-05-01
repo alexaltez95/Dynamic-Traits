@@ -29,10 +29,6 @@ function DTEveryOneMinuteMain()
         catsEyes(player);
         outdoorsmanTrait(player);
 
-        if player:HasTrait("Bloodlust") then
-            bloodlustTraitSounds(player);
-        end
-
         expandedMoodlesCheckStats(player);
         checkReduceInfectionPower(player);
         DTFoodAllergy.allergyDecrease(player);
