@@ -25,11 +25,13 @@ Moodles_ES = {
 	Moodles_DTDrugsAllergy4_lvl4 = "Anafilaxia",
 	Moodles_Desc_DTDrugsAllergy4_lvl4 = "La alergia ha tomado todo tu cuerpo. Te estas asfixiando, tu fatiga, cansancio y salud disminuyen.",
 	
+	Moodles_DTBloodlust1_lvl1 = "Sed de sangre",
+	Moodles_Desc_DTBloodlust1_lvl1 = "Comienzas a pensar en tu próxima víctima.",
 	Moodles_DTBloodlust2_lvl2 = "Sed de sangre",
-	Moodles_Desc_DTBloodlust2_lvl2 = "Comienzas a pensar en tu próxima víctima.",
+	Moodles_Desc_DTBloodlust2_lvl2 = "Mucho tiempo sin matar a nadie, tu estado de ánimo se ve afectado.",
 	Moodles_DTBloodlust3_lvl3 = "Sed de sangre",
-	Moodles_Desc_DTBloodlust3_lvl3 = "Mucho tiempo sin matar a nadie, tu estado de ánimo se ve afectado.",
+	Moodles_Desc_DTBloodlust3_lvl3 = "Demasiado tiempo sin matar a nadie, tu estado de ánimo empeora aún más.",
 	Moodles_DTBloodlust4_lvl4 = "Sed de sangre",
-	Moodles_Desc_DTBloodlust4_lvl4 = "Demasiado tiempo sin matar a nadie. Comienzas a escuchar cosas.",
+	Moodles_Desc_DTBloodlust4_lvl4 = "En peligro de desarrollar problemas de ánimo permamentes.",
 
 }

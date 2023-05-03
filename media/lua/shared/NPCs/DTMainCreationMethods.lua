@@ -33,13 +33,13 @@ DTBaseGameCharacterDetails.DoTraits = function()
     local strong = TraitFactory.addTrait("Strong", getText("UI_trait_strong"), 16, getText("UI_trait_strongdesc"), false);
     strong:addXPBoost(Perks.Strength, 4);
 
-    local veryUnderweight = TraitFactory.addTrait("Very Underweight", getText("UI_trait_veryunderweight"), -10, getText("UI_trait_veryunderweightdesc"), false);
+    local veryUnderweight = TraitFactory.addTrait("Very Underweight", getText("UI_trait_veryunderweight"), -16, getText("UI_trait_veryunderweightdesc"), false);
     veryUnderweight:addXPBoost(Perks.Fitness, -2);
     local underweight = TraitFactory.addTrait("Underweight", getText("UI_trait_underweight"), -8, getText("UI_trait_underweightdesc"), false);
     underweight:addXPBoost(Perks.Fitness, -1);
     local overweight = TraitFactory.addTrait("Overweight", getText("UI_trait_overweight"), -8, getText("UI_trait_overweightdesc"), false);
     overweight:addXPBoost(Perks.Fitness, -1);
-    local obese = TraitFactory.addTrait("Obese", getText("UI_trait_obese"), -10, getText("UI_trait_obesedesc"), false);
+    local obese = TraitFactory.addTrait("Obese", getText("UI_trait_obese"), -16, getText("UI_trait_obesedesc"), false);
     obese:addXPBoost(Perks.Fitness, -2);
 
     -- PERKS & RECIPES TRAITS
@@ -214,6 +214,8 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Dextrous2", getText("UI_trait_Dexterous"), 0, getText("UI_trait_DexterousDesc"), true);
     TraitFactory.addTrait("PillsAllergy", getText("UI_trait_PillsAllergy"), -6, getText("UI_trait_PillsAllergyDesc"), false);
     TraitFactory.addTrait("WildPlantsAllergy", getText("UI_trait_WildPlantsAllergy"), -4, getText("UI_trait_WildPlantsAllergyDesc"), false);
+    TraitFactory.addTrait("Flabby", getText("UI_trait_Flabby"), 0, getText("UI_trait_FlabbyDesc"), true);
+    TraitFactory.addTrait("BrittleKnees", getText("UI_trait_BrittleKnees"), 0, getText("UI_trait_BrittleKneesDesc"), true);
 
     -- NEW TRAITS FROM MORE SIMPLE TRAITS
     if not getActivatedMods():contains("MoreSimpleTraits") then
@@ -1102,6 +1104,9 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     if player:getModData().DTCurrentStrXPLevel == nil then
         player:getModData().DTCurrentStrXPLevel = 0;
     end
+    if player:getModData().DTCurrentFitXPLevel == nil then
+        player:getModData().DTCurrentFitXPLevel = 0;
+    end
 end
 
 ----------------------------------------------------
@@ -1125,7 +1130,7 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         player:getModData().DTangerIntelligence == nil or player:getModData().DTPlantsKnowledge == nil or
         player:getModData().DTFoodAllergy == nil or player:getModData().DTDrugsAllergy == nil or
         player:getModData().DTpassingOut == nil or player:getModData().DTpassingOutQuietTime == nil or
-        player:getModData().DTCurrentStrXPLevel == nil) then
+        player:getModData().DTCurrentStrXPLevel == nil or player:getModData().DTCurrentFitXPLevel == nil) then
 
         -- TRAITS CHANGE
         if player:HasTrait("PhysicallyActive2") then
@@ -1418,6 +1423,9 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
 
         if player:getModData().DTCurrentStrXPLevel == nil then
             player:getModData().DTCurrentStrXPLevel = 0;
+        end
+        if player:getModData().DTCurrentFitXPLevel == nil then
+            player:getModData().DTCurrentFitXPLevel = 0;
         end
     end
 end
