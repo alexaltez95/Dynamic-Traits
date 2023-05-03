@@ -764,3 +764,4 @@ D) Bloodlust:
 - The Moodle now has 4 levels, the Lv4 of the Moodle will now trigger the function for Pills Traits Development which means that if Bloodlust is not controlled, Melancholic and Nervous Wreck can be obtained.
 E) Pills Traits:
 - Melancholic and Nervous Wreck can now be developed after first week instead of first month
+F) Removed rain mechanic that made the player to actually get wet as that is going to be part of a new mod. DT will keep its scope within Traits, Moods and professions.
