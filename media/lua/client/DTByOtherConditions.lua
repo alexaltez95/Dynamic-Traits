@@ -353,9 +353,9 @@ function alcoholicTrait(player)
             if player:getModData().DTtimeSinceLastDrink > 1440 then
                 --print("Apply effects for more than 24 hours")
                 -- ANGER
-                DTincreaseAnger(player, ZombRand(60), 0.25);
+                DTincreaseAnger(player, ZombRand(60), 0.20);
                 -- STRESS
-                DTincreaseStress(player, ZombRand(50), 0.07);
+                DTincreaseStress(player, ZombRand(55), 0.07);
                 -- UNHAPPYNESS
                 DTincreaseUnhappyness(player, ZombRand(60), 3);
             end
@@ -383,6 +383,10 @@ function alcoholicTrait(player)
     end
 
     -- Checks the value too keep it between the limits
+    -- Checks the value too keep it between the limits
+    if player:getModData().DTtimeSinceLastDrink > 100 then
+        player:getModData().DTtimeSinceLastDrink = 100;
+    end
     if player:getModData().DTalcoholicTrait > 50000 then
         player:getModData().DTalcoholicTrait = 50000;
     elseif player:getModData().DTalcoholicTrait < -50000 then
