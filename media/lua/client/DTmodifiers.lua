@@ -214,8 +214,10 @@ end
 function DTluckyUnluckyModifier(player, randomRange)
     --print("DT Logger: running DTluckyUnluckyModifier function");
     if player:HasTrait("Lucky") then
+        print("Player has Lucky")
         return ZombRand(randomRange)
     elseif player:HasTrait("Unlucky") then
+        print("Player has Unlucky")
         return (ZombRand(randomRange) * -1)
     else
         return 0
