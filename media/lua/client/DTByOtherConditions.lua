@@ -355,7 +355,7 @@ function alcoholicTrait(player)
                 -- ANGER
                 DTincreaseAnger(player, ZombRand(60), 0.20);
                 -- STRESS
-                DTincreaseStress(player, ZombRand(55), 0.07);
+                DTincreaseStress(player, ZombRand(55), 0.10);
                 -- UNHAPPYNESS
                 DTincreaseUnhappyness(player, ZombRand(60), 3);
             end
@@ -371,7 +371,7 @@ function alcoholicTrait(player)
             if player:getModData().DTtimeSinceLastDrink > 4320 then
                 --print("Apply effects for more than 72 hours")
                 -- POISON
-                DTincreasePoison(player, ZombRand(70), ZombRand(20));
+                DTincreasePoison(player, ZombRand(70), ZombRand(15));
             end
         end
     else
