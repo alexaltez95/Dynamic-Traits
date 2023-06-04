@@ -954,11 +954,15 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
         player:getModData().DTtimesinceLastKill = 0;
     end
     -- INITIALIZATION FOR ALCOHOLIC TRAIT
-    if player:getModData().DThoursSinceLastDrink == nil then
-        player:getModData().DThoursSinceLastDrink = 0;
+    if player:getModData().DTalcoholicTrait == nil then
+        if player:HasTrait("Alcoholic") then
+            player:getModData().DTalcoholicTrait = -44640;
+        else
+            player:getModData().DTalcoholicTrait = 0;
+        end
     end
-    if player:getModData().DTthresholdToObtainAlcoholic == nil then
-        player:getModData().DTthresholdToObtainAlcoholic = 0;
+    if player:getModData().DTtimeSinceLastDrink == nil then
+        player:getModData().DTtimeSinceLastDrink = 0;
     end
     -- INITIALIZATION FOR ANOREXIC TRAIT
     if player:getModData().DTthresholdToObtainLoseAnorexy == nil then
@@ -1113,14 +1117,14 @@ end
 ----- INITIALIZATION FOR AN EXISTING CHARACTER -----
 ----------------------------------------------------
 DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
-    -- SUPERB/SUBPAR SURVIVORS AND NPC MOD COMPATIBILITY
+    -- NPC MOD COMPATIBILITY
     if (player:getModData().DTKillsPath == nil or player:getModData().DTKillscheck2 == nil or
         player:getModData().DTatdTraits == nil or player:getModData().DTdoTraits == nil or
         player:getModData().DTOutdoorsCounter == nil or player:getModData().DTCatsEyesCounter == nil or
         player:getModData().DTRainTraits == nil or player:getModData().DTagoraClaustroCounter == nil or
         player:getModData().DTdaysSinceLastSmoke == nil or player:getModData().DTKillscheck == nil or
-        player:getModData().DTtimesinceLastKill == nil or player:getModData().DThoursSinceLastDrink == nil or
-        player:getModData().DTthresholdToObtainAlcoholic == nil or player:getModData().DTthresholdToObtainLoseAnorexy == nil or 
+        player:getModData().DTtimesinceLastKill == nil or player:getModData().DTalcoholicTrait == nil or
+        player:getModData().DTtimeSinceLastDrink == nil or player:getModData().DTthresholdToObtainLoseAnorexy == nil or
         player:getModData().DTObtainLoseActiveSedentary == nil or player:getModData().DTKeenHardOfHearing == nil or
         player:getModData().DTSlowFastLearner == nil or player:getModData().DTgenerateAColdChance == nil or 
         player:getModData().DTisNervousWreck == nil or player:getModData().DTisMelancholic == nil or 
@@ -1273,11 +1277,15 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
             player:getModData().DTtimesinceLastKill = 0;
         end
         -- INITIALIZATION FOR ALCOHOLIC TRAIT
-        if player:getModData().DThoursSinceLastDrink == nil then
-            player:getModData().DThoursSinceLastDrink = 0;
+        if player:getModData().DTalcoholicTrait == nil then
+            if player:HasTrait("Alcoholic") then
+                player:getModData().DTalcoholicTrait = -44640;
+            else
+                player:getModData().DTalcoholicTrait = 0;
+            end
         end
-        if player:getModData().DTthresholdToObtainAlcoholic == nil then
-            player:getModData().DTthresholdToObtainAlcoholic = 0;
+        if player:getModData().DTtimeSinceLastDrink == nil then
+            player:getModData().DTtimeSinceLastDrink = 0;
         end
         -- INITIALIZATION FOR ANOREXIC TRAIT
         if player:getModData().DTthresholdToObtainLoseAnorexy == nil then

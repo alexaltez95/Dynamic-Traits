@@ -28,6 +28,7 @@ function DTEveryOneMinuteMain()
 
         catsEyes(player);
         outdoorsmanTrait(player);
+        alcoholicTrait(player);
 
         expandedMoodlesCheckStats(player);
         checkReduceInfectionPower(player);
@@ -94,7 +95,7 @@ function DTEveryHoursMain()
         if player:HasTrait("Smoker") then
             smokerTrait(player);
         end
-        alcoholicTrait(player);
+
         anorexyTrait(player);
         if player:HasTrait("Anorexy") then
             anorexyTraitPassiveSymptoms(player);
