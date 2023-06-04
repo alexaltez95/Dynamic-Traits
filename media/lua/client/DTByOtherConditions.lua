@@ -383,9 +383,8 @@ function alcoholicTrait(player)
     end
 
     -- Checks the value too keep it between the limits
-    -- Checks the value too keep it between the limits
-    if player:getModData().DTtimeSinceLastDrink > 100 then
-        player:getModData().DTtimeSinceLastDrink = 100;
+    if player:getModData().DTtimeSinceLastDrink > 4500 then
+        player:getModData().DTtimeSinceLastDrink = 4500;
     end
     if player:getModData().DTalcoholicTrait > 50000 then
         player:getModData().DTalcoholicTrait = 50000;
