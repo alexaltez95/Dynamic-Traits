@@ -1,6 +1,17 @@
 function OnEat_Alcohol(food, player)
     --print("DT Logger: running OnEat_Alcohol");
+	--print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait);
+	--print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink);
 	DTOverdose.overdoseIncrease(player, 25);
+	player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (food:getHungerChange() * 1000) * -1;
+	--print("Hunger change for: " .. food:getDisplayName() .. " is: " .. (food:getHungerChange() * 1000) * -1)
+	player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (food:getThirstChange() * 1000) * -1;
+	--print("Thirst change for: " .. food:getDisplayName() .. " is: " .. (food:getThirstChange() * 1000) * -1)
+	player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (food:getAlcoholPower() * 100)
+	--print("Alcohol power for: " .. food:getDisplayName() .. " is: " .. (food:getAlcoholPower() * 100))
+	player:getModData().DTtimeSinceLastDrink = 0;
+	--print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait);
+	--print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink);
 end
 
 -- On_Eat function for to detect if there are mushrooms on it
