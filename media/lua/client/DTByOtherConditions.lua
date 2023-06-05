@@ -375,7 +375,7 @@ function alcoholicTrait(player)
             end
         end
     else
-        player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - player:getMoodles():getMoodleLevel(MoodleType.Drunk);
+        player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (player:getMoodles():getMoodleLevel(MoodleType.Drunk) * 3);
         player:getModData().DTtimeSinceLastDrink = 0;
     end
     if ZombRand(30) == 0 then

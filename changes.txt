@@ -765,3 +765,16 @@ D) Bloodlust:
 E) Pills Traits:
 - Melancholic and Nervous Wreck can now be developed after first week instead of first month
 F) Removed rain mechanic that made the player to actually get wet as that is going to be part of a new mod. DT will keep its scope within Traits, Moods and professions.
+
+A) Alcoholic trait: Entirely reworked the trait
+- The trait now works based on EveryOneMinute instead of EveryOneHour which means is going to be checking more often which was the big failure in the old code.
+- If the Drunk Moodle is not present, progress to remove the trait occurs.
+- If the Drunk Moodle is present, progress to obtain the trait occurs based on the Moodle Level so at higher levels the faster it increases towards the trait.
+- The effects are now progressive, in the first 24 hours after the Drunk Moodle was present the Stress, Unhappiness and Anger increases, after 48 hours the Headache and Tiredness increases, after 72 hours the sickness increases. All based on rolls so is not a guarantee it will increase.
+- Drinking alcohol will now reduce progress based on: Hunger reduction, Thirst reduction and Alcohol Power of the drink (basically its stats) plus the Moodle presence as stated before.
+- Drinking something (vanilla or Snake's modpack drinks, if any other mod wants to be compatible, its alcoholic drinks needs to add the "OnEat = OnEat_Alcohol" to its items) sets the counter for effects to 0 which means that the effects will stop for a period of time. Progress will be lost but maybe is required under life/death situations.
+- Lucky/Unlucky keeps working the same as they can help or not with the progress.
+- Doing exercise keeps helping to remove the trait.
+- The threshold changed. In the old code you needed to reach up to 30 days counted in hours without drinking to remove the trait. Now is a little bit different. You you need to reach a value of 44640 to remove the trait or -44640 to obtain it. Remember that now the code now runs based on minutes instead of hours, so 44640 means 31 days.
+- When creating the player, the value that decides if the trait is added or removed starts as 0 if the Alcoholic trait is not picked and as -44640 if the Alcoholic trait is picked. So if you start with the trait your progress to remove it will be from -44640 to 44640 (62 days if exercise is not done and Lucky is not present).
+- The counter can stack up to -50000 or 50000.
