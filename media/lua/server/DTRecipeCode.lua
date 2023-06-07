@@ -19,7 +19,7 @@ end
 function OnEat_Mushroom(food, player)
     --print("DT Logger: running OnEat_Mushroom function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 30);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -217,7 +217,7 @@ end
 function OnEat_Berry(food, player)
     --print("DT Logger: running OnEat_Berry function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 15);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -285,7 +285,7 @@ end
 function OnEat_Violets(food, player)
     --print("DT Logger: running OnEat_Violets function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 5);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -293,7 +293,7 @@ end
 function OnEat_SunFlowerSeeds(food, player)
     --print("DT Logger: running OnEat_SunFlowerSeeds function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 5);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -301,7 +301,7 @@ end
 function OnEat_GrapeLeaves(food, player)
     --print("DT Logger: running OnEat_GrapeLeaves function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 5);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -309,7 +309,7 @@ end
 function OnEat_Rosehips(food, player)
     --print("DT Logger: running OnEat_Rosehips function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 20);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -317,7 +317,7 @@ end
 function OnEat_Acorns(food, player)
     --print("DT Logger: running OnEat_Acorns function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 20);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -325,7 +325,7 @@ end
 function OnEat_Dandelions(food, player)
     --print("DT Logger: running OnEat_Dandelions function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 5);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -333,7 +333,7 @@ end
 function OnEat_Nettles(food, player)
     --print("DT Logger: running OnEat_Nettles function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 5);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
@@ -341,7 +341,7 @@ end
 function OnEat_Thistle(food, player)
     --print("DT Logger: running OnEat_Thistle function")
     if player:HasTrait("WildPlantsAllergy") then
-        DTFoodAllergy.allergyIncrease(player, 5);
+        DTFoodAllergy.allergyIncrease(player, food:getHungerChange() * 100 * -1);
     end
 end
 
