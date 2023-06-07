@@ -260,3 +260,33 @@ local gum = ScriptManager.instance:getItem("Base.Gum");
 if gum then
 	gum:DoParam("OnEat = OnEat_Gum");
 end
+
+-- HOTDRINK
+local hotdrink = ScriptManager.instance:getItem("Base.HotDrink");
+if hotdrink then
+	hotdrink:DoParam("OnEat = OnEat_Caffeine");
+end
+
+-- HOTDRINKWHITE
+local hotdrinkwhite = ScriptManager.instance:getItem("Base.HotDrinkWhite");
+if hotdrinkwhite then
+	hotdrinkwhite:DoParam("OnEat = OnEat_Caffeine");
+end
+
+-- HOTDRINKRED
+local hotdrinkred = ScriptManager.instance:getItem("Base.HotDrinkRed");
+if hotdrinkred then
+	hotdrinkred:DoParam("OnEat = OnEat_Caffeine");
+end
+
+-- HOTDRINKSPIFFO
+local hotdrinkspiffo = ScriptManager.instance:getItem("Base.HotDrinkSpiffo");
+if hotdrinkspiffo then
+	hotdrinkspiffo:DoParam("OnEat = OnEat_Caffeine");
+end
+
+-- HOTDRINKTEA
+local hotdrinktea = ScriptManager.instance:getItem("Base.HotDrinkTea");
+if hotdrinktea then
+	hotdrinktea:DoParam("OnEat = OnEat_Caffeine");
+end

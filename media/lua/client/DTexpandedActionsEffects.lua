@@ -334,7 +334,7 @@ function ISFitnessAction:exeLooped()
     end
     -- IF THE ROLL IS 0 THEN THE NEXT TRAITS ARE POSITIVELY AFFECTED: SMOKER, ALCOHOLIC, ANOREXIC
     if ZombRand(10) == 0 then
-        print("Roll is success while doing excercise")
+        --print("Roll is success while doing excercise")
         -- SMOKER
         if player:HasTrait("Smoker") then
             player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + ZombRand(7);
