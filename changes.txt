@@ -778,3 +778,7 @@ A) Alcoholic trait: Entirely reworked the trait
 - The threshold changed. In the old code you needed to reach up to 30 days counted in hours without drinking to remove the trait. Now is a little bit different. You you need to reach a value of 44640 to remove the trait or -44640 to obtain it. Remember that now the code now runs based on minutes instead of hours, so 44640 means 31 days.
 - When creating the player, the value that decides if the trait is added or removed starts as 0 if the Alcoholic trait is not picked and as -44640 if the Alcoholic trait is picked. So if you start with the trait your progress to remove it will be from -44640 to 44640 (62 days if exercise is not done and Lucky is not present).
 - The counter can stack up to -50000 or 50000.
+B) Wild plants allergy:
+- Allergy is now equals to the Hunger reduction of the plant instead of a static value.
+C) Overdose:
+- Energy drinks, Maximum Energy drinks, Tragos and Alcoholic drinks now generates overdose equals to hunger reduction + thirst reduction. (This "fixes" a little bit the problem of drinking 1/2 and 1/4 and still receiving the same overdose, now the first half/quarter will be the entire hunger + thirst reduction (can't control that) but after that as the hunger + thirst will be lower, the overdose will also be lower)

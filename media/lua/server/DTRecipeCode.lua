@@ -1,12 +1,18 @@
 function OnEat_Alcohol(food, player)
     --print("DT Logger: running OnEat_Alcohol");
+    --print("Hunger change for: " .. food:getDisplayName() .. " is: " .. (food:getHungerChange() * 100) * -1)
+    --print("Thirst change for: " .. food:getDisplayName() .. " is: " .. (food:getThirstChange() * 100) * -1)
+    local hungerChangeOverdose = food:getHungerChange() * 100 * -1;
+    local thirstChangeOverdose = food:getThirstChange() * 100 * -1;
+
+    -- OVERDOSE MECHANIC
+    DTOverdose.overdoseIncrease(player, hungerChangeOverdose + thirstChangeOverdose);
+
+    -- ALCOHOLIC TRAIT
     --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait);
     --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink);
-    DTOverdose.overdoseIncrease(player, 25);
     player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (food:getHungerChange() * 1000) * -1;
-    --print("Hunger change for: " .. food:getDisplayName() .. " is: " .. (food:getHungerChange() * 1000) * -1)
     player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (food:getThirstChange() * 1000) * -1;
-    --print("Thirst change for: " .. food:getDisplayName() .. " is: " .. (food:getThirstChange() * 1000) * -1)
     player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (food:getAlcoholPower() * 100)
     --print("Alcohol power for: " .. food:getDisplayName() .. " is: " .. (food:getAlcoholPower() * 100))
     player:getModData().DTtimeSinceLastDrink = 0;
@@ -353,9 +359,34 @@ function OnEat_Gum(food, player)
     end
 end
 
--- CAFFEINE
-function OnEat_Caffeine(food, player)
-    print("DT Logger: running OnEat_Caffeine function")
+-- HOTDRINKS
+function OnEat_HotDrinks(food, player)
+    print("DT Logger: running OnEat_HotDrinks function")
     local ingredients = food:getExtraItems();
     print(ingredients)
+end
+
+-- MATE
+function OnEat_DTMate(food, player)
+    print("DT Logger: running OnEat_DTMate function")
+end
+
+-- ENERGY DRINKS
+function OnEat_DTEnergyDrinks(food, player)
+    print("DT Logger: running OnEat_DTEnergyDrinks function")
+end
+
+-- MAXIMUM ENERGY DRINKS
+function OnEat_DTMaximumEnergyDrinks(food, player)
+    print("DT Logger: running OnEat_DTMaximumEnergyDrinks function")
+end
+
+-- COLA DRINK
+function OnEat_DTColaBottle(food, player)
+    print("DT Logger: running OnEat_DTColaBottle function")
+end
+
+-- SODA
+function OnEat_DTSoda(food, character)
+    print("DT Logger: running OnEat_DTSoda function")
 end
