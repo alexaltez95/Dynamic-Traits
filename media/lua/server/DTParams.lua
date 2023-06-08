@@ -264,29 +264,29 @@ end
 -- HOTDRINK
 local hotdrink = ScriptManager.instance:getItem("Base.HotDrink");
 if hotdrink then
-	hotdrink:DoParam("OnEat = OnEat_Caffeine");
+	hotdrink:DoParam("OnEat = OnEat_HotDrinks");
 end
 
 -- HOTDRINKWHITE
 local hotdrinkwhite = ScriptManager.instance:getItem("Base.HotDrinkWhite");
 if hotdrinkwhite then
-	hotdrinkwhite:DoParam("OnEat = OnEat_Caffeine");
+	hotdrinkwhite:DoParam("OnEat = OnEat_HotDrinks");
 end
 
 -- HOTDRINKRED
 local hotdrinkred = ScriptManager.instance:getItem("Base.HotDrinkRed");
 if hotdrinkred then
-	hotdrinkred:DoParam("OnEat = OnEat_Caffeine");
+	hotdrinkred:DoParam("OnEat = OnEat_HotDrinks");
 end
 
 -- HOTDRINKSPIFFO
 local hotdrinkspiffo = ScriptManager.instance:getItem("Base.HotDrinkSpiffo");
 if hotdrinkspiffo then
-	hotdrinkspiffo:DoParam("OnEat = OnEat_Caffeine");
+	hotdrinkspiffo:DoParam("OnEat = OnEat_HotDrinks");
 end
 
 -- HOTDRINKTEA
 local hotdrinktea = ScriptManager.instance:getItem("Base.HotDrinkTea");
 if hotdrinktea then
-	hotdrinktea:DoParam("OnEat = OnEat_Caffeine");
+	hotdrinktea:DoParam("OnEat = OnEat_HotDrinks");
 end
