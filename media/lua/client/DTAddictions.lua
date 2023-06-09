@@ -102,5 +102,71 @@ end
 
 -- ADDICTED TO CAFFEINE TRAIT
 function addictedToCaffeineTrait(player)
+    --print("DT Logger: running addictedToCaffeineTrait function");
+    player:getModData().DTtimeSinceLastCaffeine = player:getModData().DTtimeSinceLastCaffeine + 1;
+    player:getModData().DTcaffeineOnBody = player:getModData().DTcaffeineOnBody - 1;
+    -- Caffeine on body, progressing to obtain the trait
+    if player:getModData().DTcaffeineOnBody > 0 then
+        --print("Caffeine on body")
+        player:getModData().DTaddictedToCaffeineTrait = player:getModData().DTaddictedToCaffeineTrait - 1;
+        -- Caffeine on body and the trait is present, decreasing stress, anger and fatigue.
+        if player:HasTrait("AddictedToCaffeine") then
+            --print("The trait is present, positively affecting the player")
+            DTdecreaseStress(player, 0.01);
+            DTdecreaseAnger(player, 0.01);
+            DTdecreaseFatigue(player, ZombRand(10), 0.01);
+        end
+    -- 24 hours without caffeine, progressing to remove the trait
+    elseif player:getModData().DTtimeSinceLastCaffeine > 1440 then
+        --print("More than 24 hours without caffeine")
+        player:getModData().DTaddictedToCaffeineTrait = player:getModData().DTaddictedToCaffeineTrait + 1;
+        -- 24 hours without caffeine and the trait is present, increasing stress, anger and fatigue.
+        if player:HasTrait("AddictedToCaffeine") then
+            --print("Trait is present, negatively affecting the player")
+            DTincreaseStress(player, ZombRand(90),0.15);
+            DTincreaseAnger(player, ZombRand(90),0.15);
+            -- During the day the fatigue increases
+            if getGameTime():getHour() > 6 and getGameTime():getHour() < 20 and
+            player:getModData().DTtimeSinceLastCaffeine > 1440 and player:getModData().DTtimeSinceLastCaffeine < 7200 then
+                --print("Day hour, increasing fatigue")
+                DTincreaseFatigue(player, ZombRand(45), 0.01);
+            end
+            DTapplyPain(player, ZombRand(360), "Head", ZombRand(75));
+        end
+    end
 
+    -- Between 24 and 120 hours without caffeine being an addicted. During the night the fatigue decreases (Insomnia).
+    if player:HasTrait("AddictedToCaffeine") then
+        if (getGameTime():getHour() <= 6 or getGameTime():getHour() >= 20) and
+        player:getModData().DTtimeSinceLastCaffeine > 1440 and player:getModData().DTtimeSinceLastCaffeine < 7200 then
+            --print("Night hour, decreasing fatigue")
+            DTdecreaseFatigue(player, ZombRand(30), 0.01);
+        end
+    end
+
+    -- Checks the values too keep them between the limits
+    if player:getModData().DTcaffeineOnBody < 0 then
+        player:getModData().DTcaffeineOnBody = 0;
+    end
+    if player:getModData().DTtimeSinceLastCaffeine > 7500 then
+        player:getModData().DTtimeSinceLastCaffeine = 7500;
+    end
+    if player:getModData().DTaddictedToCaffeineTrait > 14400 then
+        player:getModData().DTaddictedToCaffeineTrait = 14400;
+    elseif player:getModData().DTaddictedToCaffeineTrait < -14400 then
+        player:getModData().DTaddictedToCaffeineTrait = -14400;
+    end
+
+    -- Checks the values to see if the player can obtain or remove the trait
+    if player:HasTrait("AddictedToCaffeine") and player:getModData().DTaddictedToCaffeineTrait > 10080 then
+        player:getTraits():remove("AddictedToCaffeine");
+        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AddictedToCaffeine"), false, HaloTextHelper.getColorGreen());
+    elseif not player:HasTrait("AddictedToCaffeine") and player:getModData().DTaddictedToCaffeineTrait < -10080 then
+        player:getTraits():add("AddictedToCaffeine");
+        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AddictedToCaffeine"), true, HaloTextHelper.getColorRed());
+    end
+
+    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTcaffeineOnBody);
+    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTtimeSinceLastCaffeine);
+    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTaddictedToCaffeineTrait);
 end

@@ -72,5 +72,5 @@ UI_ES = {
     UI_trait_BrittleKnees = "Rodillas frágiles",
     UI_trait_BrittleKneesDesc = "Tu condición es terrible, tu estado físico está muy reducida.",
 	UI_trait_AddictedToCaffeine = "Adicto a la cafeína",
-    UI_trait_AddictedToCaffeineDesc = "Adicto a la cafeína.",
+    UI_trait_AddictedToCaffeineDesc = "Irritabilidad, estrés y fatiga ante el no consumo de cafeína.",
 }

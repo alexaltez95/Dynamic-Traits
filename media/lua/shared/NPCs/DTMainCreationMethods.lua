@@ -188,7 +188,8 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Flimsy", getText("UI_trait_Flimsy"), 0, getText("UI_trait_FlimsyDesc"), true);
     TraitFactory.addTrait("Frail", getText("UI_trait_Frail"), 0, getText("UI_trait_FrailDesc"), true);
     if getActivatedMods():contains("LeGourmetRevolution") then
-        TraitFactory.addTrait("AddictedToCaffeine", getText("UI_trait_AddictedToCaffeine"), -6, getText("UI_trait_AddictedToCaffeine"), false);
+        print("DT Logger: LeGourmetRevolution detected, adding Addicted to caffeine trait")
+        TraitFactory.addTrait("AddictedToCaffeine", getText("UI_trait_AddictedToCaffeine"), -4, getText("UI_trait_AddictedToCaffeineDesc"), false);
     end
     TraitFactory.addTrait("Bloodlust", getText("UI_trait_Bloodlust"), 0, getText("UI_trait_BloodlustDesc"), true);
     local amateurElectrician = TraitFactory.addTrait("AmateurElectrician", getText("UI_trait_AmateurElectrician"), 1, getText("UI_trait_AmateurElectricianDesc"), false);
@@ -1116,9 +1117,18 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     end
     -- INITIALIZATION FOR ADDICTED TO CAFFEINE TRAIT
     if player:getModData().DTaddictedToCaffeineTrait == nil then
-        player:getModData().DTaddictedToCaffeineTrait = 0;
+        if player:HasTrait("AddictedToCaffeine") then
+            player:getModData().DTaddictedToCaffeineTrait = -10080;
+        else
+            player:getModData().DTaddictedToCaffeineTrait = 0;
+        end
     end
-
+    if player:getModData().DTtimeSinceLastCaffeine == nil then
+        player:getModData().DTtimeSinceLastCaffeine = 0;
+    end
+    if player:getModData().DTcaffeineOnBody == nil then
+        player:getModData().DTcaffeineOnBody = 0;
+    end
 end
 
 ----------------------------------------------------
@@ -1143,7 +1153,8 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         player:getModData().DTFoodAllergy == nil or player:getModData().DTDrugsAllergy == nil or
         player:getModData().DTpassingOut == nil or player:getModData().DTpassingOutQuietTime == nil or
         player:getModData().DTCurrentStrXPLevel == nil or player:getModData().DTCurrentFitXPLevel == nil or
-        player:getModData().DTaddictedToCaffeineTrait == nil) then
+        player:getModData().DTaddictedToCaffeineTrait == nil or player:getModData().DTtimeSinceLastCaffeine or
+        player:getModData().DTcaffeineOnBody == nil) then
 
         -- TRAITS CHANGE
         if player:HasTrait("PhysicallyActive2") then
@@ -1447,7 +1458,17 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         end
         -- INITIALIZATION FOR ADDICTED TO CAFFEINE TRAIT
         if player:getModData().DTaddictedToCaffeineTrait == nil then
-            player:getModData().DTaddictedToCaffeineTrait = 0;
+            if player:HasTrait("AddictedToCaffeine") then
+                player:getModData().DTaddictedToCaffeineTrait = -10080;
+            else
+                player:getModData().DTaddictedToCaffeineTrait = 0;
+            end
+        end
+        if player:getModData().DTtimeSinceLastCaffeine == nil then
+            player:getModData().DTtimeSinceLastCaffeine = 0;
+        end
+        if player:getModData().DTcaffeineOnBody == nil then
+            player:getModData().DTcaffeineOnBody = 0;
         end
     end
 end
