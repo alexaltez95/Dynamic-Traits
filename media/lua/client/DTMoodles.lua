@@ -165,3 +165,22 @@ MoodleAPI.AddMoodle("DTBloodlust1", "media/ui/moodles/dtbloodlust.png", "BAD", g
 MoodleAPI.AddMoodle("DTBloodlust2", "media/ui/moodles/dtbloodlust.png", "BAD", getBloodlustMoodleValue2);
 MoodleAPI.AddMoodle("DTBloodlust3", "media/ui/moodles/dtbloodlust.png", "BAD", getBloodlustMoodleValue3);
 MoodleAPI.AddMoodle("DTBloodlust4", "media/ui/moodles/dtbloodlust.png", "BAD", getBloodlustMoodleValue4);
+
+
+local function getDTCaffeinePositiveMoodleValue1()
+    local player = getPlayer();
+    if player:getModData().DTcaffeineOnBody > 0 and player:HasTrait("AddictedToCaffeine") then
+        return 1;
+    end
+    return 0;
+end
+local function getDTCaffeineNegativeMoodleValue1()
+    local player = getPlayer();
+    if player:getModData().DTtimeSinceLastCaffeine > 1440 and player:HasTrait("AddictedToCaffeine") then
+        return 1;
+    end
+    return 0;
+end
+
+MoodleAPI.AddMoodle("DTCaffeinePositive1", "media/ui/moodles/dtcaffeine.png", "GOOD", getDTCaffeinePositiveMoodleValue1);
+MoodleAPI.AddMoodle("DTCaffeineNegative1", "media/ui/moodles/dtcaffeine.png", "BAD", getDTCaffeineNegativeMoodleValue1);

@@ -33,5 +33,10 @@ Moodles_ES = {
 	Moodles_Desc_DTBloodlust3_lvl3 = "Demasiado tiempo sin matar a nadie, tu estado de ánimo empeora aún más.",
 	Moodles_DTBloodlust4_lvl4 = "Sed de sangre",
 	Moodles_Desc_DTBloodlust4_lvl4 = "En peligro de desarrollar problemas de ánimo permamentes.",
+	
+	Moodles_DTCaffeinePositive1_lvl1 = "Adicción a la cafeína",
+	Moodles_Desc_DTCaffeinePositive1_lvl1 = "Cafeína en el cuerpo. Estas de buen humor.",
+	Moodles_DTCaffeineNegative1_lvl1 = "Adicción a la cafeína",
+	Moodles_Desc_DTCaffeineNegative1_lvl1 = "Sin cafeína en el cuerpo. Estas de mal humor.",
 
 }

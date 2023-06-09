@@ -59,19 +59,25 @@ end
 DTOverdose = {}
 
 -- Snake's modpack energy drink & tragos overdose
-DTOverdose.energyDrinkOverdose = function(player)
+DTOverdose.energyDrinkOverdose = function(food, player)
 	--print("DT Logger: running DTOverdose.energyDrinkOverdose");
-	DTOverdose.overdoseIncrease(player, 30);
+	local hungerChangeOverdose = food:getHungerChange() * 100 * -1;
+	local thirstChangeOverdose = food:getThirstChange() * 100 * -1;
+	DTOverdose.overdoseIncrease(player, hungerChangeOverdose + thirstChangeOverdose);
 end
 
-DTOverdose.maximumEnergyDrinkOverdose = function(player)
+DTOverdose.maximumEnergyDrinkOverdose = function(food, player)
 	--print("DT Logger: running DTOverdose.energyDrinkOverdose");
-	DTOverdose.overdoseIncrease(player, 65);
+	local hungerChangeOverdose = food:getHungerChange() * 100 * -1;
+	local thirstChangeOverdose = food:getThirstChange() * 100 * -1;
+	DTOverdose.overdoseIncrease(player, hungerChangeOverdose + thirstChangeOverdose);
 end
 
-DTOverdose.tragosOverdose = function(player)
+DTOverdose.tragosOverdose = function(food, player)
 	--print("DT Logger: running DTOverdose.tragosOverdose");
-	DTOverdose.overdoseIncrease(player, 12);
+	local hungerChangeOverdose = food:getHungerChange() * 100 * -1;
+	local thirstChangeOverdose = food:getThirstChange() * 100 * -1;
+	DTOverdose.overdoseIncrease(player, hungerChangeOverdose + thirstChangeOverdose);
 end
 
 DTOverdose.overdoseIncrease = function(player, overdose)

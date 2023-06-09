@@ -260,3 +260,50 @@ local gum = ScriptManager.instance:getItem("Base.Gum");
 if gum then
 	gum:DoParam("OnEat = OnEat_Gum");
 end
+
+if getActivatedMods():contains("LeGourmetRevolution") then
+	print("DT Logger: LeGourmetRevolution detected, adding OnEat params for Addicted to caffeine trait")
+
+	-- COFFEE
+	local coffee = ScriptManager.instance:getItem("Base.Coffee2");
+	if coffee then
+		coffee:DoParam("OnEat = OnEat_Coffee");
+	end
+
+	-- HOTDRINK
+	local hotdrink = ScriptManager.instance:getItem("Base.HotDrink");
+	if hotdrink then
+		hotdrink:DoParam("OnEat = OnEat_HotDrinks");
+	end
+
+	-- HOTDRINKWHITE
+	local hotdrinkwhite = ScriptManager.instance:getItem("Base.HotDrinkWhite");
+	if hotdrinkwhite then
+		hotdrinkwhite:DoParam("OnEat = OnEat_HotDrinks");
+	end
+
+	-- HOTDRINKRED
+	local hotdrinkred = ScriptManager.instance:getItem("Base.HotDrinkRed");
+	if hotdrinkred then
+		hotdrinkred:DoParam("OnEat = OnEat_HotDrinks");
+	end
+
+	-- HOTDRINKSPIFFO
+	local hotdrinkspiffo = ScriptManager.instance:getItem("Base.HotDrinkSpiffo");
+	if hotdrinkspiffo then
+		hotdrinkspiffo:DoParam("OnEat = OnEat_HotDrinks");
+	end
+
+	-- HOTDRINKTEA
+	local hotdrinktea = ScriptManager.instance:getItem("Base.HotDrinkTea");
+	if hotdrinktea then
+		hotdrinktea:DoParam("OnEat = OnEat_HotDrinks");
+	end
+
+	-- CHOCOLATECOVEREDCOFFEEBEANS
+	local chocolatecoveredcoffeebeans = ScriptManager.instance:getItem("Base.ChocolateCoveredCoffeeBeans");
+	if chocolatecoveredcoffeebeans then
+		chocolatecoveredcoffeebeans:DoParam("OnEat = OnEat_ChocolateCoveredCoffeeBeans");
+	end
+end
+

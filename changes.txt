@@ -765,3 +765,34 @@ D) Bloodlust:
 E) Pills Traits:
 - Melancholic and Nervous Wreck can now be developed after first week instead of first month
 F) Removed rain mechanic that made the player to actually get wet as that is going to be part of a new mod. DT will keep its scope within Traits, Moods and professions.
+
+A) Alcoholic trait: Entirely reworked the trait
+- The trait now works based on EveryOneMinute instead of EveryOneHour which means is going to be checking more often which was the big failure in the old code.
+- If the Drunk Moodle is not present, progress to remove the trait occurs.
+- If the Drunk Moodle is present, progress to obtain the trait occurs based on the Moodle Level so at higher levels the faster it increases towards the trait.
+- The effects are now progressive, in the first 24 hours after the Drunk Moodle was present the Stress, Unhappiness and Anger increases, after 48 hours the Headache and Tiredness increases, after 72 hours the sickness increases. All based on rolls so is not a guarantee it will increase.
+- Drinking alcohol will now reduce progress based on: Hunger reduction, Thirst reduction and Alcohol Power of the drink (basically its stats) plus the Moodle presence as stated before.
+- Drinking something (vanilla or Snake's modpack drinks, if any other mod wants to be compatible, its alcoholic drinks needs to add the "OnEat = OnEat_Alcohol" to its items) sets the counter for effects to 0 which means that the effects will stop for a period of time. Progress will be lost but maybe is required under life/death situations.
+- Lucky/Unlucky keeps working the same as they can help or not with the progress.
+- Doing exercise keeps helping to remove the trait.
+- The threshold changed. In the old code you needed to reach up to 30 days counted in hours without drinking to remove the trait. Now is a little bit different. You you need to reach a value of 44640 to remove the trait or -44640 to obtain it. Remember that now the code now runs based on minutes instead of hours, so 44640 means 31 days.
+- When creating the player, the value that decides if the trait is added or removed starts as 0 if the Alcoholic trait is not picked and as -44640 if the Alcoholic trait is picked. So if you start with the trait your progress to remove it will be from -44640 to 44640 (62 days if exercise is not done and Lucky is not present).
+- The counter can stack up to -50000 or 50000.
+B) Wild plants allergy:
+- Allergy is now equals to the Hunger reduction of the plant instead of a static value.
+C) Overdose:
+- Energy drinks, Maximum Energy drinks, Tragos and Alcoholic drinks now generates overdose equals to hunger reduction + thirst reduction. (This "fixes" a little bit the problem of drinking 1/2 and 1/4 and still receiving the same overdose, now the first half/quarter will be the entire hunger + thirst reduction (can't control that) but after that as the hunger + thirst will be lower, the overdose will also be lower)
+D) New trait: Addicted to caffeine (Only available if LeGourmet mod is also enabled)
+- Hot Drinks with Coffee or Tea (or Coffee or Tea without the drink), CoffeBeans, Energy Drinks, Maximum Energy Drinks, Mate, Cola Drink and Soda Cola Drink affects the caffeine level on the body.
+- Caffeine level that each item increases is equals to Fatigue reduction * 15.
+- The caffeine level decreases 1 each in-game minute.
+- While caffeine level is higher than 0, progress to obtain the trait is made in 1 per in-game minute.
+- At the moment the caffeine is consumed, the progress increases once in the amount of fatigue reduction * 10
+- While caffeine level is 0 and at least 24 hours passed before the last caffeine consumption, progress to remove the trait is made in 1 per in-game minute.
+- Having the trait and caffeine level higher than 0 gives a positive Moodle that will decrease stress, anger and fatigue.
+- Having the trait and caffeine level is 0 plus more than 24 hours passed since last caffeine will give a negative Moodle that will increase stress, anger and generate headache.
+- Having the trait and being between 24 hours and 120 hours without caffeine, during the day (from 6 to 20) will increase the fatigue.
+- Having the trait and being between 24 hours and 120 hours without caffeine, during the night (before 6 and after 20) will decrease the fatigue (insomne).
+- Reach a value of 10080 to remove the trait. Reach a value of -10080 to obtain the trait (basically the corresponding value in minutes for 7 days)
+- If the trait is not picked, the progress value starts in 0, if the trait is picked, the progress starts in -10080
+- The progress value can stack up to 14400 or -14400 (10 days)

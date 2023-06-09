@@ -197,6 +197,17 @@ function DTincreaseFatigue(player, chance, fatigue)
     end
 end
 
+function DTdecreaseFatigue(player, chance, fatigue)
+    --print("DT Logger: running DTdecreaseFatigue function");
+    if chance == 0 then
+        local currentFatigue = player:getStats():getFatigue();
+        player:getStats():setFatigue(currentFatigue - fatigue);
+        if player:getStats():getFatigue() < 0 then
+            player:getStats():setFatigue(0);
+        end
+    end
+end
+
 function DTdecreaseEndurance(player, chance, endurance)
     --print("DT Logger: running DTdecreaseEndurance function");
     if chance == 0 then
@@ -214,8 +225,10 @@ end
 function DTluckyUnluckyModifier(player, randomRange)
     --print("DT Logger: running DTluckyUnluckyModifier function");
     if player:HasTrait("Lucky") then
+        print("Player has Lucky")
         return ZombRand(randomRange)
     elseif player:HasTrait("Unlucky") then
+        print("Player has Unlucky")
         return (ZombRand(randomRange) * -1)
     else
         return 0

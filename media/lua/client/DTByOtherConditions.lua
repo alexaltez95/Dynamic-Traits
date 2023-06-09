@@ -7,7 +7,8 @@ function outdoorsmanTrait(player)
     local windIntensity = climateManager:getWindIntensity();
     local fogIntensity = climateManager:getFogIntensity();
     local isThunderstorming = climateManager:getIsThunderStorming();
-    if player:isOutside() and player:getVehicle() == nil then -- THE PLAYER IS OUTSIDE AND NOT IN A VEHICLE SO IS GETTING THE OUTDOORSMAN TRAIT
+    if player:isOutside() and player:getVehicle() == nil then
+        -- THE PLAYER IS OUTSIDE AND NOT IN A VEHICLE SO IS GETTING THE OUTDOORSMAN TRAIT
         --print("Player is outside and not in a vehicle, obtaining Outdoorsman");
         player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (rainIntensity * 10);
         player:getModData().DTOutdoorsCounter = player:getModData().DTOutdoorsCounter + (snowIntensity * 10);
@@ -151,7 +152,8 @@ function rainTraits(player)
     local climateManager = getClimateManager();
     local rainIntensity = climateManager:getRainIntensity();
     --print("Rain Intensity: " .. rainIntensity)
-    if player:isOutside() and player:getVehicle() == nil and rainIntensity > 0 then -- THE PLAYER NEEDS TO BE OUTSIDE, NOT IN A VEHICLE AND IT MUST BE RAINING
+    if player:isOutside() and player:getVehicle() == nil and rainIntensity > 0 then
+        -- THE PLAYER NEEDS TO BE OUTSIDE, NOT IN A VEHICLE AND IT MUST BE RAINING
 
         if player:HasTrait("Pluviophile") then
             pluviophileTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
@@ -192,9 +194,9 @@ function pluviophileTrait(player, stress, unhappyness, anger)
     local wornItems = player:getWornItems();
     local wearingPoncho = false;
     local primaryItem = player:getPrimaryHandItem();
-	local secondaryItem = player:getSecondaryHandItem();
-	local umbrellaPrimary = primaryItem and primaryItem:isProtectFromRainWhileEquipped();
-	local umbrellaSecondary = secondaryItem and secondaryItem:isProtectFromRainWhileEquipped();
+    local secondaryItem = player:getSecondaryHandItem();
+    local umbrellaPrimary = primaryItem and primaryItem:isProtectFromRainWhileEquipped();
+    local umbrellaSecondary = secondaryItem and secondaryItem:isProtectFromRainWhileEquipped();
 
     -- FIRST FOR
     for i = 0, wornItems:size() - 1 do
@@ -236,9 +238,9 @@ function pluviophobiaTrait(player, stress, unhappyness, anger)
     local wornItems = player:getWornItems();
     local wearingPoncho = false;
     local primaryItem = player:getPrimaryHandItem();
-	local secondaryItem = player:getSecondaryHandItem();
-	local umbrellaPrimary = primaryItem and primaryItem:isProtectFromRainWhileEquipped();
-	local umbrellaSecondary = secondaryItem and secondaryItem:isProtectFromRainWhileEquipped();
+    local secondaryItem = player:getSecondaryHandItem();
+    local umbrellaPrimary = primaryItem and primaryItem:isProtectFromRainWhileEquipped();
+    local umbrellaSecondary = secondaryItem and secondaryItem:isProtectFromRainWhileEquipped();
 
     -- FIRST FOR
     for i = 0, wornItems:size() - 1 do
@@ -299,107 +301,6 @@ function luckyUnluckyEffectsForAgoraClaustroTraits(player)
     end
 end
 
--- SMOKER TRAIT
-function smokerTrait(player)
-    --print("DT Logger: running smokerTrait function");
-    local currentTimeSinceLastSmoke = player:getTimeSinceLastSmoke();
-    if currentTimeSinceLastSmoke == 10 then
-        player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + 1;
-        if ZombRand(25) == 0 then
-            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + DTluckyUnluckyModifier(player, 7);
-        end
-    else
-        player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke - 5;
-        if ZombRand(25) == 0 then
-            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + DTluckyUnluckyModifier(player, 7);
-        end
-    end
-    -- CHECK THE VALUE TO KEEP IT INTO THE LIMITS
-    if player:getModData().DTdaysSinceLastSmoke < 0 then
-        player:getModData().DTdaysSinceLastSmoke = 0;
-    end
-    -- CHECK IF THE PLAYER ACHIEVED THE REQUIREMENTS TO REMOVE SMOKER
-    if player:getModData().DTdaysSinceLastSmoke >= 1080 then
-        player:setTimeSinceLastSmoke(0);
-        player:getStats():setStressFromCigarettes(0);
-        player:getTraits():remove("Smoker");
-        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Smoker"), false, HaloTextHelper.getColorGreen());
-    end
-    --print("DT Logger: DTdaysSinceLastSmoke value is " .. player:getModData().DTdaysSinceLastSmoke);
-end
-
-function smokerCough(player)
-    --print("DT Logger: running smokerCough function");
-    local currentTimeSinceLastSmoke = player:getTimeSinceLastSmoke();
-    local currentEndurance = player:getStats():getEndurance();
-    if (currentEndurance < 0.5 or currentTimeSinceLastSmoke < 2) and ZombRand(10) == 0 then
-        player:Say(getText("IGUI_PlayerText_Cough"));   
-        player:playEmote("dtcough");
-        addSound(player, player:getX(), player:getY(), player:getZ(), 10, 10);
-    end
-end
-
--- ALCOHOLIC TRAIT
-function alcoholicTrait(player)
-    --print("DT Logger: running alcoholicTrait function");
-    local currentDrunkenness = player:getStats():getDrunkenness();
-    -- Drunkenness is greater than 0 which means the player recently had a drink.
-    if currentDrunkenness > 0 then
-        player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink - 72;
-        player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic + 72;
-        if ZombRand(25) == 0 then
-            player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink + DTluckyUnluckyModifier(player, 20);
-            player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic + DTluckyUnluckyModifier(player, 12);
-        end
-    -- Drunkenness is equal to 0 which means the player recently haven't had a drink.
-    else
-        player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink + 1;
-        player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic - 1;
-        if ZombRand(25) == 0 then
-            player:getModData().DThoursSinceLastDrink = player:getModData().DThoursSinceLastDrink + DTluckyUnluckyModifier(player, 7);
-            player:getModData().DTthresholdToObtainAlcoholic = player:getModData().DTthresholdToObtainAlcoholic - DTluckyUnluckyModifier(player, 7);
-        end
-        -- If the player has the Alcoholic trait and haven't drinked for the latest 48 hours the effects starts.
-        if player:HasTrait("Alcoholic") and player:getModData().DThoursSinceLastDrink >= 48 then
-            -- ANGER
-            DTincreaseAnger(player, ZombRand(3), 0.30);
-            -- STRESS
-            DTincreaseStress(player, ZombRand(3), 0.30);
-            -- UNHAPPYNESS
-            DTincreaseUnhappyness(player, ZombRand(5), 20);
-            -- FATIGUE
-            DTincreaseFatigue(player, ZombRand(3), 0.05);
-            -- HEADACHE
-            DTapplyPain(player, ZombRand(5), "Head", ZombRand(75));
-            -- POISON
-            DTincreasePoison(player, ZombRand(7), ZombRand(40));
-        end
-    end
-    -- CHECK BOTH VALUES TO KEEP THEM INTO THE LIMITS
-    if player:getModData().DThoursSinceLastDrink > 720 then
-        player:getModData().DThoursSinceLastDrink = 720;
-    elseif player:getModData().DThoursSinceLastDrink < 0 then
-        player:getModData().DThoursSinceLastDrink = 0;
-    end
-    if player:getModData().DTthresholdToObtainAlcoholic > 750 then
-        player:getModData().DTthresholdToObtainAlcoholic = 750;
-    elseif player:getModData().DTthresholdToObtainAlcoholic < 0 then
-        player:getModData().DTthresholdToObtainAlcoholic = 0;
-    end
-    -- CHECK IF THE PLAYER ACHIEVED THE REQUIREMENTS TO REMOVE/GAIN ALCOHOLIC
-    if player:getModData().DThoursSinceLastDrink >= 720 and player:HasTrait("Alcoholic") then
-        player:getTraits():remove("Alcoholic");
-        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Alcoholic"), false, HaloTextHelper.getColorGreen());
-        player:getModData().DTthresholdToObtainAlcoholic = 0;
-    end
-    if player:getModData().DTthresholdToObtainAlcoholic >= 750 and not player:HasTrait("Alcoholic") then
-        player:getTraits():add("Alcoholic");
-        HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Alcoholic"), true, HaloTextHelper.getColorRed());
-    end
-    --print("DT Logger: DThoursSinceLastDrink value is " .. player:getModData().DThoursSinceLastDrink);
-    --print("DT Logger: DTthresholdToObtainAlcoholic value is " .. player:getModData().DTthresholdToObtainAlcoholic);
-end
-
 -- ANOREXIA TRAIT
 function anorexyTrait(player)
     --print("DT Logger: running anorexyTrait function");
@@ -458,7 +359,7 @@ function anorexyTrait(player)
         player:getModData().DTthresholdToObtainLoseAnorexy = -1080;
     elseif player:getModData().DTthresholdToObtainLoseAnorexy > 1080 then
         player:getModData().DTthresholdToObtainLoseAnorexy = 1080;
-    end 
+    end
     -- CHECK IF THE PLAYER ACHIEVED THE REQUIREMENTS TO OBTAIN OR REMOVE ANOREXIA TRAIT
     if player:getModData().DTthresholdToObtainLoseAnorexy >= 720 and player:HasTrait("Anorexy") then
         player:getTraits():remove("Anorexy");
@@ -532,8 +433,8 @@ function activeSedentaryTraits(player)
     if player:getModData().DTObtainLoseActiveSedentary <= -20000 and not player:HasTrait("Sedentary") then
         player:getTraits():add("Sedentary");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Sedentary"), true, HaloTextHelper.getColorRed());
-    elseif player:getModData().DTObtainLoseActiveSedentary > -20000 and player:getModData().DTObtainLoseActiveSedentary < 40000 and 
-    (player:HasTrait("PhysicallyActive") or player:HasTrait("Sedentary")) then
+    elseif player:getModData().DTObtainLoseActiveSedentary > -20000 and player:getModData().DTObtainLoseActiveSedentary < 40000 and
+            (player:HasTrait("PhysicallyActive") or player:HasTrait("Sedentary")) then
         if player:HasTrait("PhysicallyActive") then
             player:getTraits():remove("PhysicallyActive");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_PhysicallyActive"), false, HaloTextHelper.getColorRed());
