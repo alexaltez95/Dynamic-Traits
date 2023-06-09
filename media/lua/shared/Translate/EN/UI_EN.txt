@@ -71,4 +71,6 @@ UI_EN = {
     UI_trait_FlabbyDesc = "Your condition is bad, your fitness is reduced.",
     UI_trait_BrittleKnees = "Brittle Knees",
     UI_trait_BrittleKneesDesc = "Your condition is terrible, your fitness is very reduced.",
+	UI_trait_AddictedToCaffeine = "Addicted to caffeine",
+    UI_trait_AddictedToCaffeineDesc = "Irritability, stress and fatigue when not consuming caffeine.",
 }

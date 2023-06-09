@@ -29,6 +29,9 @@ function DTEveryOneMinuteMain()
         catsEyes(player);
         outdoorsmanTrait(player);
         alcoholicTrait(player);
+        if getActivatedMods():contains("LeGourmetRevolution") then
+            addictedToCaffeineTrait(player);
+        end
 
         expandedMoodlesCheckStats(player);
         checkReduceInfectionPower(player);
