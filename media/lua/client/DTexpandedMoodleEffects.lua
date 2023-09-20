@@ -154,18 +154,24 @@ function expandedSickMoodle(player)
                 --print("Scratch Time: " .. bodyPart:getScratchTime())
                 DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getScratchTime()));
             end
-        end
-        if bodyPart:HasInjury() then
-            if player:getBodyDamage():IsScratched(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a scratch is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.10);
-            elseif player:getBodyDamage():IsCut(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a laceration is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.13);
-            elseif player:getBodyDamage():IsWounded(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a deep wound is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.15);
+            -- For those that plays without infection
+            if bodyPart:getBiteTime() > 0 then
+                --print("Bite Time: " .. bodyPart:getBiteTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getBiteTime()));
             end
+        end
+        if bodyPart:getDeepWoundTime() > 0 or bodyPart:getStitchTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.15);
+        end
+        if bodyPart:getCutTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.13);
+        end
+        if bodyPart:getScratchTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.10);
+        end
+        -- For those that plays without infection
+        if bodyPart:getBiteTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.15);
         end
     end
 end
