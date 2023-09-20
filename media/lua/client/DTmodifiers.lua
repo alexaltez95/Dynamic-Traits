@@ -39,6 +39,7 @@ function DTincreasePoison(player, chance, poison)
         end
 
         player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + poison);
+
         if player:getBodyDamage():getFoodSicknessLevel() > 100 then
             player:getBodyDamage():setFoodSicknessLevel(100);
         end
@@ -56,21 +57,29 @@ function DTincreasePoisonByWounds(player, chance, poison)
         else
             player:playEmote("dtsmellgag");
         end
+
         if player:HasTrait("Thinskinned") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.2));
-        elseif player:HasTrait("Thinskinned") and player:HasTrait("ProneToIllness") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.5));
-        elseif player:HasTrait("ProneToIllness") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 1.3));
+            poison = poison * 1.2;
+            --print("DT Logger: player has trait Thinskinned");
+            --print("DT Logger: Poison: " .. poison);
         elseif player:HasTrait("ThickSkinned") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 0.8));
-        elseif player:HasTrait("ThickSkinned") and player:HasTrait("Resilient") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 0.5));
-        elseif player:HasTrait("Resilient") then
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + (poison * 0.7));
-        else
-            player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + poison);
+            poison = poison * 0.8;
+            --print("DT Logger: player has trait ThickSkinned");
+            --print("DT Logger: Poison: " .. poison);
         end
+
+        if player:HasTrait("ProneToIllness") then
+            poison = poison * 1.3;
+            --print("DT Logger: player has trait ProneToIllness");
+            --print("DT Logger: Poison: " .. poison);
+        elseif player:HasTrait("Resilient") then
+            poison = poison * 0.7;
+            --print("DT Logger: player has trait Resilient");
+            --print("DT Logger: Poison: " .. poison);
+        end
+
+        player:getBodyDamage():setFoodSicknessLevel(currentFoodPoison + poison);
+
         if player:getBodyDamage():getFoodSicknessLevel() > 100 then
             player:getBodyDamage():setFoodSicknessLevel(100);
         end

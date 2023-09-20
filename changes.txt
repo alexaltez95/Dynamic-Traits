@@ -799,5 +799,6 @@ D) New trait: Addicted to caffeine (Only available if LeGourmet mod is also enab
 
 A) Wound sickness and stress:
 - Fixed Scratches and Deep Wounds not generating sickness.
-- Code improvement and clean up for stress
+- Code improvement and clean up for stress.
 - Added Bites for those that doesn't play with zombie infection. (Bites are much worse than the other wounds and triggers infection at the moment, so treat them ASAP or they will kill you.
+- Code improvement and clean up for wound sickness function.
