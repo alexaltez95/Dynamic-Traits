@@ -136,30 +136,42 @@ function expandedSickMoodle(player)
     --print("DT Logger: running expandedSickMoodle function");
     for i = 0, player:getBodyDamage():getBodyParts():size() - 1 do
         local bodyPart = player:getBodyDamage():getBodyParts():get(i);
-        --print("bodyPart:getWoundInfectionLevel(): " .. bodyPart:getWoundInfectionLevel())
         if bodyPart:getWoundInfectionLevel() > 0 then
-            if player:getBodyDamage():IsScratched(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a scratch is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(10));
-            elseif player:getBodyDamage():IsCut(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a laceration is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(13));
-            elseif player:getBodyDamage():IsWounded(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a deep wound is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(15));
+            --print("bodyPart:getWoundInfectionLevel(): " .. bodyPart:getWoundInfectionLevel())
+            DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getWoundInfectionLevel()));
+            if bodyPart:getDeepWoundTime() > 0 then
+                --print("Deep Wound Time: " .. bodyPart:getDeepWoundTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getDeepWoundTime()));
+            elseif bodyPart:getStitchTime() > 0 then
+                --print("Stitch Time: " .. bodyPart:getStitchTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getStitchTime() / 2));
+            end
+            if bodyPart:getCutTime() > 0 then
+                --print("Cut Time: " .. bodyPart:getCutTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getCutTime()));
+            end
+            if bodyPart:getScratchTime() > 0 then
+                --print("Scratch Time: " .. bodyPart:getScratchTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getScratchTime()));
+            end
+            -- For those that plays without infection
+            if bodyPart:getBiteTime() > 0 then
+                --print("Bite Time: " .. bodyPart:getBiteTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getBiteTime()));
             end
         end
-        if bodyPart:HasInjury() then
-            if player:getBodyDamage():IsScratched(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a scratch is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.10);
-            elseif player:getBodyDamage():IsCut(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a laceration is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.13);
-            elseif player:getBodyDamage():IsWounded(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a deep wound is injuried");
-                DTincreaseStress(player, ZombRand(5), 0.15);
-            end
+        if bodyPart:getDeepWoundTime() > 0 or bodyPart:getStitchTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.15);
+        end
+        if bodyPart:getCutTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.13);
+        end
+        if bodyPart:getScratchTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.10);
+        end
+        -- For those that plays without infection
+        if bodyPart:getBiteTime() > 0 then
+            DTincreaseStress(player, ZombRand(5), 0.15);
         end
     end
 end

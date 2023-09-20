@@ -796,3 +796,9 @@ D) New trait: Addicted to caffeine (Only available if LeGourmet mod is also enab
 - Reach a value of 10080 to remove the trait. Reach a value of -10080 to obtain the trait (basically the corresponding value in minutes for 7 days)
 - If the trait is not picked, the progress value starts in 0, if the trait is picked, the progress starts in -10080
 - The progress value can stack up to 14400 or -14400 (10 days)
+
+A) Wound sickness and stress:
+- Fixed Scratches and Deep Wounds not generating sickness.
+- Code improvement and clean up for stress.
+- Added Bites for those that doesn't play with zombie infection. (Bites are much worse than the other wounds and triggers infection at the moment, so treat them ASAP or they will kill you.
+- Code improvement and clean up for wound sickness function.
