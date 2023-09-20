@@ -133,20 +133,26 @@ end
 
 -- ADDITIONAL EFFECTS TO SICK MOODLE
 function expandedSickMoodle(player)
-    --print("DT Logger: running expandedSickMoodle function");
+    print("DT Logger: running expandedSickMoodle function");
     for i = 0, player:getBodyDamage():getBodyParts():size() - 1 do
         local bodyPart = player:getBodyDamage():getBodyParts():get(i);
-        --print("bodyPart:getWoundInfectionLevel(): " .. bodyPart:getWoundInfectionLevel())
         if bodyPart:getWoundInfectionLevel() > 0 then
-            if player:getBodyDamage():IsScratched(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a scratch is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(10));
-            elseif player:getBodyDamage():IsCut(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a laceration is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(13));
-            elseif player:getBodyDamage():IsWounded(bodyPart:getType()) then
-                --print("The BodyPart " .. player:getBodyDamage():getBodyPartName(i) .. " with a deep wound is infected with infection level of " .. bodyPart:getWoundInfectionLevel());
-                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(15));
+            --print("bodyPart:getWoundInfectionLevel(): " .. bodyPart:getWoundInfectionLevel())
+            DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getWoundInfectionLevel()));
+            if bodyPart:getDeepWoundTime() > 0 then
+                --print("Deep Wound Time: " .. bodyPart:getDeepWoundTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getDeepWoundTime()));
+            elseif bodyPart:getStitchTime() > 0 then
+                --print("Stitch Time: " .. bodyPart:getStitchTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getStitchTime() / 2));
+            end
+            if bodyPart:getCutTime() > 0 then
+                --print("Cut Time: " .. bodyPart:getCutTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getCutTime()));
+            end
+            if bodyPart:getScratchTime() > 0 then
+                --print("Scratch Time: " .. bodyPart:getScratchTime())
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getScratchTime()));
             end
         end
         if bodyPart:HasInjury() then
