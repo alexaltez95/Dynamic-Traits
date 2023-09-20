@@ -133,7 +133,7 @@ end
 
 -- ADDITIONAL EFFECTS TO SICK MOODLE
 function expandedSickMoodle(player)
-    print("DT Logger: running expandedSickMoodle function");
+    --print("DT Logger: running expandedSickMoodle function");
     for i = 0, player:getBodyDamage():getBodyParts():size() - 1 do
         local bodyPart = player:getBodyDamage():getBodyParts():get(i);
         if bodyPart:getWoundInfectionLevel() > 0 then
