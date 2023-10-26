@@ -802,3 +802,6 @@ A) Wound sickness and stress:
 - Code improvement and clean up for stress.
 - Added Bites for those that doesn't play with zombie infection. (Bites are much worse than the other wounds and triggers infection at the moment, so treat them ASAP or they will kill you.
 - Code improvement and clean up for wound sickness function.
+
+A) Multiplier by max regularity:
+- Multiplier only applies when strength and/or fitness are Lv7 or more. For lower levels there's no multiplier.
