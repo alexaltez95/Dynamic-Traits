@@ -164,8 +164,8 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Outdoorsman", getText("UI_trait_outdoorsman"), 8, getText("UI_trait_outdoorsmandesc"), false);
     TraitFactory.addTrait("NightVision", getText("UI_trait_NightVision"), 4, getText("UI_trait_NightVisionDesc"), false);
     TraitFactory.addTrait("Smoker", getText("UI_trait_Smoker"), -4, getText("UI_trait_SmokerDesc"), false);
-    TraitFactory.addTrait("WeakStomach", getText("UI_trait_WeakStomach"), -3, getText("UI_trait_WeakStomachDesc"), false);
-    TraitFactory.addTrait("IronGut", getText("UI_trait_IronGut"), 3, getText("UI_trait_IronGutDesc"), false);
+    TraitFactory.addTrait("WeakStomach", getText("UI_trait_WeakStomach"), -5, getText("UI_trait_WeakStomachDesc"), false);
+    TraitFactory.addTrait("IronGut", getText("UI_trait_IronGut"), 5, getText("UI_trait_IronGutDesc"), false);
 
     -- VANILLA TRAITS REMOVED FROM THE CHARACTER CREATION.
     local sleepOK = (isClient() or isServer()) and getServerOptions():getBoolean("SleepAllowed") and getServerOptions():getBoolean("SleepNeeded")
@@ -202,9 +202,9 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Anorexy", getText("UI_trait_Anorexy"), -10, getText("UI_trait_AnorexyDesc"), false);
     -- TraitFactory.addTrait("Bigorexia", getText("UI_trait_Bigorexia"), -8, getText("UI_trait_BigorexiaDesc"), false);
     TraitFactory.addTrait("Prodigy", getText("UI_trait_Prodigy"), 6, getText("UI_trait_ProdigyDesc"), false);
-    TraitFactory.addTrait("PhysicallyActive", getText("UI_trait_PhysicallyActive"), 6, getText("UI_trait_PhysicallyActiveDesc"), false);
+    TraitFactory.addTrait("PhysicallyActive", getText("UI_trait_PhysicallyActive"), 10, getText("UI_trait_PhysicallyActiveDesc"), false);
     TraitFactory.addTrait("PhysicallyActive2", getText("UI_trait_PhysicallyActive"), 0, getText("UI_trait_PhysicallyActiveDesc"), true);
-    TraitFactory.addTrait("Sedentary", getText("UI_trait_Sedentary"), -7, getText("UI_trait_SedentaryDesc"), false);
+    TraitFactory.addTrait("Sedentary", getText("UI_trait_Sedentary"), -10, getText("UI_trait_SedentaryDesc"), false);
     TraitFactory.addTrait("Nightmares", getText("UI_trait_Nightmares"), 0, getText("UI_trait_NightmaresDesc"), true, not sleepOK);
     --TraitFactory.addTrait("Fibromyalgia", getText("UI_trait_Fibromyalgia"), -10, getText("UI_trait_FibromyalgiaDesc"), false);
     TraitFactory.addTrait("NervousWreck", getText("UI_trait_NervousWreck"), -4, getText("UI_trait_NervousWreckDesc"), false);
