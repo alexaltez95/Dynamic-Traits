@@ -199,7 +199,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Pluviophile", getText("UI_trait_Pluviophile"), 2, getText("UI_trait_PluviophileDesc"), false);
     TraitFactory.addTrait("Pluviophobia", getText("UI_trait_Pluviophobia"), -2, getText("UI_trait_PluviophobiaDesc"), false);
     TraitFactory.addTrait("Alcoholic", getText("UI_trait_Alcoholic"), -8, getText("UI_trait_AlcoholicDesc"), false);
-    TraitFactory.addTrait("Anorexy", getText("UI_trait_Anorexy"), -10, getText("UI_trait_AnorexyDesc"), false);
+    TraitFactory.addTrait("Anorexy", getText("UI_trait_Anorexy"), -6, getText("UI_trait_AnorexyDesc"), false);
     -- TraitFactory.addTrait("Bigorexia", getText("UI_trait_Bigorexia"), -8, getText("UI_trait_BigorexiaDesc"), false);
     TraitFactory.addTrait("Prodigy", getText("UI_trait_Prodigy"), 6, getText("UI_trait_ProdigyDesc"), false);
     TraitFactory.addTrait("PhysicallyActive", getText("UI_trait_PhysicallyActive"), 10, getText("UI_trait_PhysicallyActiveDesc"), false);
