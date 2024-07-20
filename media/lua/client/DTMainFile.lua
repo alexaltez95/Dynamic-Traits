@@ -13,6 +13,11 @@ function DTEveryOneMinuteMain()
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryOneMinute EVENT
+
+        -- MOODLE DISPLAY MANAGEMENT
+        overdoseMoodleUpdate(player);
+        bloodlustMoodleUpdate(player)
+
         traitsGainsByBodyConditions(player);
         traitsByMoods(player);
         traitsByRecipes(player);

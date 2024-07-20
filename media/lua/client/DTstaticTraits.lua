@@ -47,7 +47,10 @@ function bloodlustTraitEffects(player)
             DTincreaseUnhappyness(player, ZombRand(5), 20);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.45);
-        -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 72 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
+
+            if player:getModData().DTtimesinceLastKill > 120 then
+                pillsTraitsDevelopment(player);
+            end
         elseif player:getModData().DTtimesinceLastKill > 48 then
             --print("DT Logger: All the books were read and 48 hours without a kill passed");
             -- STRESS
@@ -58,10 +61,6 @@ function bloodlustTraitEffects(player)
             DTincreaseUnhappyness(player, ZombRand(5), 10);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.30);
-        end
-
-        if player:getModData().DTtimesinceLastKill > 120 then
-            pillsTraitsDevelopment(player);
         end
     else
         if player:getModData().DTtimesinceLastKill > 48 then
@@ -74,6 +73,10 @@ function bloodlustTraitEffects(player)
             DTincreaseUnhappyness(player, ZombRand(5), 20);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.45);
+
+            if player:getModData().DTtimesinceLastKill > 72 then
+                pillsTraitsDevelopment(player);
+            end
         -- IF PLAYER HAVEN'T KILLED ZOMBIES FOR 24 HOURS, THEN THE MOOD WILL BE AFFECTED EVERY HOUR
         elseif player:getModData().DTtimesinceLastKill > 24 then
             --print("DT Logger: Not all the books were read and 24 hours without a kill passed");
@@ -87,9 +90,7 @@ function bloodlustTraitEffects(player)
             DTincreaseAnger(player, ZombRand(5), 0.30);
         end
 
-        if player:getModData().DTtimesinceLastKill > 72 then
-            pillsTraitsDevelopment(player);
-        end
+
     end
 end
 
