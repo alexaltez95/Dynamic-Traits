@@ -108,3 +108,24 @@ function foodAllergyMoodleUpdate(player)
         --print("No Moodle")
     end
 end
+
+-- DRUGS ALLERGY MOODLE
+function drugsAllergyMoodleUpdate(player)
+    --print("Player drugs allergy: " .. player:getModData().DTDrugsAllergy);
+    if player:getModData().DTDrugsAllergy > 20 and player:getModData().DTDrugsAllergy <= 40 then
+        MF.getMoodle("dtdrugsallergy"):setValue(0.4);
+        --print("Moodle 1")
+    elseif player:getModData().DTDrugsAllergy > 40 and player:getModData().DTDrugsAllergy <= 60 then
+        MF.getMoodle("dtdrugsallergy"):setValue(0.3);
+        --print("Moodle 2")
+    elseif player:getModData().DTDrugsAllergy > 60 and player:getModData().DTDrugsAllergy <= 80 then
+        MF.getMoodle("dtdrugsallergy"):setValue(0.2);
+        --print("Moodle 3")
+    elseif player:getModData().DTDrugsAllergy > 80 and player:getModData().DTDrugsAllergy <= 100 then
+        MF.getMoodle("dtdrugsallergy"):setValue(0.1);
+        --print("Moodle 4")
+    else
+        MF.getMoodle("dtdrugsallergy"):setValue(0.5);
+        --print("No Moodle")
+    end
+end
