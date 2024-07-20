@@ -1,4 +1,5 @@
-name=Dynamic Traits and Expanded Moodles
+name=Dynamic Traits
 poster=poster.png
 id=DynamicTraits
+require=MoodleFramework
 description=You will be able to gain or lose traits during the game, both positive and negative, this mod will also hardly change the traits and moodles experience.
