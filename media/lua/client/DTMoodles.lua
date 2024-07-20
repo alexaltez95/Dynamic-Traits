@@ -10,16 +10,16 @@ function overdoseMoodleUpdate(player)
     --print("Player overdose: " .. player:getModData().DTOverdose)
     if MF.getMoodle("dtoverdose") ~= nil then
         if player:getModData().DTOverdose > 50 and player:getModData().DTOverdose <= 70 then
-            MF.getMoodle("dtoverdose"):setValue(0.3)
+            MF.getMoodle("dtoverdose"):setValue(0.3);
             --print("Moodle 2")
         elseif player:getModData().DTOverdose > 70 and player:getModData().DTOverdose <= 85 then
-            MF.getMoodle("dtoverdose"):setValue(0.2)
+            MF.getMoodle("dtoverdose"):setValue(0.2);
             --print("Moodle 3")
         elseif player:getModData().DTOverdose > 85 and player:getModData().DTOverdose <= 100 then
-            MF.getMoodle("dtoverdose"):setValue(0.1)
+            MF.getMoodle("dtoverdose"):setValue(0.1);
             --print("Moodle 4")
         else
-            MF.getMoodle("dtoverdose"):setValue(0.5)
+            MF.getMoodle("dtoverdose"):setValue(0.5);
             --print("No Moodle")
         end
     end
@@ -66,6 +66,24 @@ function bloodlustMoodleUpdate(player)
                 MF.getMoodle("dtbloodlust"):setValue(0.5);
                 --print("No Moodle")
             end
+        end
+    end
+end
+
+-- CAFFEINE MOODLE
+function caffeineMoodleUpdate(player)
+    --print("Player caffeine: " .. player:getModData().DTcaffeineOnBody)
+    --print("Player time since last caffeine: " .. player:getModData().DTtimeSinceLastCaffeine)
+    if MF.getMoodle("dtcaffeine") ~= nil then
+        if player:getModData().DTcaffeineOnBody > 0 and player:HasTrait("AddictedToCaffeine") then
+            MF.getMoodle("dtcaffeine"):setValue(0.6);
+            --print("Moodle 1 positive")
+        elseif player:getModData().DTtimeSinceLastCaffeine > 1440 and player:HasTrait("AddictedToCaffeine") then
+            MF.getMoodle("dtcaffeine"):setValue(0.4);
+            --print("Moodle 1 negative")
+        else
+            MF.getMoodle("dtcaffeine"):setValue(0.5);
+            --print("No Moodle")
         end
     end
 end

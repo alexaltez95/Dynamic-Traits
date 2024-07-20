@@ -16,7 +16,8 @@ function DTEveryOneMinuteMain()
 
         -- MOODLE DISPLAY MANAGEMENT
         overdoseMoodleUpdate(player);
-        bloodlustMoodleUpdate(player)
+        bloodlustMoodleUpdate(player);
+        caffeineMoodleUpdate(player);
 
         traitsGainsByBodyConditions(player);
         traitsByMoods(player);
