@@ -18,6 +18,7 @@ function DTEveryOneMinuteMain()
         overdoseMoodleUpdate(player);
         bloodlustMoodleUpdate(player);
         caffeineMoodleUpdate(player);
+        foodAllergyMoodleUpdate(player)
 
         traitsGainsByBodyConditions(player);
         traitsByMoods(player);

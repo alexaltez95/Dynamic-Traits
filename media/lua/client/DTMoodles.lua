@@ -87,3 +87,24 @@ function caffeineMoodleUpdate(player)
         end
     end
 end
+
+-- FOOD ALLERGY MOODLE
+function foodAllergyMoodleUpdate(player)
+    --print("Player food allergy: " .. player:getModData().DTFoodAllergy);
+    if player:getModData().DTFoodAllergy > 20 and player:getModData().DTFoodAllergy <= 40 then
+        MF.getMoodle("dtfoodallergy"):setValue(0.4);
+        --print("Moodle 1")
+    elseif player:getModData().DTFoodAllergy > 40 and player:getModData().DTFoodAllergy <= 60 then
+        MF.getMoodle("dtfoodallergy"):setValue(0.3);
+        --print("Moodle 2")
+    elseif player:getModData().DTFoodAllergy > 60 and player:getModData().DTFoodAllergy <= 80 then
+        MF.getMoodle("dtfoodallergy"):setValue(0.2);
+        --print("Moodle 3")
+    elseif player:getModData().DTFoodAllergy > 80 and player:getModData().DTFoodAllergy <= 100 then
+        MF.getMoodle("dtfoodallergy"):setValue(0.1);
+        --print("Moodle 4")
+    else
+        MF.getMoodle("dtfoodallergy"):setValue(0.5);
+        --print("No Moodle")
+    end
+end
