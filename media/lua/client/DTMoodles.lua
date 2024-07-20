@@ -7,64 +7,64 @@ MF.createMoodle("dtfoodallergy");
 
 -- OVERDOSE MOODLE
 function overdoseMoodleUpdate(player)
-    print("Player overdose: " .. player:getModData().DTOverdose)
+    --print("Player overdose: " .. player:getModData().DTOverdose)
     if MF.getMoodle("dtoverdose") ~= nil then
         if player:getModData().DTOverdose > 50 and player:getModData().DTOverdose <= 70 then
             MF.getMoodle("dtoverdose"):setValue(0.3)
-            print("Moodle 2")
+            --print("Moodle 2")
         elseif player:getModData().DTOverdose > 70 and player:getModData().DTOverdose <= 85 then
             MF.getMoodle("dtoverdose"):setValue(0.2)
-            print("Moodle 3")
+            --print("Moodle 3")
         elseif player:getModData().DTOverdose > 85 and player:getModData().DTOverdose <= 100 then
             MF.getMoodle("dtoverdose"):setValue(0.1)
-            print("Moodle 4")
+            --print("Moodle 4")
         else
             MF.getMoodle("dtoverdose"):setValue(0.5)
-            print("No Moodle")
+            --print("No Moodle")
         end
     end
 end
 
 -- BLOODLUST MOODLE
 function bloodlustMoodleUpdate(player)
-    print("Player bloodlust: " .. player:getModData().DTtimesinceLastKill)
+    --print("Player bloodlust: " .. player:getModData().DTtimesinceLastKill)
     if MF.getMoodle("dtbloodlust") ~= nil then
         if player:getModData().DTstressIntelligence == true and player:getModData().DTunhappynessIntelligence == true and
         player:getModData().DTboredomIntelligence == true and player:getModData().DTangerIntelligence == true then
-            print("All books")
+            --print("All books")
             if player:getModData().DTtimesinceLastKill >= 24 and player:getModData().DTtimesinceLastKill <= 48 then
                 MF.getMoodle("dtbloodlust"):setValue(0.4);
-                print("Moodle 1")
+                --print("Moodle 1")
             elseif player:getModData().DTtimesinceLastKill > 48 and player:getModData().DTtimesinceLastKill <= 72 then
                 MF.getMoodle("dtbloodlust"):setValue(0.3);
-                print("Moodle 2")
+                --print("Moodle 2")
             elseif player:getModData().DTtimesinceLastKill > 72 and player:getModData().DTtimesinceLastKill <= 120 then
                 MF.getMoodle("dtbloodlust"):setValue(0.2);
-                print("Moodle 3")
+                --print("Moodle 3")
             elseif player:getModData().DTtimesinceLastKill > 120 then
                 MF.getMoodle("dtbloodlust"):setValue(0.1);
-                print("Moodle 4")
+                --print("Moodle 4")
             else
                 MF.getMoodle("dtbloodlust"):setValue(0.5);
-                print("No Moodle")
+                --print("No Moodle")
             end
         else
-            print("Not all books")
+            --print("Not all books")
             if player:getModData().DTtimesinceLastKill >= 12 and player:getModData().DTtimesinceLastKill <= 24 then
                 MF.getMoodle("dtbloodlust"):setValue(0.4);
-                print("Moodle 1")
+                --print("Moodle 1")
             elseif player:getModData().DTtimesinceLastKill > 24 and player:getModData().DTtimesinceLastKill <= 48 then
                 MF.getMoodle("dtbloodlust"):setValue(0.3);
-                print("Moodle 2")
+                --print("Moodle 2")
             elseif player:getModData().DTtimesinceLastKill > 48 and player:getModData().DTtimesinceLastKill <= 72 then
                 MF.getMoodle("dtbloodlust"):setValue(0.2);
-                print("Moodle 3")
+                --print("Moodle 3")
             elseif player:getModData().DTtimesinceLastKill > 72 then
                 MF.getMoodle("dtbloodlust"):setValue(0.1);
-                print("Moodle 4")
+                --print("Moodle 4")
             else
                 MF.getMoodle("dtbloodlust"):setValue(0.5);
-                print("No Moodle")
+                --print("No Moodle")
             end
         end
     end
