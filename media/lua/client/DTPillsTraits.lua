@@ -85,7 +85,7 @@ function melancholicTrait(player)
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Melancholic"), true, HaloTextHelper.getColorRed());
     end
     if player:HasTrait("Melancholic") then
-        DTincreaseUnhappiness(player, 0, 3);
+        DTincreaseUnhappyness(player, 0, 3);
     end
     --print("DT Logger: DTPillsAntiDep value is " .. player:getModData().DTPillsAntiDep);
 end

@@ -89,10 +89,10 @@ function expandedWetnessMoodle(player)
         player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 2;
     elseif player:getMoodles():getMoodleLevel(MoodleType.Wet) == 3 then
         player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 3;
-        DTgenerateACold(player, 500, ZombRand(25, 50));
+        generateACold(player, 500, ZombRand(25, 50));
     elseif player:getMoodles():getMoodleLevel(MoodleType.Wet) == 4 then
         player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 4;
-        DTgenerateACold(player, 300, ZombRand(25, 50));
+        generateACold(player, 300, ZombRand(25, 50));
     else
         player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance - 1;
         if player:getModData().DTgenerateAColdChance < 0 then
@@ -118,7 +118,7 @@ function expandedHasAColdMoodle(player)
         -- FATIGUE
         DTincreaseFatigue(player, ZombRand(13), 0.10);
         -- POISON
-        DTincreaseSickness(player, ZombRand(7), ZombRand(15));
+        DTincreasePoison(player, ZombRand(7), ZombRand(15));
     elseif player:getMoodles():getMoodleLevel(MoodleType.HasACold) == 4 then
         -- HEADACHE
         DTapplyPain(player, ZombRand(5), "Head", ZombRand(75));
@@ -127,7 +127,7 @@ function expandedHasAColdMoodle(player)
         -- ENDURANCE
         DTdecreaseEndurance(player, ZombRand(9), 0.13);
         -- POISON
-        DTincreaseSickness(player, ZombRand(5), ZombRand(20));
+        DTincreasePoison(player, ZombRand(5), ZombRand(20));
     end
 end
 
@@ -138,26 +138,26 @@ function expandedSickMoodle(player)
         local bodyPart = player:getBodyDamage():getBodyParts():get(i);
         if bodyPart:getWoundInfectionLevel() > 0 then
             --print("bodyPart:getWoundInfectionLevel(): " .. bodyPart:getWoundInfectionLevel())
-            DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getWoundInfectionLevel()));
+            DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getWoundInfectionLevel()));
             if bodyPart:getDeepWoundTime() > 0 then
                 --print("Deep Wound Time: " .. bodyPart:getDeepWoundTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getDeepWoundTime()));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getDeepWoundTime()));
             elseif bodyPart:getStitchTime() > 0 then
                 --print("Stitch Time: " .. bodyPart:getStitchTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getStitchTime() / 2));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getStitchTime() / 2));
             end
             if bodyPart:getCutTime() > 0 then
                 --print("Cut Time: " .. bodyPart:getCutTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getCutTime()));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getCutTime()));
             end
             if bodyPart:getScratchTime() > 0 then
                 --print("Scratch Time: " .. bodyPart:getScratchTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getScratchTime()));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getScratchTime()));
             end
             -- For those that plays without infection
             if bodyPart:getBiteTime() > 0 then
                 --print("Bite Time: " .. bodyPart:getBiteTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getBiteTime()));
+                DTincreasePoisonByWounds(player, ZombRand(3), ZombRand(bodyPart:getBiteTime()));
             end
         end
         if bodyPart:getDeepWoundTime() > 0 or bodyPart:getStitchTime() > 0 then
@@ -190,7 +190,7 @@ function expandedMoodlesCheckStats(player)
 
     -- INCREASING STRESS & UNHAPPYNESS WHEN BEING ANGRY
     DTincreaseStress(player, ZombRand(20), currentAnger / 10);
-    DTincreaseUnhappiness(player, ZombRand(30), currentAnger * 10);
+    DTincreaseUnhappyness(player, ZombRand(30), currentAnger * 10);
 
     -- INCREASING WETNESS WHEN BEING PANICKED
     DTincreaseWetness(player, ZombRand(30), currentPanic / 10);

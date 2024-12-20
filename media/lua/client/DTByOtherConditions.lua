@@ -53,8 +53,8 @@ function outdoorsmanTrait(player)
             DTdecreaseStress(player, snowIntensity / 100);
             DTdecreaseStressFromCigarettes(player, 1);
             DTdecreaseStressFromCigarettes(player, 1);
-            DTdecreaseUnhappiness(player, rainIntensity);
-            DTdecreaseUnhappiness(player, snowIntensity);
+            DTdecreaseUnhappyness(player, rainIntensity);
+            DTdecreaseUnhappyness(player, snowIntensity);
             DTdecreaseAnger(player, rainIntensity / 100);
             DTdecreaseAnger(player, snowIntensity / 100);
         end
@@ -210,7 +210,7 @@ function pluviophileTrait(player, stress, unhappyness, anger)
             -- High protection.
             DTdecreaseStress(player, stress / 3);
             DTdecreaseStressFromCigarettes(player, 1);
-            DTdecreaseUnhappiness(player, unhappyness / 3);
+            DTdecreaseUnhappyness(player, unhappyness / 3);
             DTdecreaseAnger(player, anger / 3);
         end
     else
@@ -218,13 +218,13 @@ function pluviophileTrait(player, stress, unhappyness, anger)
             -- Medium protection. 
             DTdecreaseStress(player, stress / 2);
             DTdecreaseStressFromCigarettes(player, 1);
-            DTdecreaseUnhappiness(player, unhappyness / 2);
+            DTdecreaseUnhappyness(player, unhappyness / 2);
             DTdecreaseAnger(player, anger / 2);
         else
             -- Low protection.
             DTdecreaseStress(player, stress);
             DTdecreaseStressFromCigarettes(player, 1);
-            DTdecreaseUnhappiness(player, unhappyness);
+            DTdecreaseUnhappyness(player, unhappyness);
             DTdecreaseAnger(player, anger);
         end
     end
@@ -253,19 +253,19 @@ function pluviophobiaTrait(player, stress, unhappyness, anger)
         else
             -- High protection.
             DTincreaseStress(player, 0, stress / 3);
-            DTincreaseUnhappiness(player, 0, unhappyness / 3);
+            DTincreaseUnhappyness(player, 0, unhappyness / 3);
             DTincreaseAnger(player, 0, anger / 3);
         end
     else
         if wearingPoncho == true then
             -- Medium protection. 
             DTincreaseStress(player, 0, stress / 2);
-            DTincreaseUnhappiness(player, 0, unhappyness / 2);
+            DTincreaseUnhappyness(player, 0, unhappyness / 2);
             DTincreaseAnger(player, 0, anger / 2);
         else
             -- Low protection.
             DTincreaseStress(player, 0, stress);
-            DTincreaseUnhappiness(player, 0, unhappyness);
+            DTincreaseUnhappyness(player, 0, unhappyness);
             DTincreaseAnger(player, 0, anger)
         end
     end
@@ -372,32 +372,32 @@ function anorexyTraitHungerSymptoms(player)
     --print("DT Logger: running anorexyTraitHungerSymptoms function");
     if player:getMoodles():getMoodleLevel(MoodleType.FoodEaten) == 1 then
         -- UNHAPPYNESS
-        DTincreaseUnhappiness(player, 0, 0.5);
+        DTincreaseUnhappyness(player, 0, 0.5);
         -- STRESS
         DTincreaseStress(player, 0, 0.05);
         -- POISON
-        DTincreaseSickness(player, ZombRand(8), ZombRand(10));
+        DTincreasePoison(player, ZombRand(8), ZombRand(10));
     elseif player:getMoodles():getMoodleLevel(MoodleType.FoodEaten) == 2 then
         -- UNHAPPYNESS
-        DTincreaseUnhappiness(player, 0, 0.6);
+        DTincreaseUnhappyness(player, 0, 0.6);
         -- STRESS
         DTincreaseStress(player, 0, 0.06);
         -- POISON
-        DTincreaseSickness(player, ZombRand(7), ZombRand(15));
+        DTincreasePoison(player, ZombRand(7), ZombRand(15));
     elseif player:getMoodles():getMoodleLevel(MoodleType.FoodEaten) == 3 then
         -- UNHAPPYNESS
-        DTincreaseUnhappiness(player, 0, 0.7);
+        DTincreaseUnhappyness(player, 0, 0.7);
         -- STRESS
         DTincreaseStress(player, 0, 0.07);
         -- POISON
-        DTincreaseSickness(player, ZombRand(6), ZombRand(20));
+        DTincreasePoison(player, ZombRand(6), ZombRand(20));
     elseif player:getMoodles():getMoodleLevel(MoodleType.FoodEaten) == 4 then
         -- UNHAPPYNESS
-        DTincreaseUnhappiness(player, 0, 0.8);
+        DTincreaseUnhappyness(player, 0, 0.8);
         -- STRESS
         DTincreaseStress(player, 0, 0.08);
         -- POISON
-        DTincreaseSickness(player, ZombRand(5), ZombRand(25));
+        DTincreasePoison(player, ZombRand(5), ZombRand(25));
     end
 end
 
@@ -412,7 +412,7 @@ function anorexyTraitPassiveSymptoms(player)
         -- IF ANOREXIA AND MORE THAN 65KG's
         if not player:HasTrait("Emaciated") and not player:HasTrait("Very Underweight") then
             -- UNHAPPYNESS
-            DTincreaseUnhappiness(player, ZombRand(5), 10);
+            DTincreaseUnhappyness(player, ZombRand(5), 10);
             -- STRESS
             DTincreaseStress(player, ZombRand(3), 0.15);
         end

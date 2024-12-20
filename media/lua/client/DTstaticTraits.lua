@@ -44,7 +44,7 @@ function bloodlustTraitEffects(player)
             -- BOREDOM
             DTincreaseBoredom(player, ZombRand(5), 25);
             -- UNHAPPYNESS
-            DTincreaseUnhappiness(player, ZombRand(5), 20);
+            DTincreaseUnhappyness(player, ZombRand(5), 20);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.45);
 
@@ -58,7 +58,7 @@ function bloodlustTraitEffects(player)
             -- BOREDOM
             DTincreaseBoredom(player, ZombRand(5), 15);
             -- UNHAPPYNESS
-            DTincreaseUnhappiness(player, ZombRand(5), 10);
+            DTincreaseUnhappyness(player, ZombRand(5), 10);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.30);
         end
@@ -70,7 +70,7 @@ function bloodlustTraitEffects(player)
             -- BOREDOM
             DTincreaseBoredom(player, ZombRand(5), 25);
             -- UNHAPPYNESS
-            DTincreaseUnhappiness(player, ZombRand(5), 20);
+            DTincreaseUnhappyness(player, ZombRand(5), 20);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.45);
 
@@ -85,7 +85,7 @@ function bloodlustTraitEffects(player)
             -- BOREDOM
             DTincreaseBoredom(player, ZombRand(5), 15);
             -- UNHAPPYNESS
-            DTincreaseUnhappiness(player, ZombRand(5), 10);
+            DTincreaseUnhappyness(player, ZombRand(5), 10);
             -- ANGER
             DTincreaseAnger(player, ZombRand(5), 0.30);
         end
@@ -104,7 +104,7 @@ function bloodlustTraitOnZombieKill(player)
         -- BOREDOM
         DTdecreaseBoredom(player, 5);
         -- UNHAPPYNESS
-        DTdecreaseUnhappiness(player, 10);
+        DTdecreaseUnhappyness(player, 10);
         -- ANGRY
         DTdecreaseAnger(player, 0.05);
         player:getModData().DTKillscheck = player:getZombieKills();

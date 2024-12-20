@@ -15,7 +15,7 @@ function tweaksToOnHitTree(player, weapon)
 		DTdecreaseStress(player, 0.03);
         DTdecreaseStressFromCigarettes(player, 0.03);
         DTdecreaseBoredom(player, 3);
-        DTdecreaseUnhappiness(player, 3);
+        DTdecreaseUnhappyness(player, 3);
         DTdecreaseAnger(player, 0.03);
 	-- If the player has the trait "Sedentary" little pain is given to the player when chopping trees
 	elseif player:HasTrait("Sedentary") then
@@ -94,7 +94,7 @@ function tweaksToSwingWeapon(player, weapon)
 		DTdecreaseStress(player, 0.01);
         DTdecreaseStressFromCigarettes(player, 0.01);
         DTdecreaseBoredom(player, 1);
-        DTdecreaseUnhappiness(player, 1);
+        DTdecreaseUnhappyness(player, 1);
         DTdecreaseAnger(player, 0.01);
 	end
 	if player:getModData().DTObtainLoseActiveSedentary > 70000 then
@@ -112,7 +112,7 @@ function tweaksToPlayerMoving(player)
             DTdecreaseStress(player, 0.003);
             DTdecreaseStressFromCigarettes(player, 0.003);
             DTdecreaseBoredom(player, 0.3);
-            DTdecreaseUnhappiness(player, 0.3);
+            DTdecreaseUnhappyness(player, 0.3);
             DTdecreaseAnger(player, 0.003);
         end
         -- Player is running 
@@ -122,7 +122,7 @@ function tweaksToPlayerMoving(player)
             DTdecreaseStress(player, 0.01);
             DTdecreaseStressFromCigarettes(player, 0.01);
             DTdecreaseBoredom(player, 1);
-            DTdecreaseUnhappiness(player, 1);
+            DTdecreaseUnhappyness(player, 1);
             DTdecreaseAnger(player, 0.01);
         elseif player:HasTrait("Sedentary") then
             DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(7));
@@ -141,7 +141,7 @@ function tweaksToPlayerMoving(player)
             DTdecreaseStress(player, 0.015);
             DTdecreaseStressFromCigarettes(player, 0.015);
             DTdecreaseBoredom(player, 1.5);
-            DTdecreaseUnhappiness(player, 1.5);
+            DTdecreaseUnhappyness(player, 1.5);
             DTdecreaseAnger(player, 0.015);
         elseif player:HasTrait("Sedentary") then
             DTapplyPain(player, ZombRand(3), "UpperLeg_L", ZombRand(10));
@@ -321,7 +321,7 @@ function ISFitnessAction:exeLooped()
     if player:HasTrait("PhysicallyActive") then
         DTdecreaseStress(player, 0.05);
         DTdecreaseStressFromCigarettes(player, 0.05);
-        DTdecreaseUnhappiness(player, 5);
+        DTdecreaseUnhappyness(player, 5);
         DTdecreaseBoredom(player, 5);
         DTdecreaseAnger(player, 0.05);
         -- GIVE BOREDOM IF SEDENTARY IS PRESENT

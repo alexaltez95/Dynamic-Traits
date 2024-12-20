@@ -136,7 +136,7 @@ end
 DTOverdose.overdoseMoodleLv4 = function(player)
 	--print("DT Logger: running overdoseMoodleLv4 function");
 	if player:getModData().DTOverdose > 85 then
-		DTincreaseSickness(player, ZombRand(5), (ZombRand(player:getModData().DTOverdose) / 2));
+		DTincreasePoison(player, ZombRand(5), (ZombRand(player:getModData().DTOverdose) / 2));
 	end
 end
 
@@ -285,7 +285,7 @@ DTFoodAllergy.allergyMoodleLv4 = function(player)
 		if ZombRand(3) == 0 then
 			player:playEmote("dtfeelfeint");
 			DTapplyPain(player, 0, "Head", ZombRand(15));
-			DTincreaseSickness(player, 3, 3);
+			DTincreasePoison(player, 3, 3);
 		end
 	end
 end
@@ -422,7 +422,7 @@ DTDrugsAllergy.allergyMoodleLv3 = function(player)
 				DTapplyPain(player, 0, "LowerLeg_R", ZombRand(15));
 			end
 			DTdecreaseEndurance(player, ZombRand(15), 0.07);
-			DTincreaseSickness(player, 0, 3);
+			DTincreasePoison(player, 0, 3);
 		end
 	end
 end

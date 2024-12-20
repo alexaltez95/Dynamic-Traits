@@ -1,4 +1,4 @@
-name=Dynamic Traits and Expanded Moodles [B41]
+name=Dynamic Traits
 poster=poster.png
 id=DynamicTraits
 require=MoodleFramework
