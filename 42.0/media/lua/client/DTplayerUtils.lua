@@ -1,5 +1,5 @@
-function DTincreasePoison(player, chance, poison)
-    --print("DT Logger: running DTincreasePoison function");
+function DTincreaseSickness(player, chance, poison)
+    --print("DT Logger: running DTincreaseSickness function");
     --print("DT Logger: Chance: " .. chance);
     --print("DT Logger: Poison: " .. poison);
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
@@ -46,10 +46,10 @@ function DTincreasePoison(player, chance, poison)
     end
 end
 
-function DTincreasePoisonByWounds(player, chance, poison)
+function DTincreaseSicknessByWounds(player, chance, poison)
     --print("DT Logger: Chance: " .. chance);
     --print("DT Logger: Poison: " .. poison);
-    --print("DT Logger: running DTincreasePoisonByWounds function");
+    --print("DT Logger: running DTincreaseSicknessByWounds function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
         if ZombRand(2) == 0 then
@@ -129,8 +129,8 @@ function DTdecreaseStressFromCigarettes(player, stress)
     end
 end
 
-function DTincreaseUnhappyness(player, chance, unhappyness)
-    --print("DT Logger: running DTincreaseUnhappyness function");
+function DTincreaseUnhappiness(player, chance, unhappyness)
+    --print("DT Logger: running DTincreaseUnhappiness function");
     --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Unhappyness only increases if the player is not sleeping.
@@ -154,8 +154,8 @@ function DTincreaseUnhappyness(player, chance, unhappyness)
     end
 end
 
-function DTdecreaseUnhappyness(player, unhappyness)
-    --print("DT Logger: running DTdecreaseUnhappyness function");
+function DTdecreaseUnhappiness(player, unhappyness)
+    --print("DT Logger: running DTdecreaseUnhappiness function");
     local currentUnhappyness = player:getBodyDamage():getUnhappynessLevel();
     player:getBodyDamage():setUnhappynessLevel(currentUnhappyness - unhappyness);
     if player:getBodyDamage():getUnhappynessLevel() < 0 then
@@ -231,50 +231,6 @@ function DTdecreaseEndurance(player, chance, endurance)
     end
 end
 
-function DTluckyUnluckyModifier(player, randomRange)
-    --print("DT Logger: running DTluckyUnluckyModifier function");
-    if player:HasTrait("Lucky") then
-        print("Player has Lucky")
-        return ZombRand(randomRange)
-    elseif player:HasTrait("Unlucky") then
-        print("Player has Unlucky")
-        return (ZombRand(randomRange) * -1)
-    else
-        return 0
-    end
-end
-
-function DTapplyPain(player, chance, bodyPart, pain)
-    --print("DT Logger: running DTapplyPain function");
-    if chance == 0 then
-        local bodyPartAux = BodyPartType.FromString(bodyPart);
-        local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPartAux);
-        local currentPain = playerBodyPart:getPain();
-        playerBodyPart:setAdditionalPain(currentPain + pain);
-        if playerBodyPart:getPain() > 100 then
-            playerBodyPart:setAdditionalPain(100);
-        end
-    end
-end
-
-function DTrandomNumberForKills(player, range)
-    --print("DT Logger: running DTrandomNumberForKills function");
-    local randNum = ZombRand(range - player:getZombieKills() - player:getHoursSurvived() + (DTluckyUnluckyModifier(player, (range / 10)) * -1));
-    if randNum < 0 then
-        randNum = 0;
-    end
-    return randNum;
-end
-
-function DTrandomNumberForKills2(player, range)
-    --print("DT Logger: running DTrandomNumberForKills2 function");
-    local randNum = ZombRand(range - player:getZombieKills() + DTluckyUnluckyModifier(player, (range / 10)));
-    if randNum < 0 then
-        randNum = 0;
-    end
-    return randNum;
-end
-
 function DTincreaseWetness(player, chance, wetness)
     --print("DT Logger: running DTincreaseWetness function");
     --print("DT Logger: chance: " .. chance);
@@ -286,51 +242,6 @@ function DTincreaseWetness(player, chance, wetness)
         end
     end
 end
-
-function applyXPBoost(player, perk, boostLevel)
-    --print("DT Logger: running applyXPBoost function");
-    local currentXPBoost = player:getXp():getPerkBoost(perk);
-    local newBoost = currentXPBoost + boostLevel;
-    if newBoost > 3 then
-        player:getXp():setPerkBoost(perk, 3);
-    else
-        player:getXp():setPerkBoost(perk, newBoost);
-    end
-end
-
-function generateACold(player, baseRange, coldStrength)
-    --print("DT Logger: running generateACold function");
-    local currentColdStrength = player:getBodyDamage():getColdStrength();
-    local auxRange = baseRange;
-    -- Increases the range if Outdoorsman is present
-    if player:HasTrait("Outdoorsman") then
-        auxRange = auxRange * 1.3;
-    end
-    -- Increases the range if Resilient is present
-    if player:HasTrait("Resilient") then
-        auxRange = auxRange * 1.5;
-    -- Decreases the range if ProneToIllness is present
-    elseif player:HasTrait("ProneToIllness") then
-        auxRange = auxRange * 0.5;
-    end
-    local range = auxRange - player:getModData().DTgenerateAColdChance;
-    if range < 0 then
-        range = 0;
-    end
-    if ZombRand(range) == 0 then
-        player:getBodyDamage():setHasACold(true);
-        player:getBodyDamage():setColdStrength(currentColdStrength + coldStrength);
-        player:getModData().DTgenerateAColdChance = 0;
-    end
-end
-
---[[function DTPlaySound(player, chance, sound)
-    --print("Chance: " .. chance);
-    --print("Sound: " .. sound);
-    if chance == 0 then
-        player:playSound(sound);
-    end
-end]]
 
 function DTincreaseAnger(player, chance, anger)
     --print("DT Logger: running DTincreaseAnger function");
@@ -362,6 +273,23 @@ function DTdecreaseAnger(player, anger)
     end
 end
 
+function DTapplyPain(player, chance, bodyPart, pain)
+    --print("DT Logger: running DTapplyPain function");
+    if chance == 0 then
+        local bodyPartAux = BodyPartType.FromString(bodyPart);
+        local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPartAux);
+        local currentPain = playerBodyPart:getPain();
+        playerBodyPart:setAdditionalPain(currentPain + pain);
+        if playerBodyPart:getPain() > 100 then
+            playerBodyPart:setAdditionalPain(100);
+        end
+    end
+end
+
+-- Decreases the health of a random body part of the player by a specified amount if the chance condition is met.
+-- @param player The player object.
+-- @param chance The chance condition to be met (0 to apply the effect).
+-- @param health The amount of health to decrease from the body part.
 function DTdecreaseBodyPartHealth(player, chance, health)
     --print("DT Logger: running DTdecreaseBodyPartHealth function");
     --print("DT Logger: chance: " .. chance);
@@ -373,5 +301,42 @@ function DTdecreaseBodyPartHealth(player, chance, health)
 	    local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPart);
         local currentHealth = playerBodyPart:getHealth();
         playerBodyPart:SetHealth(currentHealth - health);
+    end
+end
+
+function DTapplyXPBoost(player, perk, boostLevel)
+    --print("DT Logger: running DTapplyXPBoost function");
+    local currentXPBoost = player:getXp():getPerkBoost(perk);
+    local newBoost = currentXPBoost + boostLevel;
+    if newBoost > 3 then
+        player:getXp():setPerkBoost(perk, 3);
+    else
+        player:getXp():setPerkBoost(perk, newBoost);
+    end
+end
+
+function DTgenerateACold(player, baseRange, coldStrength)
+    --print("DT Logger: running DTgenerateACold function");
+    local currentColdStrength = player:getBodyDamage():getColdStrength();
+    local auxRange = baseRange;
+    -- Increases the range if Outdoorsman is present
+    if player:HasTrait("Outdoorsman") then
+        auxRange = auxRange * 1.3;
+    end
+    -- Increases the range if Resilient is present
+    if player:HasTrait("Resilient") then
+        auxRange = auxRange * 1.5;
+    -- Decreases the range if ProneToIllness is present
+    elseif player:HasTrait("ProneToIllness") then
+        auxRange = auxRange * 0.5;
+    end
+    local range = auxRange - player:getModData().DTgenerateAColdChance;
+    if range < 0 then
+        range = 0;
+    end
+    if ZombRand(range) == 0 then
+        player:getBodyDamage():setHasACold(true);
+        player:getBodyDamage():setColdStrength(currentColdStrength + coldStrength);
+        player:getModData().DTgenerateAColdChance = 0;
     end
 end

@@ -1,5 +1,5 @@
-function DTincreasePoison(player, chance, poison)
-    --print("DT Logger: running DTincreasePoison function");
+function DTincreaseSickness(player, chance, poison)
+    --print("DT Logger: running DTincreaseSickness function");
     --print("DT Logger: Chance: " .. chance);
     --print("DT Logger: Poison: " .. poison);
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
@@ -46,10 +46,10 @@ function DTincreasePoison(player, chance, poison)
     end
 end
 
-function DTincreasePoisonByWounds(player, chance, poison)
+function DTincreaseSicknessByWounds(player, chance, poison)
     --print("DT Logger: Chance: " .. chance);
     --print("DT Logger: Poison: " .. poison);
-    --print("DT Logger: running DTincreasePoisonByWounds function");
+    --print("DT Logger: running DTincreaseSicknessByWounds function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
         if ZombRand(2) == 0 then
@@ -129,8 +129,8 @@ function DTdecreaseStressFromCigarettes(player, stress)
     end
 end
 
-function DTincreaseUnhappyness(player, chance, unhappyness)
-    --print("DT Logger: running DTincreaseUnhappyness function");
+function DTincreaseUnhappiness(player, chance, unhappyness)
+    --print("DT Logger: running DTincreaseUnhappiness function");
     --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Unhappyness only increases if the player is not sleeping.
@@ -154,8 +154,8 @@ function DTincreaseUnhappyness(player, chance, unhappyness)
     end
 end
 
-function DTdecreaseUnhappyness(player, unhappyness)
-    --print("DT Logger: running DTdecreaseUnhappyness function");
+function DTdecreaseUnhappiness(player, unhappyness)
+    --print("DT Logger: running DTdecreaseUnhappiness function");
     local currentUnhappyness = player:getBodyDamage():getUnhappynessLevel();
     player:getBodyDamage():setUnhappynessLevel(currentUnhappyness - unhappyness);
     if player:getBodyDamage():getUnhappynessLevel() < 0 then
@@ -287,8 +287,8 @@ function DTincreaseWetness(player, chance, wetness)
     end
 end
 
-function applyXPBoost(player, perk, boostLevel)
-    --print("DT Logger: running applyXPBoost function");
+function DTapplyXPBoost(player, perk, boostLevel)
+    --print("DT Logger: running DTapplyXPBoost function");
     local currentXPBoost = player:getXp():getPerkBoost(perk);
     local newBoost = currentXPBoost + boostLevel;
     if newBoost > 3 then
@@ -298,8 +298,8 @@ function applyXPBoost(player, perk, boostLevel)
     end
 end
 
-function generateACold(player, baseRange, coldStrength)
-    --print("DT Logger: running generateACold function");
+function DTgenerateACold(player, baseRange, coldStrength)
+    --print("DT Logger: running DTgenerateACold function");
     local currentColdStrength = player:getBodyDamage():getColdStrength();
     local auxRange = baseRange;
     -- Increases the range if Outdoorsman is present
