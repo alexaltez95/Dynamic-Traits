@@ -1,3 +1,4 @@
+---@diagnostic disable: undefined-global
 DTBaseGameCharacterDetails = {}
 
 ------------------------------------------------------------
@@ -5,6 +6,9 @@ DTBaseGameCharacterDetails = {}
 ------------------------------------------------------------
 DTBaseGameCharacterDetails.DoTraits = function()
     print("DT Logger: DTBaseGameCharacterDetails.DoTraits function");
+
+    local isMP = (isClient() or isServer());
+
     -- VANILLA TRAITS COST REBALANCE
 
     -- PROFESSION TRAITS
@@ -12,112 +16,305 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Burglar", getText("UI_prof_Burglar"), 0, getText("UI_trait_BurglarDesc"), true);
     TraitFactory.addTrait("NightOwl", getText("UI_trait_nightowl"), 0, getText("UI_trait_nightowldesc"), true);
     TraitFactory.addTrait("Desensitized", getText("UI_trait_Desensitized"), 0, getText("UI_trait_DesensitizedDesc"), true);
+    TraitFactory.addTrait("Blacksmith2", getText("UI_trait_Blacksmith"), 0, getText("UI_trait_BlacksmithDesc"), true);
 
-    -- WEIGHT / STRENGTH / FITNESS TRAITS
-    TraitFactory.addTrait("Emaciated", getText("UI_trait_emaciated"), 0, getText("UI_trait_emaciateddesc"), true);
+    -- FITNESS TRAITS
     local unfit = TraitFactory.addTrait("Unfit", getText("UI_trait_unfit"), -12, getText("UI_trait_unfitdesc"), false);
     unfit:addXPBoost(Perks.Fitness, -4);
+
     local outof = TraitFactory.addTrait("Out of Shape", getText("UI_trait_outofshape"), -8, getText("UI_trait_outofshapedesc"), false);
     outof:addXPBoost(Perks.Fitness, -2);
+
     local fit = TraitFactory.addTrait("Fit", getText("UI_trait_fit"), 8, getText("UI_trait_fitdesc"), false);
     fit:addXPBoost(Perks.Fitness, 2);
+
     local ath = TraitFactory.addTrait("Athletic", getText("UI_trait_athletic"), 16, getText("UI_trait_athleticdesc"), false);
     ath:addXPBoost(Perks.Fitness, 4);
 
+
+    -- STRENGTH TRAITS
     local weak = TraitFactory.addTrait("Weak", getText("UI_trait_weak"), -12, getText("UI_trait_weakdesc"), false);
     weak:addXPBoost(Perks.Strength, -5);
+
     local feeble = TraitFactory.addTrait("Feeble", getText("UI_trait_feeble"), -8, getText("UI_trait_feebledesc"), false);
     feeble:addXPBoost(Perks.Strength, -2);
+
     local stout = TraitFactory.addTrait("Stout", getText("UI_trait_stout"), 8, getText("UI_trait_stoutdesc"), false);
     stout:addXPBoost(Perks.Strength, 2);
+
     local strong = TraitFactory.addTrait("Strong", getText("UI_trait_strong"), 16, getText("UI_trait_strongdesc"), false);
     strong:addXPBoost(Perks.Strength, 4);
 
-    local veryUnderweight = TraitFactory.addTrait("Very Underweight", getText("UI_trait_veryunderweight"), -16, getText("UI_trait_veryunderweightdesc"), false);
-    veryUnderweight:addXPBoost(Perks.Fitness, -2);
-    local underweight = TraitFactory.addTrait("Underweight", getText("UI_trait_underweight"), -8, getText("UI_trait_underweightdesc"), false);
-    underweight:addXPBoost(Perks.Fitness, -1);
-    local overweight = TraitFactory.addTrait("Overweight", getText("UI_trait_overweight"), -8, getText("UI_trait_overweightdesc"), false);
-    overweight:addXPBoost(Perks.Fitness, -1);
-    local obese = TraitFactory.addTrait("Obese", getText("UI_trait_obese"), -16, getText("UI_trait_obesedesc"), false);
-    obese:addXPBoost(Perks.Fitness, -2);
+
+    -- WEIGHT TRAITS
+    TraitFactory.addTrait("Emaciated", getText("UI_trait_emaciated"), 0, getText("UI_trait_emaciateddesc"), true);
+    local weightgain = TraitFactory.addTrait("Weight Gain", getText("UI_trait_weightgain"), -2, getText("UI_trait_weightgaindesc"), false);
+	weightgain:addFreeTrait("Overweight");
+
+	local weightloss = TraitFactory.addTrait("Weight Loss", getText("UI_trait_weightloss"), -2, getText("UI_trait_weightlossdesc"), false);
+	weightloss:addFreeTrait("Underweight");
+
+    local veryUnderweight = TraitFactory.addTrait("Very Underweight", getText("UI_trait_veryunderweight"), 0, getText("UI_trait_veryunderweightdesc"), true);
+	veryUnderweight:addXPBoost(Perks.Fitness, -2)
+
+	local underweight = TraitFactory.addTrait("Underweight", getText("UI_trait_underweight"), 0, getText("UI_trait_underweightdesc"), true);
+	underweight:addXPBoost(Perks.Fitness, -1)
+
+	local overweight = TraitFactory.addTrait("Overweight", getText("UI_trait_overweight"), 0, getText("UI_trait_overweightdesc"), true);
+	overweight:addXPBoost(Perks.Fitness, -1)
+
+    local obese = TraitFactory.addTrait("Obese", getText("UI_trait_obese"), 0, getText("UI_trait_obesedesc"), true);
+	obese:addXPBoost(Perks.Fitness, -2)
+
 
     -- PERKS & RECIPES TRAITS
 
     -- AGILITY
-    local jogger = TraitFactory.addTrait("Jogger", getText("UI_trait_Jogger"), 1, getText("UI_trait_JoggerDesc"), false);
-    jogger:addXPBoost(Perks.Sprinting, 1);
     local gym = TraitFactory.addTrait("Gymnast", getText("UI_trait_Gymnast"), 5, getText("UI_trait_GymnastDesc"), false);
     gym:addXPBoost(Perks.Lightfoot, 1);
     gym:addXPBoost(Perks.Nimble, 1);
 
+    local jogger = TraitFactory.addTrait("Jogger", getText("UI_trait_Jogger"), 2, getText("UI_trait_JoggerDesc"), false);
+    jogger:addXPBoost(Perks.Sprinting, 1);
+
     -- COMBAT
-    local barfighter = TraitFactory.addTrait("Brawler", getText("UI_trait_BarFighter"), 7, getText("UI_trait_BarFighterDesc"), false);
+    local barfighter = TraitFactory.addTrait("Brawler", getText("UI_trait_BarFighter"), 5, getText("UI_trait_BarFighterDesc"), false);
     barfighter:addXPBoost(Perks.Axe, 1);
     barfighter:addXPBoost(Perks.Blunt, 1);
+    barfighter:getFreeRecipes():add("BarbedWireWeapon");
+	barfighter:getFreeRecipes():add("CanReinforceLongWeapon");
+	barfighter:getFreeRecipes():add("CanReinforceShortWeapon");
+	barfighter:getFreeRecipes():add("CanReinforceWeapon");
+	barfighter:getFreeRecipes():add("SheetMetalWeapon");
+
     local baseball = TraitFactory.addTrait("BaseballPlayer", getText("UI_trait_PlaysBaseball"), 3, getText("UI_trait_PlaysBaseballDesc"), false);
     baseball:addXPBoost(Perks.Blunt, 1);
 
     -- CRAFTING
-    local handy = TraitFactory.addTrait("Handy", getText("UI_trait_handy"), 5, getText("UI_trait_handydesc"), false);
-    handy:addXPBoost(Perks.Maintenance, 1);
-    handy:addXPBoost(Perks.Woodwork, 1);
-    local firstAid = TraitFactory.addTrait("FirstAid", getText("UI_trait_FirstAid"), 1, getText("UI_trait_FirstAidDesc"), false);
-    firstAid:addXPBoost(Perks.Doctor, 2);
-    local fisher = TraitFactory.addTrait("Fishing", getText("UI_trait_Fishing"), 1, getText("UI_trait_FishingDesc"), false);
-    fisher:addXPBoost(Perks.Fishing, 1);
-    fisher:getFreeRecipes():add("Make Fishing Rod");
-    fisher:getFreeRecipes():add("Fix Fishing Rod");
-    local gardener = TraitFactory.addTrait("Gardener", getText("UI_trait_Gardener"), 1, getText("UI_trait_GardenerDesc"), false);
-    gardener:addXPBoost(Perks.Farming, 1);
-    gardener:getFreeRecipes():add("Make Mildew Cure");
-    gardener:getFreeRecipes():add("Make Flies Cure");
-    local tailoring = TraitFactory.addTrait("Tailor", getText("UI_trait_Tailor"), 1, getText("UI_trait_TailorDesc"), false);
-    tailoring:addXPBoost(Perks.Tailoring, 1);
-    local cook = TraitFactory.addTrait("Cook", getText("UI_trait_Cook"), 3, getText("UI_trait_CookDesc"), false);
-    cook:addXPBoost(Perks.Cooking, 2);
-    cook:getFreeRecipes():add("Make Cake Batter");
-    cook:getFreeRecipes():add("Make Pie Dough");
-    cook:getFreeRecipes():add("Make Bread Dough");
-    cook:getFreeRecipes():add("Make Biscuits");
-    cook:getFreeRecipes():add("Make Chocolate Cookie Dough");
-    cook:getFreeRecipes():add("Make Chocolate Chip Cookie Dough");
-    cook:getFreeRecipes():add("Make Oatmeal Cookie Dough");
-    cook:getFreeRecipes():add("Make Shortbread Cookie Dough");
-    cook:getFreeRecipes():add("Make Sugar Cookie Dough");
-    cook:getFreeRecipes():add("Make Pizza");
+    local blacksmith = TraitFactory.addTrait("Blacksmith", getText("UI_trait_Blacksmith"), 6, getText("UI_trait_BlacksmithDesc"), false);
+    blacksmith:addXPBoost(Perks.Blacksmith, 2)
+	blacksmith:addXPBoost(Perks.Maintenance, 1)
+--    blacksmith:addXPBoost(Perks.Melting, 1)
+    doMetalWorkerRecipes(blacksmith);
+
     local carenthusiast = TraitFactory.addTrait("Mechanics", getText("UI_trait_Mechanics"), 4, getText("UI_trait_MechanicsDesc"), false);
     carenthusiast:addXPBoost(Perks.Mechanics, 2);
     carenthusiast:getFreeRecipes():add("Basic Mechanics");
     carenthusiast:getFreeRecipes():add("Intermediate Mechanics");
     carenthusiast:getFreeRecipes():add("Advanced Mechanics");
 
+    local cook = TraitFactory.addTrait("Cook", getText("UI_trait_Cook"), 3, getText("UI_trait_CookDesc"), false);
+    cook:addXPBoost(Perks.Cooking, 2);
+    cook:getFreeRecipes():add("MakeCakeBatter");
+    cook:getFreeRecipes():add("MakePieDough");
+    cook:getFreeRecipes():add("MakeBreadDough");
+    cook:getFreeRecipes():add("MakeBaguetteDough");
+    cook:getFreeRecipes():add("MakeBiscuits");
+    cook:getFreeRecipes():add("MakeCookieDough");
+    cook:getFreeRecipes():add("MakeChocolateChipCookieDough");
+    cook:getFreeRecipes():add("MakeOatmealCookieDough");
+    cook:getFreeRecipes():add("MakeShortbreadCookieDough");
+    cook:getFreeRecipes():add("MakeSugarCookieDough");
+    cook:getFreeRecipes():add("MakePizza");
+    cook:getFreeRecipes():add("MakeFriedOnionRings");
+    cook:getFreeRecipes():add("MakeFriedShrimp");
+    cook:getFreeRecipes():add("MakeCabbageRolls");
+
+    cook:getFreeRecipes():add("MakeJarofTomatoes");
+    cook:getFreeRecipes():add("MakeJarofCarrots");
+    cook:getFreeRecipes():add("MakeJarofPotatoes");
+    cook:getFreeRecipes():add("MakeJarofEggplant");
+    cook:getFreeRecipes():add("MakeJarofLeeks");
+    cook:getFreeRecipes():add("MakeJarofRedRadishes");
+    cook:getFreeRecipes():add("MakeJarofBellPeppers");
+    cook:getFreeRecipes():add("MakeJarofCabbage");
+    cook:getFreeRecipes():add("MakeJarofBroccoli");
+
+    local fisher = TraitFactory.addTrait("Fishing", getText("UI_trait_Fishing"), 1, getText("UI_trait_FishingDesc"), false);
+    fisher:addXPBoost(Perks.Fishing, 1);
+    fisher:getFreeRecipes():add("MakeFishingRod");
+    fisher:getFreeRecipes():add("FixFishingRod");
+    fisher:getFreeRecipes():add("MakeChum");
+
+    local firstAid = TraitFactory.addTrait("FirstAid", getText("UI_trait_FirstAid"), 1, getText("UI_trait_FirstAidDesc"), false);
+    firstAid:addXPBoost(Perks.Doctor, 2);
+
+    local handy = TraitFactory.addTrait("Handy", getText("UI_trait_handy"), 5, getText("UI_trait_handydesc"), false);
+    handy:addXPBoost(Perks.Maintenance, 1);
+    handy:addXPBoost(Perks.Woodwork, 1);
+    
+    local gardener = TraitFactory.addTrait("Gardener", getText("UI_trait_Gardener"), 2, getText("UI_trait_GardenerDesc"), false);
+    gardener:addXPBoost(Perks.Farming, 1);
+    gardener:getFreeRecipes():add("MakeFliesCureFromCigarettes");
+    gardener:getFreeRecipes():add("MakeFliesCureFromLooseTobacco");
+    gardener:getFreeRecipes():add("MakeFliesCureFromChewingTobacco");
+    gardener:getFreeRecipes():add("MakeMildewCure");
+    gardener:getFreeRecipes():add("MakeAphidsCure");
+    gardener:getFreeRecipes():add("MakeScarecrow");
+
+    gardener:getFreeRecipes():add("Carrot Growing Season");
+    gardener:getFreeRecipes():add("Broccoli Growing Season");
+    gardener:getFreeRecipes():add("Radish Growing Season");
+    gardener:getFreeRecipes():add("Strawberry Growing Season");
+    gardener:getFreeRecipes():add("Tomato Growing Season");
+    gardener:getFreeRecipes():add("Potato Growing Season");
+    gardener:getFreeRecipes():add("Cabbage Growing Season");
+
+    gardener:getFreeRecipes():add("Corn Growing Season");
+    gardener:getFreeRecipes():add("Kale Growing Season");
+    gardener:getFreeRecipes():add("Sweet Potato Growing Season");
+    gardener:getFreeRecipes():add("Green Pea Growing Season");
+    gardener:getFreeRecipes():add("Onion Growing Season");
+    gardener:getFreeRecipes():add("Garlic Growing Season");
+    gardener:getFreeRecipes():add("Soybean Growing Season");
+
+    gardener:getFreeRecipes():add("Basil Growing Season");
+    gardener:getFreeRecipes():add("Chives Growing Season");
+    gardener:getFreeRecipes():add("Cilantro Growing Season");
+    gardener:getFreeRecipes():add("Oregano Growing Season");
+    gardener:getFreeRecipes():add("Parsley Growing Season");
+    gardener:getFreeRecipes():add("Sage Growing Season");
+    gardener:getFreeRecipes():add("Rosemary Growing Season");
+    gardener:getFreeRecipes():add("Thyme Growing Season");
+
+    gardener:getFreeRecipes():add("Hops Growing Season");
+    gardener:getFreeRecipes():add("Sugar Beet Growing Season");
+
+    gardener:getFreeRecipes():add("Bell Pepper Growing Season");
+    gardener:getFreeRecipes():add("Cauliflower Growing Season");
+    gardener:getFreeRecipes():add("Cucumber Growing Season");
+    gardener:getFreeRecipes():add("Habanero Growing Season");
+    gardener:getFreeRecipes():add("Jalapeno Growing Season");
+    gardener:getFreeRecipes():add("Leek Growing Season");
+    gardener:getFreeRecipes():add("Lettuce Growing Season");
+    gardener:getFreeRecipes():add("Pumpkin Growing Season");
+    gardener:getFreeRecipes():add("Spinach Growing Season");
+    gardener:getFreeRecipes():add("Sunflower Growing Season");
+    gardener:getFreeRecipes():add("Turnip Growing Season");
+    gardener:getFreeRecipes():add("Watermelon Growing Season");
+    gardener:getFreeRecipes():add("Zucchini Growing Season");
+
+    gardener:getFreeRecipes():add("Chamomile Growing Season");
+    gardener:getFreeRecipes():add("Lemongrass Growing Season");
+    gardener:getFreeRecipes():add("Marigold Growing Season");
+    gardener:getFreeRecipes():add("Mint Growing Season");
+
+    gardener:getFreeRecipes():add("Black Sage Growing Season");
+    gardener:getFreeRecipes():add("Broadleaf Plantain Growing Season");
+    gardener:getFreeRecipes():add("Comfrey Growing Season");
+    gardener:getFreeRecipes():add("Common Mallow Growing Season");
+    gardener:getFreeRecipes():add("Wild Garlic Growing Season");
+
+    gardener:getFreeRecipes():add("Rose Growing Season");
+    gardener:getFreeRecipes():add("Poppy Growing Season");
+    gardener:getFreeRecipes():add("Lavender Growing Season");
+
+    gardener:getFreeRecipes():add("MakeJarofTomatoes");
+    gardener:getFreeRecipes():add("MakeJarofCarrots");
+    gardener:getFreeRecipes():add("MakeJarofPotatoes");
+    gardener:getFreeRecipes():add("MakeJarofEggplant");
+    gardener:getFreeRecipes():add("MakeJarofLeeks");
+    gardener:getFreeRecipes():add("MakeJarofRedRadishes");
+    gardener:getFreeRecipes():add("MakeJarofBellPeppers");
+    gardener:getFreeRecipes():add("MakeJarofCabbage");
+    gardener:getFreeRecipes():add("MakeJarofBroccoli");
+
+    local tailoring = TraitFactory.addTrait("Tailor", getText("UI_trait_Tailor"), 2, getText("UI_trait_TailorDesc"), false);
+    tailoring:addXPBoost(Perks.Tailoring, 1);
+    tailoring:getFreeRecipes():add("KnitBalaclavaFace");
+    tailoring:getFreeRecipes():add("KnitBalaclavaFull");
+    tailoring:getFreeRecipes():add("KnitBeany");
+    tailoring:getFreeRecipes():add("KnitDoily");
+    tailoring:getFreeRecipes():add("KnitLegwarmers");
+    tailoring:getFreeRecipes():add("KnitScarf");
+    tailoring:getFreeRecipes():add("KnitSocks");
+    tailoring:getFreeRecipes():add("KnitSweaterVest");
+    tailoring:getFreeRecipes():add("KnitWoolyHat");
+
     -- SURVIVALIST
-    local herbalist = TraitFactory.addTrait("Herbalist", getText("UI_trait_Herbalist"), 2, getText("UI_trait_HerbalistDesc"), false);
-    herbalist:getFreeRecipes():add("Herbalist");
-    local formerscout = TraitFactory.addTrait("Formerscout", getText("UI_trait_Scout"), 2, getText("UI_trait_ScoutDesc"), false);
-    formerscout:addXPBoost(Perks.Trapping, 1);
-    formerscout:addXPBoost(Perks.PlantScavenging, 1);
     local backpacker = TraitFactory.addTrait("Hiker", getText("UI_trait_Hiker"), 4, getText("UI_trait_HikerDesc"), false);
     backpacker:addXPBoost(Perks.PlantScavenging, 2);
     backpacker:addXPBoost(Perks.Trapping, 1);
-    backpacker:getFreeRecipes():add("Make Stick Trap");
-    backpacker:getFreeRecipes():add("Make Snare Trap");
-    backpacker:getFreeRecipes():add("Make Wooden Box Trap");
-    local hunter = TraitFactory.addTrait("Hunter", getText("UI_trait_Hunter"), 8, getText("UI_trait_HunterDesc"), false);
+    backpacker:getFreeRecipes():add("MakeStickTrap");
+    backpacker:getFreeRecipes():add("MakeSnareTrap");
+    backpacker:getFreeRecipes():add("MakeWoodenBoxTrap");
+
+    local formerscout = TraitFactory.addTrait("Formerscout", getText("UI_trait_Scout"), 2, getText("UI_trait_ScoutDesc"), false);
+    formerscout:addXPBoost(Perks.Trapping, 1);
+    formerscout:addXPBoost(Perks.PlantScavenging, 1);
+
+    local herbalist = TraitFactory.addTrait("Herbalist", getText("UI_trait_Herbalist"), 3, getText("UI_trait_HerbalistDesc"), false);
+    herbalist:addXPBoost(Perks.PlantScavenging, 1)
+    herbalist:getFreeRecipes():add("Herbalist");
+    herbalist:getFreeRecipes():add("MakePlantainPoultice");
+    herbalist:getFreeRecipes():add("MakeComfreyPoultice");
+    herbalist:getFreeRecipes():add("MakeWildGarlicPoultice");
+
+    herbalist:getFreeRecipes():add("Black Sage Growing Season");
+    herbalist:getFreeRecipes():add("Broadleaf Plantain Growing Season");
+    herbalist:getFreeRecipes():add("Comfrey Growing Season");
+    herbalist:getFreeRecipes():add("Common Mallow Growing Season");
+    herbalist:getFreeRecipes():add("Wild Garlic Growing Season");
+
+    local hunter = TraitFactory.addTrait("Hunter", getText("UI_trait_Hunter"), 7, getText("UI_trait_HunterDesc"), false);
     hunter:addXPBoost(Perks.Aiming, 1);
     hunter:addXPBoost(Perks.Trapping, 1);
     hunter:addXPBoost(Perks.Sneak, 1);
     hunter:addXPBoost(Perks.SmallBlade, 1);
-    hunter:getFreeRecipes():add("Make Stick Trap");
-    hunter:getFreeRecipes():add("Make Snare Trap");
-    hunter:getFreeRecipes():add("Make Wooden Box Trap");
-    hunter:getFreeRecipes():add("Make Trap Box");
-    hunter:getFreeRecipes():add("Make Cage Trap");
+    hunter:getFreeRecipes():add("MakeStickTrap");
+    hunter:getFreeRecipes():add("MakeSnareTrap");
+    hunter:getFreeRecipes():add("MakeWoodenBoxTrap");
+    hunter:getFreeRecipes():add("MakeTrapBox");
+    hunter:getFreeRecipes():add("MakeCageTrap");
+
+    local whittler = TraitFactory.addTrait("Whittler", getText("UI_trait_Whittler"), 2, getText("UI_trait_WhittlerDesc"), false);
+	whittler:addXPBoost(Perks.Carving, 2)
+    whittler:getFreeRecipes():add("SharpenBone");
+    whittler:getFreeRecipes():add("MakeBoneFishingHook");
+    whittler:getFreeRecipes():add("MakeBoneSewingNeedle");
+
+    local wilderness = TraitFactory.addTrait("WildernessKnowledge", getText("UI_trait_WildernessKnowledge"), 8, getText("UI_trait_WildernessKnowledgeDesc"), false);
+    wilderness:addXPBoost(Perks.PlantScavenging, 1)
+    wilderness:addXPBoost(Perks.FlintKnapping, 1)
+	wilderness:addXPBoost(Perks.Maintenance, 1)
+    wilderness:addXPBoost(Perks.Carving, 1)
+    wilderness:getFreeRecipes():add("Herbalist");
+    wilderness:getFreeRecipes():add("MakeStoneBlade");
+    wilderness:getFreeRecipes():add("MakeLongStoneBlade");
+    wilderness:getFreeRecipes():add("MakeStoneBladeScythe");
+    wilderness:getFreeRecipes():add("FireHardenSpear");
+    wilderness:getFreeRecipes():add("MakeCrudeWhetstone");
+    wilderness:getFreeRecipes():add("MakePlantainPoultice");
+    wilderness:getFreeRecipes():add("MakeComfreyPoultice");
+    wilderness:getFreeRecipes():add("MakeWildGarlicPoultice");
+
+    wilderness:getFreeRecipes():add("Black Sage Growing Season");
+    wilderness:getFreeRecipes():add("Broadleaf Plantain Growing Season");
+    wilderness:getFreeRecipes():add("Comfrey Growing Season");
+    wilderness:getFreeRecipes():add("Common Mallow Growing Season");
+    wilderness:getFreeRecipes():add("Wild Garlic Growing Season");
+
+    wilderness:getFreeRecipes():add("BindSpear");
+    wilderness:getFreeRecipes():add("WireSpear");
+    wilderness:getFreeRecipes():add("SharpenBone");
+    wilderness:getFreeRecipes():add("MakeBoneFishingHook");
+    wilderness:getFreeRecipes():add("MakeBoneSewingNeedle");
+    wilderness:getFreeRecipes():add("MakeBoneAwl");
+    wilderness:getFreeRecipes():add("MakeStoneAwl");
+    wilderness:getFreeRecipes():add("MakeStoneChisel");
+    wilderness:getFreeRecipes():add("MakeStoneDrill");
+    wilderness:getFreeRecipes():add("MakeLargeStoneAxeHead");
+    wilderness:getFreeRecipes():add("MakeStoneMaulHead");
+
+    wilderness:getFreeRecipes():add("MakeBoneClub");
+    wilderness:getFreeRecipes():add("MakeBoneHatchetHead");
+    wilderness:getFreeRecipes():add("MakeJawboneAxe");
+    wilderness:getFreeRecipes():add("MakeFishingRod");
+    wilderness:getFreeRecipes():add("MakeSnareTrap");
 
     -- PANIC TRAITS
     TraitFactory.addTrait("Brave", getText("UI_trait_brave"), 4, getText("UI_trait_bravedesc"), false);
-    TraitFactory.addTrait("Cowardly", getText("UI_trait_cowardly"), -4, getText("UI_trait_cowardlydesc"), false);
+    TraitFactory.addTrait("Cowardly", getText("UI_trait_cowardly"), -2, getText("UI_trait_cowardlydesc"), false);
     TraitFactory.addTrait("Hemophobic", getText("UI_trait_Hemophobic"), -8, getText("UI_trait_HemophobicDesc"), false);
     TraitFactory.addTrait("AdrenalineJunkie", getText("UI_trait_AdrenalineJunkie"), 3, getText("UI_trait_AdrenalineJunkieDesc"), false);
     TraitFactory.addTrait("Agoraphobic", getText("UI_trait_agoraphobic"), -4, getText("UI_trait_agoraphobicdesc"), false);
@@ -159,20 +356,33 @@ DTBaseGameCharacterDetails.DoTraits = function()
     -- OTHER TRAITS
     TraitFactory.addTrait("SpeedDemon", getText("UI_trait_SpeedDemon"), 1, getText("UI_trait_SpeedDemonDesc"), false);
     TraitFactory.addTrait("SundayDriver", getText("UI_trait_SundayDriver"), -1, getText("UI_trait_SundayDriverDesc"), false);
+    TraitFactory.addTrait("PoorPassenger", getText("UI_trait_PoorPassenger"), -1, getText("UI_trait_PoorPassengerDesc"), false, not isMP);
+
     TraitFactory.addTrait("Nutritionist", getText("UI_trait_nutritionist"), 4, getText("UI_trait_nutritionistdesc"), false);
     TraitFactory.addTrait("Nutritionist2", getText("UI_trait_nutritionist"), 0, getText("UI_trait_nutritionistdesc"), true);
+
     TraitFactory.addTrait("Outdoorsman", getText("UI_trait_outdoorsman"), 8, getText("UI_trait_outdoorsmandesc"), false);
     TraitFactory.addTrait("NightVision", getText("UI_trait_NightVision"), 4, getText("UI_trait_NightVisionDesc"), false);
     TraitFactory.addTrait("Smoker", getText("UI_trait_Smoker"), -4, getText("UI_trait_SmokerDesc"), false);
     TraitFactory.addTrait("WeakStomach", getText("UI_trait_WeakStomach"), -5, getText("UI_trait_WeakStomachDesc"), false);
     TraitFactory.addTrait("IronGut", getText("UI_trait_IronGut"), 5, getText("UI_trait_IronGutDesc"), false);
 
+    -- TODO: Check new addFreeTrait option for this.
     -- VANILLA TRAITS REMOVED FROM THE CHARACTER CREATION.
     local sleepOK = (isClient() or isServer()) and getServerOptions():getBoolean("SleepAllowed") and getServerOptions():getBoolean("SleepNeeded")
+
+    -- EATING
     TraitFactory.addTrait("LightEater", getText("UI_trait_lighteater"), 0, getText("UI_trait_lighteaterdesc"), true);
     TraitFactory.addTrait("HeartyAppitite", getText("UI_trait_heartyappetite"), 0, getText("UI_trait_heartyappetitedesc"), true);
     TraitFactory.addTrait("LowThirst", getText("UI_trait_LowThirst"), 0, getText("UI_trait_LowThirstDesc"), true);
     TraitFactory.addTrait("HighThirst", getText("UI_trait_HighThirst"), 0, getText("UI_trait_HighThirstDesc"), true);
+
+    -- SLEEP
+    TraitFactory.addTrait("NeedsLessSleep", getText("UI_trait_LessSleep"), 0, getText("UI_trait_LessSleepDesc"), true, not sleepOK);
+    TraitFactory.addTrait("NeedsMoreSleep", getText("UI_trait_MoreSleep"), 0, getText("UI_trait_MoreSleepDesc"), true, not sleepOK);
+    TraitFactory.addTrait("Insomniac", getText("UI_trait_Insomniac"), 0, getText("UI_trait_InsomniacDesc"), true, not sleepOK);
+
+    -- HEALTH
     TraitFactory.addTrait("Resilient", getText("UI_trait_resilient"), 0, getText("UI_trait_resilientdesc"), true);
     TraitFactory.addTrait("ProneToIllness", getText("UI_trait_pronetoillness"), 0, getText("UI_trait_pronetoillnessdesc"), true);
     TraitFactory.addTrait("SlowHealer", getText("UI_trait_SlowHealer"), 0, getText("UI_trait_SlowHealerDesc"), true);
@@ -180,9 +390,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("Asthmatic", getText("UI_trait_Asthmatic"), 0, getText("UI_trait_AsthmaticDesc"), true);
     TraitFactory.addTrait("ThickSkinned", getText("UI_trait_thickskinned"), 0, getText("UI_trait_thickskinneddesc"), true);
     TraitFactory.addTrait("Thinskinned", getText("UI_trait_ThinSkinned"), 0, getText("UI_trait_ThinSkinnedDesc"), true);
-    TraitFactory.addTrait("NeedsLessSleep", getText("UI_trait_LessSleep"), 0, getText("UI_trait_LessSleepDesc"), true, not sleepOK);
-    TraitFactory.addTrait("NeedsMoreSleep", getText("UI_trait_MoreSleep"), 0, getText("UI_trait_MoreSleepDesc"), true, not sleepOK);
-    TraitFactory.addTrait("Insomniac", getText("UI_trait_Insomniac"), 0, getText("UI_trait_InsomniacDesc"), true, not sleepOK);
+    
 
     -- NEW TRAITS
     TraitFactory.addTrait("Flimsy", getText("UI_trait_Flimsy"), 0, getText("UI_trait_FlimsyDesc"), true);
@@ -192,10 +400,13 @@ DTBaseGameCharacterDetails.DoTraits = function()
         TraitFactory.addTrait("AddictedToCaffeine", getText("UI_trait_AddictedToCaffeine"), -4, getText("UI_trait_AddictedToCaffeineDesc"), false);
     end
     TraitFactory.addTrait("Bloodlust", getText("UI_trait_Bloodlust"), 0, getText("UI_trait_BloodlustDesc"), true);
+
     local amateurElectrician = TraitFactory.addTrait("AmateurElectrician", getText("UI_trait_AmateurElectrician"), 1, getText("UI_trait_AmateurElectricianDesc"), false);
     amateurElectrician:getFreeRecipes():add("Generator");
+
     local amateurElectrician2 = TraitFactory.addTrait("AmateurElectrician2", getText("UI_trait_AmateurElectrician"), 0, getText("UI_trait_AmateurElectricianDesc"), true);
     amateurElectrician2:getFreeRecipes():add("Generator");
+
     TraitFactory.addTrait("Pluviophile", getText("UI_trait_Pluviophile"), 2, getText("UI_trait_PluviophileDesc"), false);
     TraitFactory.addTrait("Pluviophobia", getText("UI_trait_Pluviophobia"), -2, getText("UI_trait_PluviophobiaDesc"), false);
     TraitFactory.addTrait("Alcoholic", getText("UI_trait_Alcoholic"), -8, getText("UI_trait_AlcoholicDesc"), false);
@@ -209,11 +420,14 @@ DTBaseGameCharacterDetails.DoTraits = function()
     --TraitFactory.addTrait("Fibromyalgia", getText("UI_trait_Fibromyalgia"), -10, getText("UI_trait_FibromyalgiaDesc"), false);
     TraitFactory.addTrait("NervousWreck", getText("UI_trait_NervousWreck"), -4, getText("UI_trait_NervousWreckDesc"), false);
     TraitFactory.addTrait("Melancholic", getText("UI_trait_Melancholic"), -4, getText("UI_trait_MelancholicDesc"), false);
+
     local handy2 = TraitFactory.addTrait("Handy2", getText("UI_trait_handy"), 0, getText("UI_trait_handydesc"), true);
     handy2:addXPBoost(Perks.Maintenance, 1);
     handy2:addXPBoost(Perks.Woodwork, 1);
+
     local herbalist2 = TraitFactory.addTrait("Herbalist2", getText("UI_trait_Herbalist"), 0, getText("UI_trait_HerbalistDesc"), true);
     herbalist2:getFreeRecipes():add("Herbalist");
+
     TraitFactory.addTrait("Dextrous2", getText("UI_trait_Dexterous"), 0, getText("UI_trait_DexterousDesc"), true);
     TraitFactory.addTrait("PillsAllergy", getText("UI_trait_PillsAllergy"), -6, getText("UI_trait_PillsAllergyDesc"), false);
     TraitFactory.addTrait("WildPlantsAllergy", getText("UI_trait_WildPlantsAllergy"), -4, getText("UI_trait_WildPlantsAllergyDesc"), false);
@@ -221,46 +435,62 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("BrittleKnees", getText("UI_trait_BrittleKnees"), 0, getText("UI_trait_BrittleKneesDesc"), true);
 
     -- NEW TRAITS FROM MORE SIMPLE TRAITS
-    if not getActivatedMods():contains("MoreSimpleTraits") then
-        local sneaky = TraitFactory.addTrait("Sneaky", getText("UI_trait_sneaky"), 2, getText("UI_trait_sneakydesc"), false);
-        sneaky:addXPBoost(Perks.Sneak, 1);
-	    local lightfooted = TraitFactory.addTrait("Lightfooted", getText("UI_trait_lightfooted"), 2, getText("UI_trait_lightfooteddesc"), false);
-        lightfooted:addXPBoost(Perks.Lightfoot, 1);
-	    local nimble = TraitFactory.addTrait("Nimble", getText("UI_trait_nimble"), 3, getText("UI_trait_nimbledesc"), false);
-        nimble:addXPBoost(Perks.Nimble, 1);
-        local amforager = TraitFactory.addTrait("AMForager", getText("UI_trait_amforager"), 1, getText("UI_trait_amforagerdesc"), false);
-        amforager:addXPBoost(Perks.PlantScavenging, 1);
-	    local amtrapper = TraitFactory.addTrait("AMTrapper", getText("UI_trait_amtrapper"), 1, getText("UI_trait_amtrapperdesc"), false);
-        amtrapper:addXPBoost(Perks.Trapping, 1);
-        local amcook = TraitFactory.addTrait("AMCook", getText("UI_trait_amcook"), 1, getText("UI_trait_amcookdesc"), false);
-        amcook:addXPBoost(Perks.Cooking, 1)	;
-	    local amelectrician = TraitFactory.addTrait("AMElectrician", getText("UI_trait_amelectrician"), 1, getText("UI_trait_amelectriciandesc"), false);
-        amelectrician:addXPBoost(Perks.Electricity, 1);
-	    local ammechanic = TraitFactory.addTrait("AMMechanic", getText("UI_trait_ammechanic"), 2, getText("UI_trait_ammechanicdesc"), false);
-        ammechanic:addXPBoost(Perks.Mechanics, 1);
-	    local amcarpenter = TraitFactory.addTrait("AMCarpenter", getText("UI_trait_amcarpenter"), 1, getText("UI_trait_amcarpenterdesc"), false);
-        amcarpenter:addXPBoost(Perks.Woodwork, 1);
-	    local ammetalworker = TraitFactory.addTrait("AMMetalworker", getText("UI_trait_ammetalworker"), 2, getText("UI_trait_ammetalworkerdesc"), false);
-        ammetalworker:addXPBoost(Perks.MetalWelding, 1);
-        local durabile = TraitFactory.addTrait("Durabile", getText("UI_trait_durabile"), 3, getText("UI_trait_durabiledesc"), false);
-        durabile:addXPBoost(Perks.Maintenance, 1);
-        local shortbladefan = TraitFactory.addTrait("Shortbladefan", getText("UI_trait_shortbladefan"), 2, getText("UI_trait_shortbladefandesc"), false);
-        shortbladefan:addXPBoost(Perks.SmallBlade, 1);
-	    local shortbluntfan = TraitFactory.addTrait("Shortbluntfan", getText("UI_trait_shortbluntfan"), 3, getText("UI_trait_shortbluntfandesc"), false);
-        shortbluntfan:addXPBoost(Perks.SmallBlunt, 1);
-	    local cutter = TraitFactory.addTrait("Cutter", getText("UI_trait_cutter"), 4, getText("UI_trait_cutterdesc"), false);
-        cutter:addXPBoost(Perks.Axe, 1);
-        local spearman = TraitFactory.addTrait("Spearman", getText("UI_trait_spearman"), 5, getText("UI_trait_spearmandesc"), false);
-        spearman:addXPBoost(Perks.Spear, 1);
-        local swordsman = TraitFactory.addTrait("Swordsman", getText("UI_trait_swordsman"), 4, getText("UI_trait_swordsmandesc"), false);
-        swordsman:addXPBoost(Perks.LongBlade, 1);
-        local gunfan = TraitFactory.addTrait("Gunfan", getText("UI_trait_gunfan"), 4, getText("UI_trait_gunfandesc"), false);
-        gunfan:addXPBoost(Perks.Aiming, 1);
-        gunfan:addXPBoost(Perks.Reloading, 1);
-    end
+    local sneaky = TraitFactory.addTrait("Sneaky", getText("UI_trait_sneaky"), 2, getText("UI_trait_sneakydesc"), false);
+    sneaky:addXPBoost(Perks.Sneak, 1);
+
+	local lightfooted = TraitFactory.addTrait("Lightfooted", getText("UI_trait_lightfooted"), 2, getText("UI_trait_lightfooteddesc"), false);
+    lightfooted:addXPBoost(Perks.Lightfoot, 1);
+
+	local nimble = TraitFactory.addTrait("Nimble", getText("UI_trait_nimble"), 3, getText("UI_trait_nimbledesc"), false);
+    nimble:addXPBoost(Perks.Nimble, 1);
+
+    local amforager = TraitFactory.addTrait("AMForager", getText("UI_trait_amforager"), 1, getText("UI_trait_amforagerdesc"), false);
+    amforager:addXPBoost(Perks.PlantScavenging, 1);
+
+	local amtrapper = TraitFactory.addTrait("AMTrapper", getText("UI_trait_amtrapper"), 1, getText("UI_trait_amtrapperdesc"), false);
+    amtrapper:addXPBoost(Perks.Trapping, 1);
+
+    local amcook = TraitFactory.addTrait("AMCook", getText("UI_trait_amcook"), 1, getText("UI_trait_amcookdesc"), false);
+    amcook:addXPBoost(Perks.Cooking, 1)	;
+
+	local amelectrician = TraitFactory.addTrait("AMElectrician", getText("UI_trait_amelectrician"), 1, getText("UI_trait_amelectriciandesc"), false);
+    amelectrician:addXPBoost(Perks.Electricity, 1);
+
+	local ammechanic = TraitFactory.addTrait("AMMechanic", getText("UI_trait_ammechanic"), 2, getText("UI_trait_ammechanicdesc"), false);
+    ammechanic:addXPBoost(Perks.Mechanics, 1);
+
+	local amcarpenter = TraitFactory.addTrait("AMCarpenter", getText("UI_trait_amcarpenter"), 1, getText("UI_trait_amcarpenterdesc"), false);
+    amcarpenter:addXPBoost(Perks.Woodwork, 1);
+
+	local ammetalworker = TraitFactory.addTrait("AMMetalworker", getText("UI_trait_ammetalworker"), 2, getText("UI_trait_ammetalworkerdesc"), false);
+    ammetalworker:addXPBoost(Perks.MetalWelding, 1);
+
+    local durabile = TraitFactory.addTrait("Durabile", getText("UI_trait_durabile"), 3, getText("UI_trait_durabiledesc"), false);
+    durabile:addXPBoost(Perks.Maintenance, 1);
+
+    local shortbladefan = TraitFactory.addTrait("Shortbladefan", getText("UI_trait_shortbladefan"), 2, getText("UI_trait_shortbladefandesc"), false);
+    shortbladefan:addXPBoost(Perks.SmallBlade, 1);
+
+	local shortbluntfan = TraitFactory.addTrait("Shortbluntfan", getText("UI_trait_shortbluntfan"), 3, getText("UI_trait_shortbluntfandesc"), false);
+    shortbluntfan:addXPBoost(Perks.SmallBlunt, 1);
+
+	local cutter = TraitFactory.addTrait("Cutter", getText("UI_trait_cutter"), 4, getText("UI_trait_cutterdesc"), false);
+    cutter:addXPBoost(Perks.Axe, 1);
+
+    local spearman = TraitFactory.addTrait("Spearman", getText("UI_trait_spearman"), 5, getText("UI_trait_spearmandesc"), false);
+    spearman:addXPBoost(Perks.Spear, 1);
+
+    local swordsman = TraitFactory.addTrait("Swordsman", getText("UI_trait_swordsman"), 4, getText("UI_trait_swordsmandesc"), false);
+    swordsman:addXPBoost(Perks.LongBlade, 1);
+
+    local gunfan = TraitFactory.addTrait("Gunfan", getText("UI_trait_gunfan"), 4, getText("UI_trait_gunfandesc"), false);
+    gunfan:addXPBoost(Perks.Aiming, 1);
+
+    gunfan:addXPBoost(Perks.Reloading, 1);
 
     -- NEW TRAITS EXCLUSIONS & NEW EXCLUSIONS
     -- VANILLA EXCLUSIONS
+    TraitFactory.setMutualExclusive("Blacksmith", "Blacksmith2");
     TraitFactory.setMutualExclusive("SpeedDemon", "SundayDriver");
 	TraitFactory.setMutualExclusive("Dextrous", "AllThumbs");
     TraitFactory.setMutualExclusive("Nutritionist", "Nutritionist2");
@@ -279,6 +509,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
 	TraitFactory.setMutualExclusive("Stout", "Feeble");
 	TraitFactory.setMutualExclusive("Strong", "Feeble");
     TraitFactory.setMutualExclusive("Strong", "Stout");
+    TraitFactory.setMutualExclusive("Weight Gain", "Weight Loss");
     TraitFactory.setMutualExclusive("Overweight", "Obese");
     TraitFactory.setMutualExclusive("Overweight", "Underweight");
     TraitFactory.setMutualExclusive("Very Underweight", "Underweight");
@@ -318,6 +549,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.setMutualExclusive("Desensitized", "Claustophobic");
     TraitFactory.setMutualExclusive("Desensitized", "AdrenalineJunkie");
     TraitFactory.setMutualExclusive("IronGut", "WeakStomach");
+    TraitFactory.setMutualExclusive("Herbalist", "WildernessKnowledge");
 
     -- DYNAMIC TRAITS EXCLUSIONS
     -- TRAITS THAT CAN'T BE PICKED WITH "Obese" TRAIT.
@@ -395,12 +627,10 @@ DTBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.setMutualExclusive("Dextrous2", "AllThumbs");
 
     -- MORE SIMPLE TRAITS EXCLUSIONS
-    if not getActivatedMods():contains("MoreSimpleTraits") then
-        -- Sneaky	
-	    TraitFactory.setMutualExclusive("Sneaky", "Conspicuous");
-	    -- Lightfooted
-	    TraitFactory.setMutualExclusive("Lightfooted", "Clumsy");
-    end
+    -- Sneaky	
+	TraitFactory.setMutualExclusive("Sneaky", "Conspicuous");
+	-- Lightfooted
+	TraitFactory.setMutualExclusive("Lightfooted", "Clumsy");
 
     local traitList = TraitFactory.getTraits()
     for i = 1, traitList:size() do
