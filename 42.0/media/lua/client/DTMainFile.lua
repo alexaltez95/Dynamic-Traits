@@ -23,7 +23,7 @@ function DTEveryOneMinuteMain()
 
         traitsGainsByBodyConditions(player);
         traitsByMoods(player);
-        traitsByRecipes(player);
+        --traitsByRecipes(player);
 
         if not player:HasTrait("Dextrous") or not player:HasTrait("Organized") then
             traitsByMovingObjects(player);
@@ -37,9 +37,10 @@ function DTEveryOneMinuteMain()
         catsEyes(player);
         outdoorsmanTrait(player);
         alcoholicTrait(player);
-        if getActivatedMods():contains("LeGourmetRevolution") then
+        --[[ if getActivatedMods():contains("LeGourmetRevolution") then
             addictedToCaffeineTrait(player);
-        end
+        end ]]
+        addictedToCaffeineTrait(player);
 
         expandedMoodlesCheckStats(player);
         checkReduceInfectionPower(player);
@@ -165,7 +166,7 @@ function DTLevelPerkMain(player, perk, perkLevel, addBuffer)
 
     -- CALL TO OTHER METHODS THAT RUNS BASED ON THE LevelPerk EVENT
     traitsGainsByLevel(player, perk, perkLevel);
-    recipesByPerksLevel(player, perk, perkLevel);
+    --recipesByPerksLevel(player, perk, perkLevel);
 
 end
 Events.LevelPerk.Add(DTLevelPerkMain);
