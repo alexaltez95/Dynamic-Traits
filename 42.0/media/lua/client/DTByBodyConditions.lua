@@ -7,7 +7,7 @@ function traitsGainsByBodyConditions(player)
     --------------- TRAITS APPLIED/REMOVED FOR "VERY UNDERWEIGHT" ---------------
     elseif player:HasTrait("Very Underweight") then
         -- Removing Traits
-        if player:HasTrait("Flimsy") then
+        --[[ if player:HasTrait("Flimsy") then
             player:getTraits():remove("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), false, HaloTextHelper.getColorGreen());
             if player:getModData().DTCurrentStrXPLevel == 0 then
@@ -15,9 +15,9 @@ function traitsGainsByBodyConditions(player)
             end
             player:LevelPerk(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-        end
+        end ]]
         --- Gaining Traits ---
-        if not player:HasTrait("Frail") then
+        --[[ if not player:HasTrait("Frail") then
             player:getTraits():add("Frail");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Frail"), true, HaloTextHelper.getColorRed());
             if player:getModData().DTCurrentStrXPLevel == 0 then
@@ -29,7 +29,7 @@ function traitsGainsByBodyConditions(player)
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
             player:getXp():AddXP(Perks.Strength, player:getModData().DTCurrentStrXPLevel);
             player:getModData().DTCurrentStrXPLevel = 0;
-        end
+        end ]]
         if player:HasTrait("Athletic") then
             if player:HasTrait("Asthmatic") then
                 player:getTraits():remove("Asthmatic");
@@ -81,7 +81,7 @@ function traitsGainsByBodyConditions(player)
     --------------- TRAITS APPLIED/REMOVED FOR "UNDERWEIGHT" ---------------
     elseif player:HasTrait("Underweight") then
         --- Removing Traits ---
-        if player:HasTrait("Frail") then
+        --[[ if player:HasTrait("Frail") then
             player:getTraits():remove("Frail");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Frail"), false, HaloTextHelper.getColorGreen());
             if player:getModData().DTCurrentStrXPLevel == 0 then
@@ -91,7 +91,7 @@ function traitsGainsByBodyConditions(player)
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
             --player:LevelPerk(Perks.Strength);
             --player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-        end
+        end ]]
         if player:HasTrait("HeartyAppitite") and player:getMoodles():getMoodleLevel(MoodleType.Stress) < 3 and
         player:getMoodles():getMoodleLevel(MoodleType.Unhappy) < 3 then
             player:getTraits():remove("HeartyAppitite");
@@ -114,7 +114,7 @@ function traitsGainsByBodyConditions(player)
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_thickskinned"), false, HaloTextHelper.getColorRed());
         end
         --- Gaining Traits ---
-        if not player:HasTrait("Flimsy") then
+        --[[ if not player:HasTrait("Flimsy") then
             player:getTraits():add("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), true, HaloTextHelper.getColorRed());
             if player:getModData().DTCurrentStrXPLevel == 0 then
@@ -124,7 +124,7 @@ function traitsGainsByBodyConditions(player)
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
             player:getXp():AddXP(Perks.Strength, player:getModData().DTCurrentStrXPLevel);
             player:getModData().DTCurrentStrXPLevel = 0;
-        end
+        end ]]
         --- If "Strong" or "Stout" are not present "LigthEater" is obtained, otherwise it is removed ---
         if player:HasTrait("Strong") or player:HasTrait("Stout") then
             if player:HasTrait("LightEater") then
@@ -188,18 +188,18 @@ function traitsGainsByBodyConditions(player)
     and not player:HasTrait("Underweight") and not player:HasTrait("Overweight") 
     and not player:HasTrait("Obese") then
         --- Removing traits ---
-        if player:HasTrait("Flimsy") then
+        --[[ if player:HasTrait("Flimsy") then
             player:getTraits():remove("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), false, HaloTextHelper.getColorGreen());
             --player:LevelPerk(Perks.Strength);
             --player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-        end
-        if player:HasTrait("Flabby") then
+        end ]]
+        --[[ if player:HasTrait("Flabby") then
             player:getTraits():remove("Flabby");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flabby"), false, HaloTextHelper.getColorGreen());
             --player:LevelPerk(Perks.Strength);
             --player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-        end
+        end ]]
         if player:HasTrait("ProneToIllness") then
             player:getTraits():remove("ProneToIllness");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_pronetoillness"), false, HaloTextHelper.getColorGreen());
@@ -308,7 +308,7 @@ function traitsGainsByBodyConditions(player)
     --------------- TRAITS APPLIED/REMOVED FOR "OVERWEIGHT" ---------------
     elseif player:HasTrait("Overweight") then
         --- Removing Traits ---
-        if player:HasTrait("BrittleKnees") then
+        --[[ if player:HasTrait("BrittleKnees") then
             player:getTraits():remove("BrittleKnees");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_BrittleKnees"), false, HaloTextHelper.getColorGreen());
             if player:getModData().DTCurrentFitXPLevel == 0 then
@@ -318,7 +318,7 @@ function traitsGainsByBodyConditions(player)
             player:getXp():setXPToLevel(Perks.Fitness, player:getPerkLevel(Perks.Fitness));
             --player:LevelPerk(Perks.Strength);
             --player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-        end
+        end ]]
         if player:HasTrait("LightEater") then
             player:getTraits():remove("LightEater");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_lighteater"), false, HaloTextHelper.getColorRed());
@@ -332,7 +332,7 @@ function traitsGainsByBodyConditions(player)
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Asthmatic"), false, HaloTextHelper.getColorGreen());
         end
         --- Gaining Traits ---
-        if not player:HasTrait("Flabby") then
+        --[[ if not player:HasTrait("Flabby") then
             player:getTraits():add("Flabby");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flabby"), true, HaloTextHelper.getColorRed());
             if player:getModData().DTCurrentFitXPLevel == 0 then
@@ -342,7 +342,7 @@ function traitsGainsByBodyConditions(player)
             player:getXp():setXPToLevel(Perks.Fitness, player:getPerkLevel(Perks.Fitness));
             player:getXp():AddXP(Perks.Fitness, player:getModData().DTCurrentFitXPLevel);
             player:getModData().DTCurrentFitXPLevel = 0;
-        end
+        end ]]
         if not player:HasTrait("HeartyAppitite") then
             player:getTraits():add("HeartyAppitite");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), true, HaloTextHelper.getColorRed());
@@ -397,7 +397,7 @@ function traitsGainsByBodyConditions(player)
         end
     --------------- TRAITS APPLIED/REMOVED FOR "OBESE" ---------------
     elseif player:HasTrait("Obese") then
-        if player:HasTrait("Flabby") then
+        --[[ if player:HasTrait("Flabby") then
             player:getTraits():remove("Flabby");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flabby"), false, HaloTextHelper.getColorGreen());
             if player:getModData().DTCurrentFitXPLevel == 0 then
@@ -405,9 +405,9 @@ function traitsGainsByBodyConditions(player)
             end
             player:LevelPerk(Perks.Fitness);
             player:getXp():setXPToLevel(Perks.Fitness, player:getPerkLevel(Perks.Fitness));
-        end
+        end ]]
         --- Gaining Traits ---
-        if not player:HasTrait("BrittleKnees") then
+        --[[ if not player:HasTrait("BrittleKnees") then
             player:getTraits():add("BrittleKnees");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_BrittleKnees"), true, HaloTextHelper.getColorRed());
             if player:getModData().DTCurrentFitXPLevel == 0 then
@@ -419,7 +419,7 @@ function traitsGainsByBodyConditions(player)
             player:getXp():setXPToLevel(Perks.Fitness, player:getPerkLevel(Perks.Fitness));
             player:getXp():AddXP(Perks.Fitness, player:getModData().DTCurrentFitXPLevel);
             player:getModData().DTCurrentFitXPLevel = 0;
-        end
+        end ]]
         if not player:HasTrait("HeartyAppitite") then
             player:getTraits():add("HeartyAppitite");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_heartyappetite"), true, HaloTextHelper.getColorRed());
