@@ -91,7 +91,7 @@ DTBaseGameCharacterDetails.DoTraits = function()
     baseball:addXPBoost(Perks.Blunt, 1);
 
     -- CRAFTING
-    local blacksmith = TraitFactory.addTrait("Blacksmith", getText("UI_trait_Blacksmith"), 6, getText("UI_trait_BlacksmithDesc"), false);
+    local blacksmith = TraitFactory.addTrait("Blacksmith", getText("UI_trait_Blacksmith"), 3, getText("UI_trait_BlacksmithDesc"), false);
     blacksmith:addXPBoost(Perks.Blacksmith, 2)
 	blacksmith:addXPBoost(Perks.Maintenance, 1)
 --    blacksmith:addXPBoost(Perks.Melting, 1)
@@ -486,7 +486,6 @@ DTBaseGameCharacterDetails.DoTraits = function()
 
     local gunfan = TraitFactory.addTrait("Gunfan", getText("UI_trait_gunfan"), 4, getText("UI_trait_gunfandesc"), false);
     gunfan:addXPBoost(Perks.Aiming, 1);
-
     gunfan:addXPBoost(Perks.Reloading, 1);
 
     -- NEW TRAITS EXCLUSIONS & NEW EXCLUSIONS
@@ -703,11 +702,11 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    parkranger:addXPBoost(Perks.Woodwork, 1);
         parkranger:addXPBoost(Perks.Axe, 1);
         parkranger:addXPBoost(Perks.LongBlade, 1);
-        parkranger:getFreeRecipes():add("Make Stick Trap");
-        parkranger:getFreeRecipes():add("Make Snare Trap");
-        parkranger:getFreeRecipes():add("Make Wooden Box Trap");
-        parkranger:getFreeRecipes():add("Make Trap Box");
-        parkranger:getFreeRecipes():add("Make Cage Trap");
+        parkranger:getFreeRecipes():add("MakeStickTrap");
+        parkranger:getFreeRecipes():add("MakeSnareTrap");
+        parkranger:getFreeRecipes():add("MakeWoodenBoxTrap");
+        parkranger:getFreeRecipes():add("MakeTrapBox");
+        parkranger:getFreeRecipes():add("MakeCageTrap");
     else
         local parkranger = ProfessionFactory.addProfession("parkranger", getText("UI_prof_parkranger"), "profession_parkranger2", -7);
         parkranger:addFreeTrait("Herbalist2");
@@ -716,11 +715,11 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    parkranger:addXPBoost(Perks.Woodwork, 1);
         parkranger:addXPBoost(Perks.Axe, 1);
         parkranger:addXPBoost(Perks.LongBlade, 1);
-        parkranger:getFreeRecipes():add("Make Stick Trap");
-        parkranger:getFreeRecipes():add("Make Snare Trap");
-        parkranger:getFreeRecipes():add("Make Wooden Box Trap");
-        parkranger:getFreeRecipes():add("Make Trap Box");
-        parkranger:getFreeRecipes():add("Make Cage Trap");
+        parkranger:getFreeRecipes():add("MakeStickTrap");
+        parkranger:getFreeRecipes():add("MakeSnareTrap");
+        parkranger:getFreeRecipes():add("MakeWoodenBoxTrap");
+        parkranger:getFreeRecipes():add("MakeTrapBox");
+        parkranger:getFreeRecipes():add("MakeCageTrap");
     end
 
     -- CONSTRUCTION WORKER PROFESSION REBALANCE
@@ -739,11 +738,13 @@ DTBaseGameCharacterDetails.DoProfessions = function()
     if getActivatedMods():contains("TableSaw") then
         local carpenter = ProfessionFactory.addProfession("carpenter", getText("UI_prof_Carpenter"), "profession_hammer2", -2);
 	    carpenter:addXPBoost(Perks.Woodwork, 3);
+        carpenter:addXPBoost(Perks.Carving, 1);
 	    carpenter:addXPBoost(Perks.SmallBlunt, 1);
         carpenter:addFreeTrait("Handy2");
     else
         local carpenter = ProfessionFactory.addProfession("carpenter", getText("UI_prof_Carpenter"), "profession_hammer2", 0);
 	    carpenter:addXPBoost(Perks.Woodwork, 3);
+        carpenter:addXPBoost(Perks.Carving, 1);
 	    carpenter:addXPBoost(Perks.SmallBlunt, 1);
         carpenter:addFreeTrait("Handy2");
     end
@@ -755,12 +756,38 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    burglar:addXPBoost(Perks.Sneak, 2);
 	    burglar:addXPBoost(Perks.Lightfoot, 2);
 	    burglar:addFreeTrait("Burglar");
+        burglar:getFreeRecipes():add("MakeForearmMagazineArmor");
+        burglar:getFreeRecipes():add("MakeThighMagazineArmor");
+        burglar:getFreeRecipes():add("MakeShinMagazineArmor");
+        burglar:getFreeRecipes():add("MakeBodyMagazineArmor");
+        burglar:getFreeRecipes():add("MakeGlassShiv");
+        burglar:getFreeRecipes():add("MakeShiv");
+        burglar:getFreeRecipes():add("MakeToothbrushShiv");
+        burglar:getFreeRecipes():add("CopyBuildingKey");
+        burglar:getFreeRecipes():add("MakeHollowBook");
+        burglar:getFreeRecipes():add("MakeForearmBulletproofVestArmor");
+        burglar:getFreeRecipes():add("MakeShinBulletproofVestArmor");
+        burglar:getFreeRecipes():add("MakeThighBulletproofVestArmor");
+        burglar:getFreeRecipes():add("Hemp Growing Season");
     else
         local burglar = ProfessionFactory.addProfession("burglar", getText("UI_prof_Burglar"), "profession_burglar2", -9);
 	    burglar:addXPBoost(Perks.Nimble, 2);
 	    burglar:addXPBoost(Perks.Sneak, 2);
 	    burglar:addXPBoost(Perks.Lightfoot, 2);
 	    burglar:addFreeTrait("Burglar");
+        burglar:getFreeRecipes():add("MakeForearmMagazineArmor");
+        burglar:getFreeRecipes():add("MakeThighMagazineArmor");
+        burglar:getFreeRecipes():add("MakeShinMagazineArmor");
+        burglar:getFreeRecipes():add("MakeBodyMagazineArmor");
+        burglar:getFreeRecipes():add("MakeGlassShiv");
+        burglar:getFreeRecipes():add("MakeShiv");
+        burglar:getFreeRecipes():add("MakeToothbrushShiv");
+        burglar:getFreeRecipes():add("CopyBuildingKey");
+        burglar:getFreeRecipes():add("MakeHollowBook");
+        burglar:getFreeRecipes():add("MakeForearmBulletproofVestArmor");
+        burglar:getFreeRecipes():add("MakeShinBulletproofVestArmor");
+        burglar:getFreeRecipes():add("MakeThighBulletproofVestArmor");
+        burglar:getFreeRecipes():add("Hemp Growing Season");
     end
 
     -- CHEF PROFESSION REBALANCE
@@ -771,16 +798,34 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    chef:addXPBoost(Perks.SmallBlade, 1);
         chef:addFreeTrait("Dextrous2");
         chef:addFreeTrait("Nutritionist2");
-        chef:getFreeRecipes():add("Make Cake Batter");
-        chef:getFreeRecipes():add("Make Pie Dough");
-        chef:getFreeRecipes():add("Make Bread Dough");
-        chef:getFreeRecipes():add("Make Biscuits");
-        chef:getFreeRecipes():add("Make Chocolate Cookie Dough");
-        chef:getFreeRecipes():add("Make Chocolate Chip Cookie Dough");
-        chef:getFreeRecipes():add("Make Oatmeal Cookie Dough");
-        chef:getFreeRecipes():add("Make Shortbread Cookie Dough");
-        chef:getFreeRecipes():add("Make Sugar Cookie Dough");
-        chef:getFreeRecipes():add("Make Pizza");
+        chef:getFreeRecipes():add("MakeCakeBatter");
+        chef:getFreeRecipes():add("MakePieDough");
+        chef:getFreeRecipes():add("MakeBreadDough");
+        chef:getFreeRecipes():add("MakeBaguetteDough");
+        chef:getFreeRecipes():add("MakeBiscuits");
+        chef:getFreeRecipes():add("MakeChocolateCookieDough");
+        chef:getFreeRecipes():add("MakeChocolateChipCookieDough");
+        chef:getFreeRecipes():add("MakeOatmealCookieDough");
+        chef:getFreeRecipes():add("MakeShortbreadCookieDough");
+        chef:getFreeRecipes():add("MakeSugarCookieDough");
+        chef:getFreeRecipes():add("MakePizza");
+        chef:getFreeRecipes():add("MakeFriedOnionRings");
+        chef:getFreeRecipes():add("MakeFriedShrimp");
+        chef:getFreeRecipes():add("MakeSushi");
+        chef:getFreeRecipes():add("MakeOnigiri");
+        chef:getFreeRecipes():add("MakeMaki");
+        chef:getFreeRecipes():add("MakeCabbageRolls");
+	    chef:getFreeRecipes():add("PrepareMuffins");
+
+        chef:getFreeRecipes():add("MakeJarofTomatoes");
+        chef:getFreeRecipes():add("MakeJarofCarrots");
+        chef:getFreeRecipes():add("MakeJarofPotatoes");
+        chef:getFreeRecipes():add("MakeJarofEggplant");
+        chef:getFreeRecipes():add("MakeJarofLeeks");
+        chef:getFreeRecipes():add("MakeJarofRedRadishes");
+        chef:getFreeRecipes():add("MakeJarofBellPeppers");
+        chef:getFreeRecipes():add("MakeJarofCabbage");
+        chef:getFreeRecipes():add("MakeJarofBroccoli");
     else
         local chef = ProfessionFactory.addProfession("chef", getText("UI_prof_Chef"), "profession_chef2", -3);
 	    chef:addXPBoost(Perks.Cooking, 4);
@@ -788,16 +833,34 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    chef:addXPBoost(Perks.SmallBlade, 1);
         chef:addFreeTrait("Dextrous2");
         chef:addFreeTrait("Nutritionist2");
-        chef:getFreeRecipes():add("Make Cake Batter");
-        chef:getFreeRecipes():add("Make Pie Dough");
-        chef:getFreeRecipes():add("Make Bread Dough");
-        chef:getFreeRecipes():add("Make Biscuits");
-        chef:getFreeRecipes():add("Make Chocolate Cookie Dough");
-        chef:getFreeRecipes():add("Make Chocolate Chip Cookie Dough");
-        chef:getFreeRecipes():add("Make Oatmeal Cookie Dough");
-        chef:getFreeRecipes():add("Make Shortbread Cookie Dough");
-        chef:getFreeRecipes():add("Make Sugar Cookie Dough");
-        chef:getFreeRecipes():add("Make Pizza");
+        chef:getFreeRecipes():add("MakeCakeBatter");
+        chef:getFreeRecipes():add("MakePieDough");
+        chef:getFreeRecipes():add("MakeBreadDough");
+        chef:getFreeRecipes():add("MakeBaguetteDough");
+        chef:getFreeRecipes():add("MakeBiscuits");
+        chef:getFreeRecipes():add("MakeChocolateCookieDough");
+        chef:getFreeRecipes():add("MakeChocolateChipCookieDough");
+        chef:getFreeRecipes():add("MakeOatmealCookieDough");
+        chef:getFreeRecipes():add("MakeShortbreadCookieDough");
+        chef:getFreeRecipes():add("MakeSugarCookieDough");
+        chef:getFreeRecipes():add("MakePizza");
+        chef:getFreeRecipes():add("MakeFriedOnionRings");
+        chef:getFreeRecipes():add("MakeFriedShrimp");
+        chef:getFreeRecipes():add("MakeSushi");
+        chef:getFreeRecipes():add("MakeOnigiri");
+        chef:getFreeRecipes():add("MakeMaki");
+        chef:getFreeRecipes():add("MakeCabbageRolls");
+	    chef:getFreeRecipes():add("PrepareMuffins");
+
+        chef:getFreeRecipes():add("MakeJarofTomatoes");
+        chef:getFreeRecipes():add("MakeJarofCarrots");
+        chef:getFreeRecipes():add("MakeJarofPotatoes");
+        chef:getFreeRecipes():add("MakeJarofEggplant");
+        chef:getFreeRecipes():add("MakeJarofLeeks");
+        chef:getFreeRecipes():add("MakeJarofRedRadishes");
+        chef:getFreeRecipes():add("MakeJarofBellPeppers");
+        chef:getFreeRecipes():add("MakeJarofCabbage");
+        chef:getFreeRecipes():add("MakeJarofBroccoli");
     end
 
     -- REPAIRMAN PROFESSION REBALANCE
@@ -813,17 +876,160 @@ DTBaseGameCharacterDetails.DoProfessions = function()
 	    repairman:addXPBoost(Perks.SmallBlunt, 1);
     end
 
+    local rancher = ProfessionFactory.addProfession("rancher", getText("UI_prof_rancher"), "profession_rancher", -2);
+    rancher:addXPBoost(Perks.Farming, 1)
+    rancher:addXPBoost(Perks.Husbandry, 3)
+    rancher:addXPBoost(Perks.Butchering, 3)
+
     -- FARMER PROFESSION REBALANCE
     if getActivatedMods():contains("LeGourmetRevolution") then
-        local farmer = ProfessionFactory.addProfession("farmer", getText("UI_prof_Farmer"), "profession_farmer2", 1);
+        local farmer = ProfessionFactory.addProfession("farmer", getText("UI_prof_Farmer"), "profession_farmer2", -1);
 	    farmer:addXPBoost(Perks.Farming, 4);
-        farmer:getFreeRecipes():add("Make Mildew Cure");
-        farmer:getFreeRecipes():add("Make Flies Cure");
+        farmer:getFreeRecipes():add("MakeMildewCure");
+        farmer:getFreeRecipes():add("MakeFliesCureFromCigarettes");
+        farmer:getFreeRecipes():add("MakeFliesCureFromLooseTobacco");
+        farmer:getFreeRecipes():add("MakeFliesCureFromChewingTobacco");
+        farmer:getFreeRecipes():add("MakeAphidsCure");
+        farmer:getFreeRecipes():add("MakeSlugTrap");
+        farmer:getFreeRecipes():add("MakeScarecrow");
+        farmer:getFreeRecipes():add("MakeBarbedWire");
+
+        farmer:getFreeRecipes():add("Carrot Growing Season");
+        farmer:getFreeRecipes():add("Broccoli Growing Season");
+        farmer:getFreeRecipes():add("Radish Growing Season");
+        farmer:getFreeRecipes():add("Strawberry Growing Season");
+        farmer:getFreeRecipes():add("Tomato Growing Season");
+        farmer:getFreeRecipes():add("Potato Growing Season");
+        farmer:getFreeRecipes():add("Cabbage Growing Season");
+
+        farmer:getFreeRecipes():add("Corn Growing Season");
+        farmer:getFreeRecipes():add("Kale Growing Season");
+        farmer:getFreeRecipes():add("Sweet Potato Growing Season");
+        farmer:getFreeRecipes():add("Green Pea Growing Season");
+        farmer:getFreeRecipes():add("Onion Growing Season");
+        farmer:getFreeRecipes():add("Garlic Growing Season");
+        farmer:getFreeRecipes():add("Soybean Growing Season");
+        farmer:getFreeRecipes():add("Wheat Growing Season");
+
+        farmer:getFreeRecipes():add("Basil Growing Season");
+        farmer:getFreeRecipes():add("Chives Growing Season");
+        farmer:getFreeRecipes():add("Cilantro Growing Season");
+        farmer:getFreeRecipes():add("Oregano Growing Season");
+        farmer:getFreeRecipes():add("Parsley Growing Season");
+        farmer:getFreeRecipes():add("Sage Growing Season");
+        farmer:getFreeRecipes():add("Rosemary Growing Season");
+        farmer:getFreeRecipes():add("Thyme Growing Season");
+
+        farmer:getFreeRecipes():add("Barley Growing Season");
+        farmer:getFreeRecipes():add("Flax Growing Season");
+--     farmer:getFreeRecipes():add("Hemp Growing Season"); -- it's illegal in Kentucky in 1993 so Nope! Leaving the commented out code to flag this.
+        farmer:getFreeRecipes():add("Hops Growing Season");
+        farmer:getFreeRecipes():add("Rye Growing Season");
+        farmer:getFreeRecipes():add("Sugar Beet Growing Season");
+        farmer:getFreeRecipes():add("Tobacco Growing Season");
+
+        farmer:getFreeRecipes():add("Bell Pepper Growing Season");
+        farmer:getFreeRecipes():add("Cauliflower Growing Season");
+        farmer:getFreeRecipes():add("Cucumber Growing Season");
+        farmer:getFreeRecipes():add("Habanero Growing Season");
+        farmer:getFreeRecipes():add("Jalapeno Growing Season");
+        farmer:getFreeRecipes():add("Leek Growing Season");
+        farmer:getFreeRecipes():add("Lettuce Growing Season");
+        farmer:getFreeRecipes():add("Pumpkin Growing Season");
+        farmer:getFreeRecipes():add("Spinach Growing Season");
+        farmer:getFreeRecipes():add("Sunflower Growing Season");
+        farmer:getFreeRecipes():add("Turnip Growing Season");
+        farmer:getFreeRecipes():add("Watermelon Growing Season");
+        farmer:getFreeRecipes():add("Zucchini Growing Season");
+
+        farmer:getFreeRecipes():add("Chamomile Growing Season");
+        farmer:getFreeRecipes():add("Lemongrass Growing Season");
+        farmer:getFreeRecipes():add("Marigold Growing Season");
+        farmer:getFreeRecipes():add("Mint Growing Season");
+
+        farmer:getFreeRecipes():add("MakeJarofTomatoes");
+        farmer:getFreeRecipes():add("MakeJarofCarrots");
+        farmer:getFreeRecipes():add("MakeJarofPotatoes");
+        farmer:getFreeRecipes():add("MakeJarofEggplant");
+        farmer:getFreeRecipes():add("MakeJarofLeeks");
+        farmer:getFreeRecipes():add("MakeJarofRedRadishes");
+        farmer:getFreeRecipes():add("MakeJarofBellPeppers");
+        farmer:getFreeRecipes():add("MakeJarofCabbage");
+        farmer:getFreeRecipes():add("MakeJarofBroccoli");
     else
         local farmer = ProfessionFactory.addProfession("farmer", getText("UI_prof_Farmer"), "profession_farmer2", 5);
 	    farmer:addXPBoost(Perks.Farming, 4);
-        farmer:getFreeRecipes():add("Make Mildew Cure");
-        farmer:getFreeRecipes():add("Make Flies Cure");
+        farmer:getFreeRecipes():add("MakeMildewCure");
+        farmer:getFreeRecipes():add("MakeFliesCureFromCigarettes");
+        farmer:getFreeRecipes():add("MakeFliesCureFromLooseTobacco");
+        farmer:getFreeRecipes():add("MakeFliesCureFromChewingTobacco");
+        farmer:getFreeRecipes():add("MakeAphidsCure");
+        farmer:getFreeRecipes():add("MakeSlugTrap");
+        farmer:getFreeRecipes():add("MakeScarecrow");
+        farmer:getFreeRecipes():add("MakeBarbedWire");
+
+        farmer:getFreeRecipes():add("Carrot Growing Season");
+        farmer:getFreeRecipes():add("Broccoli Growing Season");
+        farmer:getFreeRecipes():add("Radish Growing Season");
+        farmer:getFreeRecipes():add("Strawberry Growing Season");
+        farmer:getFreeRecipes():add("Tomato Growing Season");
+        farmer:getFreeRecipes():add("Potato Growing Season");
+        farmer:getFreeRecipes():add("Cabbage Growing Season");
+
+        farmer:getFreeRecipes():add("Corn Growing Season");
+        farmer:getFreeRecipes():add("Kale Growing Season");
+        farmer:getFreeRecipes():add("Sweet Potato Growing Season");
+        farmer:getFreeRecipes():add("Green Pea Growing Season");
+        farmer:getFreeRecipes():add("Onion Growing Season");
+        farmer:getFreeRecipes():add("Garlic Growing Season");
+        farmer:getFreeRecipes():add("Soybean Growing Season");
+        farmer:getFreeRecipes():add("Wheat Growing Season");
+
+        farmer:getFreeRecipes():add("Basil Growing Season");
+        farmer:getFreeRecipes():add("Chives Growing Season");
+        farmer:getFreeRecipes():add("Cilantro Growing Season");
+        farmer:getFreeRecipes():add("Oregano Growing Season");
+        farmer:getFreeRecipes():add("Parsley Growing Season");
+        farmer:getFreeRecipes():add("Sage Growing Season");
+        farmer:getFreeRecipes():add("Rosemary Growing Season");
+        farmer:getFreeRecipes():add("Thyme Growing Season");
+
+        farmer:getFreeRecipes():add("Barley Growing Season");
+        farmer:getFreeRecipes():add("Flax Growing Season");
+--     farmer:getFreeRecipes():add("Hemp Growing Season"); -- it's illegal in Kentucky in 1993 so Nope! Leaving the commented out code to flag this.
+        farmer:getFreeRecipes():add("Hops Growing Season");
+        farmer:getFreeRecipes():add("Rye Growing Season");
+        farmer:getFreeRecipes():add("Sugar Beet Growing Season");
+        farmer:getFreeRecipes():add("Tobacco Growing Season");
+
+        farmer:getFreeRecipes():add("Bell Pepper Growing Season");
+        farmer:getFreeRecipes():add("Cauliflower Growing Season");
+        farmer:getFreeRecipes():add("Cucumber Growing Season");
+        farmer:getFreeRecipes():add("Habanero Growing Season");
+        farmer:getFreeRecipes():add("Jalapeno Growing Season");
+        farmer:getFreeRecipes():add("Leek Growing Season");
+        farmer:getFreeRecipes():add("Lettuce Growing Season");
+        farmer:getFreeRecipes():add("Pumpkin Growing Season");
+        farmer:getFreeRecipes():add("Spinach Growing Season");
+        farmer:getFreeRecipes():add("Sunflower Growing Season");
+        farmer:getFreeRecipes():add("Turnip Growing Season");
+        farmer:getFreeRecipes():add("Watermelon Growing Season");
+        farmer:getFreeRecipes():add("Zucchini Growing Season");
+
+        farmer:getFreeRecipes():add("Chamomile Growing Season");
+        farmer:getFreeRecipes():add("Lemongrass Growing Season");
+        farmer:getFreeRecipes():add("Marigold Growing Season");
+        farmer:getFreeRecipes():add("Mint Growing Season");
+
+        farmer:getFreeRecipes():add("MakeJarofTomatoes");
+        farmer:getFreeRecipes():add("MakeJarofCarrots");
+        farmer:getFreeRecipes():add("MakeJarofPotatoes");
+        farmer:getFreeRecipes():add("MakeJarofEggplant");
+        farmer:getFreeRecipes():add("MakeJarofLeeks");
+        farmer:getFreeRecipes():add("MakeJarofRedRadishes");
+        farmer:getFreeRecipes():add("MakeJarofBellPeppers");
+        farmer:getFreeRecipes():add("MakeJarofCabbage");
+        farmer:getFreeRecipes():add("MakeJarofBroccoli");
     end
 
     -- FISHERMAN PROFESSION REBALANCE
@@ -831,18 +1037,20 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         local fisherman = ProfessionFactory.addProfession("fisherman", getText("UI_prof_Fisherman"), "profession_fisher2", 1);
 	    fisherman:addXPBoost(Perks.Fishing, 3);
 	    fisherman:addXPBoost(Perks.PlantScavenging, 1);
-        fisherman:getFreeRecipes():add("Make Fishing Rod");
-        fisherman:getFreeRecipes():add("Fix Fishing Rod");
-        fisherman:getFreeRecipes():add("Get Wire Back");
-        fisherman:getFreeRecipes():add("Make Fishing Net");
+        fisherman:getFreeRecipes():add("MakeFishingRod");
+        fisherman:getFreeRecipes():add("FixFishingRod");
+        fisherman:getFreeRecipes():add("GetWireBack");
+        fisherman:getFreeRecipes():add("MakeFishingNet");
+        fisherman:getFreeRecipes():add("MakeChum");
     else
         local fisherman = ProfessionFactory.addProfession("fisherman", getText("UI_prof_Fisherman"), "profession_fisher2", 3);
 	    fisherman:addXPBoost(Perks.Fishing, 3);
 	    fisherman:addXPBoost(Perks.PlantScavenging, 1);
-        fisherman:getFreeRecipes():add("Make Fishing Rod");
-        fisherman:getFreeRecipes():add("Fix Fishing Rod");
-        fisherman:getFreeRecipes():add("Get Wire Back");
-        fisherman:getFreeRecipes():add("Make Fishing Net");
+        fisherman:getFreeRecipes():add("MakeFishingRod");
+        fisherman:getFreeRecipes():add("FixFishingRod");
+        fisherman:getFreeRecipes():add("GetWireBack");
+        fisherman:getFreeRecipes():add("MakeFishingNet");
+        fisherman:getFreeRecipes():add("MakeChum");
     end
 
     -- DOCTOR PROFESSION REBALANCE
@@ -911,32 +1119,32 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         burger:addXPBoost(Perks.Maintenance, 1);
 	    burger:addXPBoost(Perks.SmallBlade, 1);
         burger:addFreeTrait("Dextrous2");
-        burger:getFreeRecipes():add("Make Cake Batter");
-        burger:getFreeRecipes():add("Make Pie Dough");
-        burger:getFreeRecipes():add("Make Bread Dough");
-        burger:getFreeRecipes():add("Make Biscuits");
-        burger:getFreeRecipes():add("Make Chocolate Cookie Dough");
-        burger:getFreeRecipes():add("Make Chocolate Chip Cookie Dough");
-        burger:getFreeRecipes():add("Make Oatmeal Cookie Dough");
-        burger:getFreeRecipes():add("Make Shortbread Cookie Dough");
-        burger:getFreeRecipes():add("Make Sugar Cookie Dough");
-        burger:getFreeRecipes():add("Make Pizza");
+        burger:getFreeRecipes():add("MakeCakeBatter");
+        burger:getFreeRecipes():add("MakePieDough");
+        burger:getFreeRecipes():add("MakeBreadDough");
+        burger:getFreeRecipes():add("MakeBaguetteDough");
+        burger:getFreeRecipes():add("MakeBiscuits");
+        burger:getFreeRecipes():add("MakeChocolateCookieDough");
+        burger:getFreeRecipes():add("MakeChocolateChipCookieDough");
+        burger:getFreeRecipes():add("MakeOatmealCookieDough");
+        burger:getFreeRecipes():add("MakeShortbreadCookieDough");
+        burger:getFreeRecipes():add("MakeSugarCookieDough");
     else    
         local burger = ProfessionFactory.addProfession("burgerflipper", getText("UI_prof_BurgerFlipper"), "profession_burgerflipper", 0);
         burger:addXPBoost(Perks.Cooking, 2);
         burger:addXPBoost(Perks.Maintenance, 1);
 	    burger:addXPBoost(Perks.SmallBlade, 1);
         burger:addFreeTrait("Dextrous2");
-        burger:getFreeRecipes():add("Make Cake Batter");
-        burger:getFreeRecipes():add("Make Pie Dough");
-        burger:getFreeRecipes():add("Make Bread Dough");
-        burger:getFreeRecipes():add("Make Biscuits");
-        burger:getFreeRecipes():add("Make Chocolate Cookie Dough");
-        burger:getFreeRecipes():add("Make Chocolate Chip Cookie Dough");
-        burger:getFreeRecipes():add("Make Oatmeal Cookie Dough");
-        burger:getFreeRecipes():add("Make Shortbread Cookie Dough");
-        burger:getFreeRecipes():add("Make Sugar Cookie Dough");
-        burger:getFreeRecipes():add("Make Pizza");
+        burger:getFreeRecipes():add("MakeCakeBatter");
+        burger:getFreeRecipes():add("MakePieDough");
+        burger:getFreeRecipes():add("MakeBreadDough");
+        burger:getFreeRecipes():add("MakeBaguetteDough");
+        burger:getFreeRecipes():add("MakeBiscuits");
+        burger:getFreeRecipes():add("MakeChocolateCookieDough");
+        burger:getFreeRecipes():add("MakeChocolateChipCookieDough");
+        burger:getFreeRecipes():add("MakeOatmealCookieDough");
+        burger:getFreeRecipes():add("MakeShortbreadCookieDough");
+        burger:getFreeRecipes():add("MakeSugarCookieDough");
     end
 
     -- ELECTRICIAN PROFESSION REBALANCE
@@ -944,14 +1152,16 @@ DTBaseGameCharacterDetails.DoProfessions = function()
     electrician:addXPBoost(Perks.Electricity, 4);
     electrician:addFreeTrait("AmateurElectrician2");
     electrician:getFreeRecipes():add("Generator");
-    electrician:getFreeRecipes():add("Make Remote Controller V1");
-    electrician:getFreeRecipes():add("Make Remote Controller V2");
-    electrician:getFreeRecipes():add("Make Remote Controller V3");
-    electrician:getFreeRecipes():add("Make Remote Trigger");
-    electrician:getFreeRecipes():add("Make Timer");
-    electrician:getFreeRecipes():add("Craft Makeshift Radio");
-    electrician:getFreeRecipes():add("Craft Makeshift HAM Radio");
-    electrician:getFreeRecipes():add("Craft Makeshift Walkie Talkie");
+    electrician:getFreeRecipes():add("MakeRemoteControllerV1");
+    electrician:getFreeRecipes():add("MakeRemoteControllerV2");
+    electrician:getFreeRecipes():add("MakeRemoteControllerV3");
+    electrician:getFreeRecipes():add("MakeRemoteTrigger");
+    electrician:getFreeRecipes():add("MakeTimer");
+    electrician:getFreeRecipes():add("CraftMakeshiftRadio");
+    electrician:getFreeRecipes():add("CraftMakeshiftHAMRadio");
+    electrician:getFreeRecipes():add("CraftMakeshiftWalkieTalkie");
+    electrician:getFreeRecipes():add("MakeImprovisedFlashlight");
+    electrician:getFreeRecipes():add("MakeImprovisedLantern");
 
     -- ENGINEER PROFESSION REBALANCE
     if getActivatedMods():contains("WPA") and getActivatedMods():contains("AmmoMaker") then
@@ -961,11 +1171,22 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         engineer:addXPBoost(Perks.Mechanics, 1);
         engineer:addXPBoost(Perks.MetalWelding, 1);
         engineer:addFreeTrait("Burglar");
-        engineer:getFreeRecipes():add("Make Aerosol bomb");
-        engineer:getFreeRecipes():add("Make Flame bomb");
-        engineer:getFreeRecipes():add("Make Pipe bomb");
-        engineer:getFreeRecipes():add("Make Noise generator");
-        engineer:getFreeRecipes():add("Make Smoke Bomb");
+        engineer:addFreeTrait("AmateurElectrician2");
+        engineer:getFreeRecipes():add("MakeAerosolbomb");
+        engineer:getFreeRecipes():add("MakeFlamebomb");
+        engineer:getFreeRecipes():add("MakePipebomb");
+        engineer:getFreeRecipes():add("MakeNoisegenerator");
+        engineer:getFreeRecipes():add("MakeSmokeBomb");
+        engineer:getFreeRecipes():add("MakeFirecracker");
+        engineer:getFreeRecipes():add("MakeCraftedGasMaskFilter");
+        engineer:getFreeRecipes():add("MakeImprovisedGasMask");
+        engineer:getFreeRecipes():add("RechargeGasMaskFilter");
+        engineer:getFreeRecipes():add("RechargeRespiratorFilters");
+        engineer:getFreeRecipes():add("RechargeFilters");
+        engineer:getFreeRecipes():add("MakeImprovisedFlashlight");
+        engineer:getFreeRecipes():add("MakeImprovisedLantern");
+    -- all things considered they should know how to
+    engineer:getFreeRecipes():add("Generator");
     elseif getActivatedMods():contains("WPA") or getActivatedMods():contains("AmmoMaker") then
         local engineer = ProfessionFactory.addProfession("engineer", getText("UI_prof_Engineer"), "profession_engineer", -6);
         engineer:addXPBoost(Perks.Electricity, 1);
@@ -973,11 +1194,20 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         engineer:addXPBoost(Perks.Mechanics, 1);
         engineer:addXPBoost(Perks.MetalWelding, 1);
         engineer:addFreeTrait("Burglar");
-        engineer:getFreeRecipes():add("Make Aerosol bomb");
-        engineer:getFreeRecipes():add("Make Flame bomb");
-        engineer:getFreeRecipes():add("Make Pipe bomb");
-        engineer:getFreeRecipes():add("Make Noise generator");
-        engineer:getFreeRecipes():add("Make Smoke Bomb");
+        engineer:addFreeTrait("AmateurElectrician2");
+        engineer:getFreeRecipes():add("MakeAerosolbomb");
+        engineer:getFreeRecipes():add("MakeFlamebomb");
+        engineer:getFreeRecipes():add("MakePipebomb");
+        engineer:getFreeRecipes():add("MakeNoisegenerator");
+        engineer:getFreeRecipes():add("MakeSmokeBomb");
+        engineer:getFreeRecipes():add("MakeFirecracker");
+        engineer:getFreeRecipes():add("MakeCraftedGasMaskFilter");
+        engineer:getFreeRecipes():add("MakeImprovisedGasMask");
+        engineer:getFreeRecipes():add("RechargeGasMaskFilter");
+        engineer:getFreeRecipes():add("RechargeRespiratorFilters");
+        engineer:getFreeRecipes():add("RechargeFilters");
+        engineer:getFreeRecipes():add("MakeImprovisedFlashlight");
+        engineer:getFreeRecipes():add("MakeImprovisedLantern");
     else
         local engineer = ProfessionFactory.addProfession("engineer", getText("UI_prof_Engineer"), "profession_engineer", -4);
         engineer:addXPBoost(Perks.Electricity, 1);
@@ -985,11 +1215,20 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         engineer:addXPBoost(Perks.Mechanics, 1);
         engineer:addXPBoost(Perks.MetalWelding, 1);
         engineer:addFreeTrait("Burglar");
-        engineer:getFreeRecipes():add("Make Aerosol bomb");
-        engineer:getFreeRecipes():add("Make Flame bomb");
-        engineer:getFreeRecipes():add("Make Pipe bomb");
-        engineer:getFreeRecipes():add("Make Noise generator");
-        engineer:getFreeRecipes():add("Make Smoke Bomb");
+        engineer:addFreeTrait("AmateurElectrician2");
+        engineer:getFreeRecipes():add("MakeAerosolbomb");
+        engineer:getFreeRecipes():add("MakeFlamebomb");
+        engineer:getFreeRecipes():add("MakePipebomb");
+        engineer:getFreeRecipes():add("MakeNoisegenerator");
+        engineer:getFreeRecipes():add("MakeSmokeBomb");
+        engineer:getFreeRecipes():add("MakeFirecracker");
+        engineer:getFreeRecipes():add("MakeCraftedGasMaskFilter");
+        engineer:getFreeRecipes():add("MakeImprovisedGasMask");
+        engineer:getFreeRecipes():add("RechargeGasMaskFilter");
+        engineer:getFreeRecipes():add("RechargeRespiratorFilters");
+        engineer:getFreeRecipes():add("RechargeFilters");
+        engineer:getFreeRecipes():add("MakeImprovisedFlashlight");
+        engineer:getFreeRecipes():add("MakeImprovisedLantern");
     end
 
     -- METALWORKER PROFESSION REBALANCE
@@ -1002,6 +1241,11 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         metalworker:getFreeRecipes():add("Make Metal Sheet");
         metalworker:getFreeRecipes():add("Make Small Metal Sheet");
         metalworker:getFreeRecipes():add("Make Metal Roof");
+        metalworker:getFreeRecipes():add("MakeScrapMetalHelmet");
+        metalworker:getFreeRecipes():add("MakeScrapMetalShoulderArmor");
+        metalworker:getFreeRecipes():add("MakeScrapMetalThighArmor");
+        metalworker:getFreeRecipes():add("MakeScrapMetalBodyArmor");
+        metalworker:getFreeRecipes():add("SpikeArmorWelding");
     else
         local metalworker = ProfessionFactory.addProfession("metalworker", getText("UI_prof_MetalWorker"), "profession_metalworker", 2);
         metalworker:addXPBoost(Perks.MetalWelding, 4);
@@ -1011,7 +1255,20 @@ DTBaseGameCharacterDetails.DoProfessions = function()
         metalworker:getFreeRecipes():add("Make Metal Sheet");
         metalworker:getFreeRecipes():add("Make Small Metal Sheet");
         metalworker:getFreeRecipes():add("Make Metal Roof");
+        metalworker:getFreeRecipes():add("MakeScrapMetalHelmet");
+        metalworker:getFreeRecipes():add("MakeScrapMetalShoulderArmor");
+        metalworker:getFreeRecipes():add("MakeScrapMetalThighArmor");
+        metalworker:getFreeRecipes():add("MakeScrapMetalBodyArmor");
+        metalworker:getFreeRecipes():add("SpikeArmorWelding");
     end
+
+    local smither = ProfessionFactory.addProfession("smither", getText("UI_prof_Smither"), "profession_smither", -6);
+    smither:addXPBoost(Perks.Blacksmith, 4);
+	smither:addXPBoost(Perks.Maintenance, 1)
+    --smither:addXPBoost(Perks.Blacksmith, 3);
+    --smither:addXPBoost(Perks.Melting, 2);
+    smither:addFreeTrait("Blacksmith2");
+    doMetalWorkerRecipes(smither);
 
     -- MECHANICS PROFESSION REBALANCE
     local mechanics = ProfessionFactory.addProfession("mechanics", getText("UI_prof_Mechanics"), "profession_mechanic", -4);
