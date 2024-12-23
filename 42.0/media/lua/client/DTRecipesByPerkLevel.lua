@@ -1,4 +1,4 @@
--- Gain trait "Herbalist" when the "Herbalist" recipe is read.
+--[[ -- Gain trait "Herbalist" when the "Herbalist" recipe is read.
 function traitsByRecipes(player)
     --print("DT Logger: running traitsByRecipes function");
     local playerRecipes = player:getKnownRecipes();
@@ -273,4 +273,4 @@ function trappingRecipes(player, perkLevel, playerRecipes)
             playerRecipes:add("Make Cage Trap");
         end
     end
-end
+end ]]
