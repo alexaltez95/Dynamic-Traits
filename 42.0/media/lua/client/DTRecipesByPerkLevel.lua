@@ -1,18 +1,18 @@
---[[ -- Gain trait "Herbalist" when the "Herbalist" recipe is read.
+-- Gain trait "Herbalist" when the "Herbalist" recipe is read.
 function traitsByRecipes(player)
     --print("DT Logger: running traitsByRecipes function");
     local playerRecipes = player:getKnownRecipes();
-    if playerRecipes:contains("Herbalist") and not player:HasTrait("Herbalist") and not player:HasTrait("Herbalist2") then
+    --[[ if playerRecipes:contains("Herbalist") and not player:HasTrait("Herbalist") and not player:HasTrait("Herbalist2") then
         player:getTraits():add("Herbalist");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Herbalist"), true, HaloTextHelper.getColorGreen());
-    end
+    end ]]
     if playerRecipes:contains("Generator") and not player:HasTrait("AmateurElectrician") and not player:HasTrait("AmateurElectrician2") then
         player:getTraits():add("AmateurElectrician");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AmateurElectrician"), true, HaloTextHelper.getColorGreen());
     end
 end
 
-function recipesByPerksLevel(player, perk, perkLevel)
+--[[ function recipesByPerksLevel(player, perk, perkLevel)
     --print("DT Logger: running recipesByPerksLevel function");
     local playerRecipes = player:getKnownRecipes();
     if perk == Perks.Woodwork then

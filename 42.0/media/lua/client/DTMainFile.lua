@@ -23,7 +23,7 @@ function DTEveryOneMinuteMain()
 
         traitsGainsByBodyConditions(player);
         traitsByMoods(player);
-        --traitsByRecipes(player);
+        traitsByRecipes(player);
 
         if not player:HasTrait("Dextrous") or not player:HasTrait("Organized") then
             traitsByMovingObjects(player);
