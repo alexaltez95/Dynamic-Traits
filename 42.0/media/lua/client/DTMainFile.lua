@@ -36,7 +36,7 @@ function DTEveryOneMinuteMain()
 
         catsEyes(player);
         outdoorsmanTrait(player);
-        alcoholicTrait(player);
+        DTalcoholicTrait(player);
         --[[ if getActivatedMods():contains("LeGourmetRevolution") then
             addictedToCaffeineTrait(player);
         end ]]
@@ -83,9 +83,9 @@ function DTEveryTenMinutesMain()
         expandedHasAColdMoodle(player);
         expandedSickMoodle(player);
 
-        DTOverdose.overdoseMoodleLv2(player);
-        DTOverdose.overdoseMoodleLv3(player);
-        DTOverdose.overdoseMoodleLv4(player);
+        DToverdoseMoodleLv2(player);
+        DToverdoseMoodleLv3(player);
+        DToverdoseMoodleLv4(player);
 
         if player:HasTrait("Smoker") then
             smokerCough(player);
@@ -129,7 +129,7 @@ function DTEveryHoursMain()
         if player:getModData().DTisMelancholic == true then
             melancholicTrait(player);
         end
-        DTOverdose.overdoseDecrease(player);
+        DToverdoseDecrease(player);
     end
 end
 Events.EveryHours.Add(DTEveryHoursMain);
