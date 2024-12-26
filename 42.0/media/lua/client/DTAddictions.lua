@@ -39,8 +39,8 @@ function smokerCough(player)
 end
 
 -- ALCOHOLIC TRAIT
-function alcoholicTrait(player)
-    --print("DT Logger: running alcoholicTrait function");
+function DTalcoholicTrait(player)
+    print("DT Logger: running alcoholicTrait function");
     if player:getMoodles():getMoodleLevel(MoodleType.Drunk) == 0 then
         player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait + 1;
         player:getModData().DTtimeSinceLastDrink = player:getModData().DTtimeSinceLastDrink + 1;
@@ -96,8 +96,8 @@ function alcoholicTrait(player)
         player:getTraits():add("Alcoholic");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Alcoholic"), true, HaloTextHelper.getColorRed());
     end
-    --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait);
-    --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink);
+    print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait);
+    print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink);
 end
 
 -- ADDICTED TO CAFFEINE TRAIT
