@@ -1,62 +1,61 @@
--- Change to fatigue decrease by Vitamins due to new Overdose mechanic
-local vitamins = ScriptManager.instance:getItem("Base.PillsVitamins");
-if vitamins then
-	vitamins:DoParam("FatigueChange = -7");
-end
--- Adds OnEat to Alcoholic drinks
-if not getActivatedMods():contains("LeGourmetRevolution") then
-	local wine = ScriptManager.instance:getItem("Base.Wine");
-	if wine then
-		wine:DoParam("OnEat = OnEat_Alcohol");
+-- Function to set OnEat parameter
+local function setParameter(itemName, parameter, value)
+	local item = ScriptManager.instance:getItem(itemName)
+	if item then
+		item:DoParam(parameter .. " = " .. value)
 	end
-	local wine2 = ScriptManager.instance:getItem("Base.Wine2");
-	if wine2 then
-		wine2:DoParam("OnEat = OnEat_Alcohol");
-	end
-end
-local whiskey = ScriptManager.instance:getItem("Base.WhiskeyFull");
-if whiskey then
-	whiskey:DoParam("OnEat = OnEat_Alcohol");
-end
-local beerBottle = ScriptManager.instance:getItem("Base.BeerBottle");
-if beerBottle then
-	beerBottle:DoParam("OnEat = OnEat_Alcohol");
-end
-local beerCan = ScriptManager.instance:getItem("Base.BeerCan");
-if beerCan then
-	beerCan:DoParam("OnEat = OnEat_Alcohol");
 end
 
--- Add OnEat to preparations that can contain Mushrooms
--- MUSHROOMS (NO RECIPES)
-local mushroom1 = ScriptManager.instance:getItem("Base.MushroomGeneric1");
-if mushroom1 then
-	mushroom1:DoParam("OnEat = OnEat_Mushroom");
-end
-local mushroom2 = ScriptManager.instance:getItem("Base.MushroomGeneric2");
-if mushroom2 then
-	mushroom2:DoParam("OnEat = OnEat_Mushroom");
-end
-local mushroom3 = ScriptManager.instance:getItem("Base.MushroomGeneric3");
-if mushroom3 then
-	mushroom3:DoParam("OnEat = OnEat_Mushroom");
-end
-local mushroom4 = ScriptManager.instance:getItem("Base.MushroomGeneric4");
-if mushroom4 then
-	mushroom4:DoParam("OnEat = OnEat_Mushroom");
-end
-local mushroom5 = ScriptManager.instance:getItem("Base.MushroomGeneric5");
-if mushroom5 then
-	mushroom5:DoParam("OnEat = OnEat_Mushroom");
-end
-local mushroom6 = ScriptManager.instance:getItem("Base.MushroomGeneric6");
-if mushroom6 then
-	mushroom6:DoParam("OnEat = OnEat_Mushroom");
-end
-local mushroom7 = ScriptManager.instance:getItem("Base.MushroomGeneric7");
-if mushroom7 then
-	mushroom7:DoParam("OnEat = OnEat_Mushroom");
-end
+-- Change to fatigue decrease by Vitamins due to new Overdose mechanic
+setParameter("Base.PillsVitamins", "FatigueChange", "-7")
+
+--[[ -- Adds OnEat function to handle effects when Alcoholic drinks are consumed
+setParameter("Base.BeerBottle", "OnEat", "OnEat_Alcohol");
+setParameter("Base.BeerCan", "OnEat", "OnEat_Alcohol");
+setParameter("Base.BeerImported", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Brandy", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Champagne", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Cider", "OnEat", "OnEat_Alcohol");
+setParameter("Base.CoffeeLiquer", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Curacao", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Gin", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Grenadine", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Port", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Rum", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Scotch", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Sherry", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Tequila", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Vermouth", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Vodka", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Whiskey", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Wine", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Wine2", "OnEat", "OnEat_Alcohol");
+setParameter("Base.WineOpen", "OnEat", "OnEat_Alcohol");
+setParameter("Base.Wine2Open", "OnEat", "OnEat_Alcohol");
+setParameter("Base.WineAged", "OnEat", "OnEat_Alcohol");
+setParameter("Base.WineScrewtop", "OnEat", "OnEat_Alcohol"); ]]
+
+-- Adds OnEat function to handle effects when Mushrooms are consumed
+setParameter("Base.MushroomGeneric1", "OnEat", "OnEat_Mushroom");
+setParameter("Base.MushroomGeneric2", "OnEat", "OnEat_Mushroom");
+setParameter("Base.MushroomGeneric3", "OnEat", "OnEat_Mushroom");
+setParameter("Base.MushroomGeneric4", "OnEat", "OnEat_Mushroom");
+setParameter("Base.MushroomGeneric5", "OnEat", "OnEat_Mushroom");
+setParameter("Base.MushroomGeneric6", "OnEat", "OnEat_Mushroom");
+setParameter("Base.MushroomGeneric7", "OnEat", "OnEat_Mushroom");
+
+-- Adds OnEat function to handle effects when Berries are consumed
+setParameter("Base.BerryGeneric1", "OnEat", "OnEat_Berry");
+setParameter("Base.BerryGeneric2", "OnEat", "OnEat_Berry");
+setParameter("Base.BerryGeneric3", "OnEat", "OnEat_Berry");
+setParameter("Base.BerryGeneric4", "OnEat", "OnEat_Berry");
+setParameter("Base.BerryGeneric5", "OnEat", "OnEat_Berry");
+setParameter("Base.BerryBlack", "OnEat", "OnEat_Berry");
+setParameter("Base.BerryBlue", "OnEat", "OnEat_Berry");
+setParameter("Base.BerryPoisonIvy", "OnEat", "OnEat_Berry");
+setParameter("Base.BeautyBerry", "OnEat", "OnEat_Berry");
+setParameter("Base.HollyBerry", "OnEat", "OnEat_Berry");
+setParameter("Base.WinterBerry", "OnEat", "OnEat_Berry");
 
 -- SALADS
 local salad = ScriptManager.instance:getItem("farming.Salad");
@@ -136,52 +135,7 @@ if pie then
 	pie:DoParam("OnEat = OnEat_PieWholeRaw");
 end
 
--- Add OnEat to preparations that can contain Berries
--- BERRIES (NO RECIPES)
-local berry1 = ScriptManager.instance:getItem("Base.BerryGeneric1");
-if berry1 then
-	berry1:DoParam("OnEat = OnEat_Berry");
-end
-local berry2 = ScriptManager.instance:getItem("Base.BerryGeneric2");
-if berry2 then
-	berry2:DoParam("OnEat = OnEat_Berry");
-end
-local berry3 = ScriptManager.instance:getItem("Base.BerryGeneric3");
-if berry3 then
-	berry3:DoParam("OnEat = OnEat_Berry");
-end
-local berry4 = ScriptManager.instance:getItem("Base.BerryGeneric4");
-if berry4 then
-	berry4:DoParam("OnEat = OnEat_Berry");
-end
-local berry5 = ScriptManager.instance:getItem("Base.BerryGeneric5");
-if berry5 then
-	berry5:DoParam("OnEat = OnEat_Berry");
-end
-local berryBlack = ScriptManager.instance:getItem("Base.BerryBlack");
-if berryBlack then
-	berryBlack:DoParam("OnEat = OnEat_Berry");
-end
-local berryBlue = ScriptManager.instance:getItem("Base.BerryBlue");
-if berryBlue then
-	berryBlue:DoParam("OnEat = OnEat_Berry");
-end
-local berryPoisonIvy = ScriptManager.instance:getItem("Base.BerryPoisonIvy");
-if berryPoisonIvy then
-	berryPoisonIvy:DoParam("OnEat = OnEat_Berry");
-end
-local berryBeauty = ScriptManager.instance:getItem("Base.BeautyBerry");
-if berryBeauty then
-	berryBeauty:DoParam("OnEat = OnEat_Berry");
-end
-local berryHoly = ScriptManager.instance:getItem("Base.HollyBerry");
-if berryHoly then
-	berryHoly:DoParam("OnEat = OnEat_Berry");
-end
-local berryWinter = ScriptManager.instance:getItem("Base.WinterBerry");
-if berryWinter then
-	berryWinter:DoParam("OnEat = OnEat_Berry");
-end
+
 
 -- SALAD
 local fruitSalad = ScriptManager.instance:getItem("Base.FruitSalad");
