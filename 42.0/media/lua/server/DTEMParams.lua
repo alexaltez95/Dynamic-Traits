@@ -1,5 +1,5 @@
 -- Function to set OnEat parameter
-local function setParameter(itemName, parameter, value)
+local function DTEMsetItemParameter(itemName, parameter, value)
 	local item = ScriptManager.instance:getItem(itemName)
 	if item then
 		item:DoParam(parameter .. " = " .. value)
@@ -7,55 +7,55 @@ local function setParameter(itemName, parameter, value)
 end
 
 -- Change to fatigue decrease by Vitamins due to new Overdose mechanic
-setParameter("Base.PillsVitamins", "FatigueChange", "-7")
+DTEMsetItemParameter("Base.PillsVitamins", "FatigueChange", "-7")
 
 --[[ -- Adds OnEat function to handle effects when Alcoholic drinks are consumed
-setParameter("Base.BeerBottle", "OnEat", "OnEat_Alcohol");
-setParameter("Base.BeerCan", "OnEat", "OnEat_Alcohol");
-setParameter("Base.BeerImported", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Brandy", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Champagne", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Cider", "OnEat", "OnEat_Alcohol");
-setParameter("Base.CoffeeLiquer", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Curacao", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Gin", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Grenadine", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Port", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Rum", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Scotch", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Sherry", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Tequila", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Vermouth", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Vodka", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Whiskey", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Wine", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Wine2", "OnEat", "OnEat_Alcohol");
-setParameter("Base.WineOpen", "OnEat", "OnEat_Alcohol");
-setParameter("Base.Wine2Open", "OnEat", "OnEat_Alcohol");
-setParameter("Base.WineAged", "OnEat", "OnEat_Alcohol");
-setParameter("Base.WineScrewtop", "OnEat", "OnEat_Alcohol"); ]]
+DTEMsetItemParameter("Base.BeerBottle", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.BeerCan", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.BeerImported", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Brandy", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Champagne", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Cider", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.CoffeeLiquer", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Curacao", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Gin", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Grenadine", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Port", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Rum", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Scotch", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Sherry", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Tequila", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Vermouth", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Vodka", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Whiskey", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Wine", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Wine2", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.WineOpen", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.Wine2Open", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.WineAged", "OnEat", "OnEat_Alcohol");
+DTEMsetItemParameter("Base.WineScrewtop", "OnEat", "OnEat_Alcohol"); ]]
 
 -- Adds OnEat function to handle effects when Mushrooms are consumed
-setParameter("Base.MushroomGeneric1", "OnEat", "OnEat_Mushroom");
-setParameter("Base.MushroomGeneric2", "OnEat", "OnEat_Mushroom");
-setParameter("Base.MushroomGeneric3", "OnEat", "OnEat_Mushroom");
-setParameter("Base.MushroomGeneric4", "OnEat", "OnEat_Mushroom");
-setParameter("Base.MushroomGeneric5", "OnEat", "OnEat_Mushroom");
-setParameter("Base.MushroomGeneric6", "OnEat", "OnEat_Mushroom");
-setParameter("Base.MushroomGeneric7", "OnEat", "OnEat_Mushroom");
+DTEMsetItemParameter("Base.MushroomGeneric1", "OnEat", "OnEat_Mushroom");
+DTEMsetItemParameter("Base.MushroomGeneric2", "OnEat", "OnEat_Mushroom");
+DTEMsetItemParameter("Base.MushroomGeneric3", "OnEat", "OnEat_Mushroom");
+DTEMsetItemParameter("Base.MushroomGeneric4", "OnEat", "OnEat_Mushroom");
+DTEMsetItemParameter("Base.MushroomGeneric5", "OnEat", "OnEat_Mushroom");
+DTEMsetItemParameter("Base.MushroomGeneric6", "OnEat", "OnEat_Mushroom");
+DTEMsetItemParameter("Base.MushroomGeneric7", "OnEat", "OnEat_Mushroom");
 
 -- Adds OnEat function to handle effects when Berries are consumed
-setParameter("Base.BerryGeneric1", "OnEat", "OnEat_Berry");
-setParameter("Base.BerryGeneric2", "OnEat", "OnEat_Berry");
-setParameter("Base.BerryGeneric3", "OnEat", "OnEat_Berry");
-setParameter("Base.BerryGeneric4", "OnEat", "OnEat_Berry");
-setParameter("Base.BerryGeneric5", "OnEat", "OnEat_Berry");
-setParameter("Base.BerryBlack", "OnEat", "OnEat_Berry");
-setParameter("Base.BerryBlue", "OnEat", "OnEat_Berry");
-setParameter("Base.BerryPoisonIvy", "OnEat", "OnEat_Berry");
-setParameter("Base.BeautyBerry", "OnEat", "OnEat_Berry");
-setParameter("Base.HollyBerry", "OnEat", "OnEat_Berry");
-setParameter("Base.WinterBerry", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryGeneric1", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryGeneric2", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryGeneric3", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryGeneric4", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryGeneric5", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryBlack", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryBlue", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BerryPoisonIvy", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.BeautyBerry", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.HollyBerry", "OnEat", "OnEat_Berry");
+DTEMsetItemParameter("Base.WinterBerry", "OnEat", "OnEat_Berry");
 
 -- SALADS
 local salad = ScriptManager.instance:getItem("farming.Salad");

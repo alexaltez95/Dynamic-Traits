@@ -22,14 +22,14 @@ function ISDrinkFluidAction:perform()
         DTEMoverdoseIncrease(player, overdoseIncrease)
 
         -- ALCOHOLIC TRAIT
-        --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait)
-        --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink)
+        --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTEMalcoholicTrait)
+        --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTEMtimeSinceLastDrink)
         local alcoholicIncrease = (fluidHungerChange * 10) + (fluidThirstChange * 10) + (fluidAlcohol * 10)
         --print("Alcoholic increase: " .. alcoholicIncrease)
-        player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - alcoholicIncrease
-        player:getModData().DTtimeSinceLastDrink = 0;
-        --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait);
-        --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink);
+        player:getModData().DTEMalcoholicTrait = player:getModData().DTEMalcoholicTrait - alcoholicIncrease
+        player:getModData().DTEMtimeSinceLastDrink = 0;
+        --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTEMalcoholicTrait);
+        --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTEMtimeSinceLastDrink);
     end
     
 

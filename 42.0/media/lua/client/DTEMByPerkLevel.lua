@@ -2,59 +2,59 @@
 function DTEMtraitsGainsByLevel(player, perk, perkLevel)
     --print("DT Logger: running traitsGainsByLevel function");
     -- CALL TO INITIALIZATIONS METHOD TO PREVENT LUA ERRORS WHEN A CHARACTER IS CREATED AND HAS PERK LEVELS (THE LEVEL PERK EVENT IS CALLED WHEN THE ASSIGNING THE STARTING PERK LEVELS)
-    if player:getModData().DTSlowFastLearner == nil or player:getModData().DTKeenHardOfHearing == nil then
-        DTBaseGameCharacterDetails.DoExistingCharacterInitializations(player);
+    if player:getModData().DTEMslowFastLearnerTraits == nil or player:getModData().DTEMkeenHearingHardOfHearingTraits == nil then
+        DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations(player);
     end
     
     if perk == Perks.Sprinting then
 
     elseif perk == Perks.Sneak then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.Lightfoot then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.Nimble then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.Aiming then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.Reloading then
 
     elseif perk == Perks.Maintenance then
 
     elseif perk == Perks.Axe then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.Blunt then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.SmallBlunt then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.LongBlade then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.SmallBlade then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.Spear then 
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
     elseif perk == Perks.Woodwork then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Cooking then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Farming then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Doctor then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Electricity then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.MetalWelding then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Mechanics then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Tailoring then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Fishing then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.Trapping then
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     elseif perk == Perks.PlantScavenging then
-        player:getModData().DTKeenHardOfHearing = player:getModData().DTKeenHardOfHearing + 1;
-        player:getModData().DTSlowFastLearner = player:getModData().DTSlowFastLearner + 1;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = player:getModData().DTEMkeenHearingHardOfHearingTraits + 1;
+        player:getModData().DTEMslowFastLearnerTraits = player:getModData().DTEMslowFastLearnerTraits + 1;
     end
 
     if player:getDescriptor():getProfession() == "unemployed" then
@@ -1799,20 +1799,20 @@ function DTEMtraitsGainsByLevel(player, perk, perkLevel)
     end
 
     -- CHECKS IF THE PLAYER HAS THE NECESSARY TO REMOVE SLOW LEARNER OR OBTAIN FAST LEARNER
-    if player:getModData().DTSlowFastLearner >= 30 and player:HasTrait("SlowLearner") then
+    if player:getModData().DTEMslowFastLearnerTraits >= 30 and player:HasTrait("SlowLearner") then
         player:getTraits():remove("SlowLearner");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_SlowLearner"), false, HaloTextHelper.getColorGreen());
     end
-    if player:getModData().DTSlowFastLearner >= 50 and not player:HasTrait("FastLearner") then
+    if player:getModData().DTEMslowFastLearnerTraits >= 50 and not player:HasTrait("FastLearner") then
         player:getTraits():add("FastLearner");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_FastLearner"), true, HaloTextHelper.getColorGreen());
     end
     -- CHECKS IF THE PLAYER HAS THE NECESSARY TO REMOVE HARD OF HEARING OR OBTAIN KEEN HEARING
-    if player:getModData().DTKeenHardOfHearing >= 30 and player:HasTrait("HardOfHearing") then
+    if player:getModData().DTEMkeenHearingHardOfHearingTraits >= 30 and player:HasTrait("HardOfHearing") then
         player:getTraits():remove("HardOfHearing");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_hardhear"), false, HaloTextHelper.getColorGreen());
     end
-    if player:getModData().DTKeenHardOfHearing >= 50 and not player:HasTrait("KeenHearing") and not player:HasTrait("Deaf") then
+    if player:getModData().DTEMkeenHearingHardOfHearingTraits >= 50 and not player:HasTrait("KeenHearing") and not player:HasTrait("Deaf") then
         player:getTraits():add("KeenHearing");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_keenhearing"), true, HaloTextHelper.getColorGreen());
     end
@@ -1821,7 +1821,7 @@ end
 function DTEMaddJoggerTrait(player, sprintingExpectedLevel)
     if not player:HasTrait("Jogger") and player:getPerkLevel(Perks.Sprinting) >= sprintingExpectedLevel then
         player:getTraits():add("Jogger");
-        DTapplyXPBoost(player, Perks.Sprinting, 1);
+        DTEMapplyXPBoost(player, Perks.Sprinting, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Jogger"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1831,10 +1831,10 @@ function DTEMaddHunterTrait(player, sneakExpectedLevel, aimingExpectedLevel, tra
     player:getPerkLevel(Perks.Aiming) >= aimingExpectedLevel and player:getPerkLevel(Perks.Trapping) >= trappingExpectedLevel and 
     player:getPerkLevel(Perks.SmallBlade) >= smallBladeExpectedLevel then
         player:getTraits():add("Hunter");
-        DTapplyXPBoost(player, Perks.Sneak, 1);
-        DTapplyXPBoost(player, Perks.Aiming, 1);
-        DTapplyXPBoost(player, Perks.Trapping, 1);
-        DTapplyXPBoost(player, Perks.SmallBlade, 1);
+        DTEMapplyXPBoost(player, Perks.Sneak, 1);
+        DTEMapplyXPBoost(player, Perks.Aiming, 1);
+        DTEMapplyXPBoost(player, Perks.Trapping, 1);
+        DTEMapplyXPBoost(player, Perks.SmallBlade, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Hunter"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1849,7 +1849,7 @@ end
 function DTEMaddSneakyTrait(player, sneakExpectedLevel)
     if not player:HasTrait("Sneaky") and player:getPerkLevel(Perks.Sneak) >= sneakExpectedLevel then
         player:getTraits():add("Sneaky");
-        DTapplyXPBoost(player, Perks.Sneak, 1);
+        DTEMapplyXPBoost(player, Perks.Sneak, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_sneaky"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1871,7 +1871,7 @@ end
 function DTEMaddLightfootedTrait(player, lightfootExpectedLevel)
     if not player:HasTrait("Lightfooted") and player:getPerkLevel(Perks.Lightfoot) >= lightfootExpectedLevel then
         player:getTraits():add("Lightfooted");
-        DTapplyXPBoost(player, Perks.Lightfoot, 1);
+        DTEMapplyXPBoost(player, Perks.Lightfoot, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_lightfooted"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1879,8 +1879,8 @@ end
 function DTEMaddGymnastTrait(player, lightfootExpectedLevel, nimbleExpectedLevel)
     if not player:HasTrait("Gymnast") and player:getPerkLevel(Perks.Lightfoot) >= lightfootExpectedLevel and player:getPerkLevel(Perks.Nimble) >= nimbleExpectedLevel then
         player:getTraits():add("Gymnast");
-        DTapplyXPBoost(player, Perks.Lightfoot, 1);
-        DTapplyXPBoost(player, Perks.Nimble, 1);
+        DTEMapplyXPBoost(player, Perks.Lightfoot, 1);
+        DTEMapplyXPBoost(player, Perks.Nimble, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Gymnast"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1903,7 +1903,7 @@ end
 function DTEMaddNimbleTrait(player, nimbleExpectedLevel)
     if not player:HasTrait("Nimble") and player:getPerkLevel(Perks.Nimble) >= nimbleExpectedLevel then
         player:getTraits():add("Nimble");
-        DTapplyXPBoost(player, Perks.Nimble, 1);
+        DTEMapplyXPBoost(player, Perks.Nimble, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_nimble"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1920,8 +1920,8 @@ function DTEMaddGunFanTrait(player, aimingExpectedLevel, reloadingExpectedLevel)
     if not player:HasTrait("Gunfan") and player:getPerkLevel(Perks.Aiming) >= aimingExpectedLevel and 
     player:getPerkLevel(Perks.Reloading) >= reloadingExpectedLevel then
         player:getTraits():add("Gunfan");
-        DTapplyXPBoost(player, Perks.Aiming, 1);
-		DTapplyXPBoost(player, Perks.Reloading, 1);
+        DTEMapplyXPBoost(player, Perks.Aiming, 1);
+		DTEMapplyXPBoost(player, Perks.Reloading, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_gunfan"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1929,7 +1929,7 @@ end
 function DTEMaddDurabileTrait(player, maintenanceExpectedLevel)
     if not player:HasTrait("Durabile") and player:getPerkLevel(Perks.Maintenance) >= maintenanceExpectedLevel then
         player:getTraits():add("Durabile");
-        DTapplyXPBoost(player, Perks.Maintenance, 1);
+        DTEMapplyXPBoost(player, Perks.Maintenance, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_durabile"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1937,7 +1937,7 @@ end
 function DTEMaddCutterTrait(player, axeExpectedLevel)
     if not player:HasTrait("Cutter") and player:getPerkLevel(Perks.Axe) >= axeExpectedLevel then
         player:getTraits():add("Cutter");
-        DTapplyXPBoost(player, Perks.Axe, 1);
+        DTEMapplyXPBoost(player, Perks.Axe, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_cutter"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1946,8 +1946,8 @@ function DTEMaddBrawlerTrait(player, axeExpectedLevel, longBluntExpectedLevel)
     if not player:HasTrait("Brawler") and player:getPerkLevel(Perks.Axe) >= axeExpectedLevel and 
     player:getPerkLevel(Perks.Blunt) >= longBluntExpectedLevel then
         player:getTraits():add("Brawler");
-        DTapplyXPBoost(player, Perks.Axe, 1);
-        DTapplyXPBoost(player, Perks.Blunt, 1);
+        DTEMapplyXPBoost(player, Perks.Axe, 1);
+        DTEMapplyXPBoost(player, Perks.Blunt, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_BarFighter"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1962,7 +1962,7 @@ end
 function DTEMaddBaseballPlayerTrait(player, longBluntExpectedLevel)
     if not player:HasTrait("BaseballPlayer") and player:getPerkLevel(Perks.Blunt) >= longBluntExpectedLevel then
         player:getTraits():add("BaseballPlayer");
-        DTapplyXPBoost(player, Perks.Blunt, 1);
+        DTEMapplyXPBoost(player, Perks.Blunt, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_PlaysBaseball"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1970,7 +1970,7 @@ end
 function DTEMaddCrusherTrait(player, shortBluntExpectedLevel)
     if not player:HasTrait("Shortbluntfan") and player:getPerkLevel(Perks.SmallBlunt) >= shortBluntExpectedLevel then
         player:getTraits():add("Shortbluntfan");
-        DTapplyXPBoost(player, Perks.SmallBlunt, 1);
+        DTEMapplyXPBoost(player, Perks.SmallBlunt, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_shortbluntfan"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1978,7 +1978,7 @@ end
 function DTEMaddSwordsmanTrait(player, longBladeExpectedLevel)
     if not player:HasTrait("Swordsman") and player:getPerkLevel(Perks.LongBlade) >= longBladeExpectedLevel then
         player:getTraits():add("Swordsman");
-        DTapplyXPBoost(player, Perks.LongBlade, 1);
+        DTEMapplyXPBoost(player, Perks.LongBlade, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_swordsman"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1986,7 +1986,7 @@ end
 function DTEMaddPiercerTrait(player, smallBladeExpectedLevel)
     if not player:HasTrait("Shortbladefan") and player:getPerkLevel(Perks.SmallBlade) >= smallBladeExpectedLevel then
         player:getTraits():add("Shortbladefan");
-        DTapplyXPBoost(player, Perks.SmallBlade, 1);
+        DTEMapplyXPBoost(player, Perks.SmallBlade, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_shortbladefan"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -1994,7 +1994,7 @@ end
 function DTEMaddSpearmanTrait(player, spearExpectedLevel)
     if not player:HasTrait("Spearman") and player:getPerkLevel(Perks.Spear) >= spearExpectedLevel then
         player:getTraits():add("Spearman");
-        DTapplyXPBoost(player, Perks.Spear, 1);
+        DTEMapplyXPBoost(player, Perks.Spear, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_spearman"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2002,7 +2002,7 @@ end
 function DTEMaddCarpentryTrait(player, carpentryExpectedLevel)
     if not player:HasTrait("AMCarpenter") and player:getPerkLevel(Perks.Woodwork) >= carpentryExpectedLevel then
         player:getTraits():add("AMCarpenter");
-        DTapplyXPBoost(player, Perks.Woodwork, 1);
+        DTEMapplyXPBoost(player, Perks.Woodwork, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_amcarpenter"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2011,8 +2011,8 @@ function DTEMaddHandyTrait(player, carpentryExpectedLevel)
     if not player:HasTrait("Handy") and not player:HasTrait("Handy2") and 
     player:getPerkLevel(Perks.Woodwork) >= carpentryExpectedLevel then
         player:getTraits():add("Handy");
-        DTapplyXPBoost(player, Perks.Woodwork, 1);
-        DTapplyXPBoost(player, Perks.Maintenance, 1);
+        DTEMapplyXPBoost(player, Perks.Woodwork, 1);
+        DTEMapplyXPBoost(player, Perks.Maintenance, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_handy"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2020,7 +2020,7 @@ end
 function DTEMaddScullionTrait(player, cookingExpectedLevel)
     if not player:HasTrait("AMCook") and player:getPerkLevel(Perks.Cooking) >= cookingExpectedLevel then
         player:getTraits():add("AMCook");
-        DTapplyXPBoost(player, Perks.Cooking, 1);
+        DTEMapplyXPBoost(player, Perks.Cooking, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_amcook"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2028,7 +2028,7 @@ end
 function DTEMaddCookTrait(player, cookingExpectedLevel)
     if not player:HasTrait("Cook") and player:getPerkLevel(Perks.Cooking) >= cookingExpectedLevel then
         player:getTraits():add("Cook");
-        DTapplyXPBoost(player, Perks.Cooking, 1);
+        DTEMapplyXPBoost(player, Perks.Cooking, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Cook"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2044,7 +2044,7 @@ end
 function DTEMaddGardenerTrait(player, farmingExpectedLevel)
     if not player:HasTrait("Gardener") and player:getPerkLevel(Perks.Farming) >= farmingExpectedLevel then
         player:getTraits():add("Gardener");
-        DTapplyXPBoost(player, Perks.Farming, 1);
+        DTEMapplyXPBoost(player, Perks.Farming, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Gardener"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2052,7 +2052,7 @@ end
 function DTEMaddFirstAidTrait(player, firstAidExpectedLevel)
     if not player:HasTrait("FirstAid") and player:getPerkLevel(Perks.Doctor) >= firstAidExpectedLevel then
         player:getTraits():add("FirstAid");
-        DTapplyXPBoost(player, Perks.Doctor, 1);
+        DTEMapplyXPBoost(player, Perks.Doctor, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_FirstAid"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2072,7 +2072,7 @@ end
 function DTEMaddElectricalTechnicianTrait(player, electricityExpectedLevel)
     if not player:HasTrait("AMElectrician") and player:getPerkLevel(Perks.Electricity) >= electricityExpectedLevel then
         player:getTraits():add("AMElectrician");
-        DTapplyXPBoost(player, Perks.Electricity, 1);
+        DTEMapplyXPBoost(player, Perks.Electricity, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_amelectrician"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2080,7 +2080,7 @@ end
 function DTEMaddMetalwelderTrait(player, metalweldingExpectedLevel)
     if not player:HasTrait("AMMetalworker") and player:getPerkLevel(Perks.MetalWelding) >= metalweldingExpectedLevel then
         player:getTraits():add("AMMetalworker");
-        DTapplyXPBoost(player, Perks.MetalWelding, 1);
+        DTEMapplyXPBoost(player, Perks.MetalWelding, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_ammetalworker"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2088,7 +2088,7 @@ end
 function DTEMaddAutoMechanicTrait(player, mechanicsExpectedLevel)
     if not player:HasTrait("AMMechanic") and player:getPerkLevel(Perks.Mechanics) >= mechanicsExpectedLevel then
         player:getTraits():add("AMMechanic");
-        DTapplyXPBoost(player, Perks.Mechanics, 1);
+        DTEMapplyXPBoost(player, Perks.Mechanics, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_ammechanic"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2096,7 +2096,7 @@ end
 function DTEMaddAmateurMechanicTrait(player, mechanicsExpectedLevel)
     if not player:HasTrait("Mechanics") and player:getPerkLevel(Perks.Mechanics) >= mechanicsExpectedLevel then
         player:getTraits():add("Mechanics");
-        DTapplyXPBoost(player, Perks.Mechanics, 1);
+        DTEMapplyXPBoost(player, Perks.Mechanics, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Mechanics"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2104,7 +2104,7 @@ end
 function DTEMaddSewerTrait(player, tailoringExpectedLevel)
     if not player:HasTrait("Tailor") and player:getPerkLevel(Perks.Tailoring) >= tailoringExpectedLevel then
         player:getTraits():add("Tailor");
-        DTapplyXPBoost(player, Perks.Tailoring, 1);
+        DTEMapplyXPBoost(player, Perks.Tailoring, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Tailor"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2112,7 +2112,7 @@ end
 function DTEMaddAnglerTrait(player, fishingExpectedLevel)
     if not player:HasTrait("Fishing") and player:getPerkLevel(Perks.Fishing) >= fishingExpectedLevel then
         player:getTraits():add("Fishing");
-        DTapplyXPBoost(player, Perks.Fishing, 1);
+        DTEMapplyXPBoost(player, Perks.Fishing, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Fishing"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2121,8 +2121,8 @@ function DTEMaddFormerScoutTrait(player, trappingExpectedLevel, foragingExpected
     if not player:HasTrait("Formerscout") and player:getPerkLevel(Perks.Trapping) >= trappingExpectedLevel and 
     player:getPerkLevel(Perks.PlantScavenging) >= foragingExpectedLevel then
         player:getTraits():add("Formerscout");
-        DTapplyXPBoost(player, Perks.Trapping, 1);
-        DTapplyXPBoost(player, Perks.PlantScavenging, 1);
+        DTEMapplyXPBoost(player, Perks.Trapping, 1);
+        DTEMapplyXPBoost(player, Perks.PlantScavenging, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Scout"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2131,8 +2131,8 @@ function DTEMaddHikerTrait(player, trappingExpectedLevel, foragingExpectedLevel)
     if not player:HasTrait("Hiker") and player:getPerkLevel(Perks.Trapping) >= trappingExpectedLevel and 
     player:getPerkLevel(Perks.PlantScavenging) >= foragingExpectedLevel then
         player:getTraits():add("Hiker");
-        DTapplyXPBoost(player, Perks.Trapping, 1);
-        DTapplyXPBoost(player, Perks.PlantScavenging, 1);
+        DTEMapplyXPBoost(player, Perks.Trapping, 1);
+        DTEMapplyXPBoost(player, Perks.PlantScavenging, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Hiker"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2140,7 +2140,7 @@ end
 function DTEMaddTrapperTrait(player, trappingExpectedLevel)
     if not player:HasTrait("AMTrapper") and player:getPerkLevel(Perks.Trapping) >= trappingExpectedLevel then
         player:getTraits():add("AMTrapper");
-        DTapplyXPBoost(player, Perks.Trapping, 1);
+        DTEMapplyXPBoost(player, Perks.Trapping, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_amtrapper"), true, HaloTextHelper.getColorGreen());
     end
 end
@@ -2148,7 +2148,7 @@ end
 function DTEMaddForagerTrait(player, foragingExpectedLevel)
     if not player:HasTrait("AMForager") and player:getPerkLevel(Perks.PlantScavenging) >= foragingExpectedLevel then
         player:getTraits():add("AMForager");
-        DTapplyXPBoost(player, Perks.PlantScavenging, 1);
+        DTEMapplyXPBoost(player, Perks.PlantScavenging, 1);
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_amforager"), true, HaloTextHelper.getColorGreen());
     end
 end

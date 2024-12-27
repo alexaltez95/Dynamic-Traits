@@ -1,7 +1,7 @@
 -- All Credit for this goes to Snake
-StudyPlants = {};
+DTEMStudyPlants = {};
 
-StudyPlants.doMenu = function(player, context, items)
+DTEMStudyPlants.doMenu = function(player, context, items)
 	if getSpecificPlayer(player):HasTrait("Herbalist") or getSpecificPlayer(player):HasTrait("Herbalist2") then
 		return
 	end
@@ -37,20 +37,20 @@ StudyPlants.doMenu = function(player, context, items)
 		for i,k in pairs(items) do
 			if not instanceof(k, "InventoryItem") then
 				if #k.items > 2 then
-					local StudyPlantSubMenuOption1 = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, StudyPlants.StudyPlant_OnCreate, player, 1);
+					local StudyPlantSubMenuOption1 = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 1);
 					StudyPlantSubMenuOption1.toolTip = tooltip;
-					local StudyPlantSubMenuOption2 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyHalf"), items, StudyPlants.StudyPlant_OnCreate, player, 2);
+					local StudyPlantSubMenuOption2 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyHalf"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 2);
 					StudyPlantSubMenuOption2.toolTip = tooltip;
-					local StudyPlantSubMenuOption3 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyAll"), items, StudyPlants.StudyPlant_OnCreate, player, 3);
+					local StudyPlantSubMenuOption3 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyAll"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3);
 					StudyPlantSubMenuOption3.toolTip = tooltip;
 					break;
 				else
-					local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, StudyPlants.StudyPlant_OnCreate, player, 3);
+					local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3);
 					StudyPlantSubMenuOption.toolTip = tooltip;
 					break;
 				end
 			else
-				local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, StudyPlants.StudyPlant_OnCreate, player, 3);
+				local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3);
 				StudyPlantSubMenuOption.toolTip = tooltip;
 				break;
 			end
@@ -58,7 +58,7 @@ StudyPlants.doMenu = function(player, context, items)
 	end
 end
 
-StudyPlants.StudyPlant_OnCreate = function(items, playernum, directive)
+DTEMStudyPlants.StudyPlant_OnCreate = function(items, playernum, directive)
 	local player = getSpecificPlayer(playernum);
 	local count = 0;
 	for i,k in ipairs(items) do
@@ -76,31 +76,31 @@ StudyPlants.StudyPlant_OnCreate = function(items, playernum, directive)
 				if luautils.haveToBeTransfered(player, k2) then
 					ISTimedActionQueue.add(ISInventoryTransferAction:new(player, k2, k2:getContainer(), player:getInventory()))
 				end
-				StudyPlants.EquipPlant(k2, player);
-				ISTimedActionQueue.add(StudyPlantAction:new(player, k2, 150));
+				DTEMStudyPlants.EquipPlant(k2, player);
+				ISTimedActionQueue.add(DTEMStudyPlantAction:new(player, k2, 150));
 			end
 		else
 			if luautils.haveToBeTransfered(player, k) then
 				ISTimedActionQueue.add(ISInventoryTransferAction:new(player, k, k:getContainer(), player:getInventory()))
 			end
-			StudyPlants.EquipPlant(k, player);
-			ISTimedActionQueue.add(StudyPlantAction:new(player, k, 150));
+			DTEMStudyPlants.EquipPlant(k, player);
+			ISTimedActionQueue.add(DTEMStudyPlantAction:new(player, k, 150));
 		end
 	end
 end
 
-StudyPlants.EquipPlant = function(item, player)
+DTEMStudyPlants.EquipPlant = function(item, player)
 	if not item:isEquipped() then
 		-- Equip the berry/mushroom to study it.
 		ISTimedActionQueue.add(ISEquipWeaponAction:new(player, item, 50, true, false));
 	end
 end
 
-StudyPlants.UnequipPlant = function(item, player)
+DTEMStudyPlants.UnequipPlant = function(item, player)
 	if item:isEquipped() then
 		-- Unequip the berry/mushroom after it was studied.
 		ISTimedActionQueue.add(ISUnequipAction:new(player, item, 50));
 	end
 end
 
-Events.OnFillInventoryObjectContextMenu.Add(StudyPlants.doMenu);
+Events.OnFillInventoryObjectContextMenu.Add(DTEMStudyPlants.doMenu);

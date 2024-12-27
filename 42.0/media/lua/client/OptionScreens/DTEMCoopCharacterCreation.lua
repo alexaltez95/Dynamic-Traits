@@ -7,8 +7,8 @@ function CoopCharacterCreation:newPlayerMouse()
     if SUP then
 		SUP.DoProfessions();
 	end
-    if DTBaseGameCharacterDetails then
-        DTBaseGameCharacterDetails.DoProfessions();
+    if DTEMBaseGameCharacterDetails then
+        DTEMBaseGameCharacterDetails.DoProfessions();
     end
 	if CoopCharacterCreation.instance then return end
 	if UIManager.getSpeedControls() and not IsoPlayer.allPlayersDead() then

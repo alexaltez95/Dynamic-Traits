@@ -1,29 +1,29 @@
 -- MAIN FILE WHERE ALL THE DIFFERENT FUNCTIONS WILL BE CALLED BASED ON THE DIFFERENT EVENTS
 
 -- OnPlayerUpdate Main Method to call others
-function DTOnPlayerUpdateMain(player)
+function DTEMOnPlayerUpdateMain(player)
     -- INITIALIZATIONS FOR AN EXISTING CHARACTER
-    DTBaseGameCharacterDetails.DoExistingCharacterInitializations(player);
+    DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations(player);
 end
-Events.OnPlayerUpdate.Add(DTOnPlayerUpdateMain);
+Events.OnPlayerUpdate.Add(DTEMOnPlayerUpdateMain);
 
 -- EveryOneMinutes Main Method to call others
-function DTEveryOneMinuteMain()
+function DTEMEveryOneMinuteMain()
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryOneMinute EVENT
 
         -- MOODLE DISPLAY MANAGEMENT
-        overdoseMoodleUpdate(player);
-        bloodlustMoodleUpdate(player);
-        caffeineMoodleUpdate(player);
-        foodAllergyMoodleUpdate(player);
-        pillsAllergyMoodleUpdate(player);
+        DTEMoverdoseMoodleUpdate(player);
+        DTEMbloodlustMoodleUpdate(player);
+        DTEMcaffeineMoodleUpdate(player);
+        DTEMfoodAllergyMoodleUpdate(player);
+        DTEMpillsAllergyMoodleUpdate(player);
 
         DTEMtraitsGainsByBodyConditions(player);
         DTEMtraitsByMoods(player);
-        traitsByRecipes(player);
+        DTEMtraitsByRecipes(player);
 
         if not player:HasTrait("Dextrous") or not player:HasTrait("Organized") then
             DTEMtraitsByMovingObjects(player);
@@ -42,8 +42,8 @@ function DTEveryOneMinuteMain()
         end ]]
         DTEMaddictedToCaffeineTrait(player);
 
-        expandedMoodlesCheckStats(player);
-        checkReduceInfectionPower(player);
+        DTEMexpandedMoodlesCheckStats(player);
+        DTEMcheckReduceInfectionPower(player);
         DTFoodAllergy.allergyDecrease(player);
         DTFoodAllergy.allergyMoodleLv1(player);
         DTFoodAllergy.allergyMoodleLv2(player);
@@ -56,22 +56,22 @@ function DTEveryOneMinuteMain()
         DTDrugsAllergy.allergyMoodleLv3(player);
         DTDrugsAllergy.allergyMoodleLv4(player);
 
-        fracturesIfHeavyLoad(player);
+        DTEMfracturesIfHeavyLoad(player);
 
-        tweaksToPlayerMoving(player)
+        DTEMonPlayerMoving(player)
         
     end
 end
-Events.EveryOneMinute.Add(DTEveryOneMinuteMain);
+Events.EveryOneMinute.Add(DTEMEveryOneMinuteMain);
 
 -- EveryTenMinutes Main Method to call others
-function DTEveryTenMinutesMain()
+function DTEMEveryTenMinutesMain()
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryTenMinutes EVENT
         if player:HasTrait("Agoraphobic") or player:HasTrait("Claustophobic") then
-            luckyUnluckyEffectsForAgoraClaustroTraits(player);
+            DTEMluckyUnluckyEffectsForAgoraClaustroTraits(player);
         end
         if player:HasTrait("Anorexy") then
             DTEManorexyTraitHungerSymptoms(player);
@@ -79,9 +79,9 @@ function DTEveryTenMinutesMain()
         DTEMactiveSedentaryTraits(player);
         DTEMnightmaresTrait(player);
            
-        expandedWetnessMoodle(player);
-        expandedHasAColdMoodle(player);
-        expandedSickMoodle(player);
+        DTEMexpandedWetnessMoodle(player);
+        DTEMexpandedHasAColdMoodle(player);
+        DTEMexpandedSicknessMoodle(player);
 
         DTEMoverdoseMoodleLv2Effects(player);
         DTEMoverdoseMoodleLv3Effects(player);
@@ -92,14 +92,14 @@ function DTEveryTenMinutesMain()
         end
 
         if player:HasTrait("Bloodlust") then
-            bloodlustTraitEffects(player);
+            DTEMbloodlustTraitEffects(player);
         end
     end
 end
-Events.EveryTenMinutes.Add(DTEveryTenMinutesMain);
+Events.EveryTenMinutes.Add(DTEMEveryTenMinutesMain);
 
 -- EveryHours Main Method to call others
-function DTEveryHoursMain()
+function DTEMEveryHoursMain()
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
@@ -114,39 +114,39 @@ function DTEveryHoursMain()
         end
 
         if not getActivatedMods():contains("FWOFitnessWorkoutOverhaul") then
-            exerciseMultiplierIfMaxRegularity(player);
+            DTEMexerciseMultiplierIfMaxRegularity(player);
         end
 
         if player:HasTrait("Bloodlust") then
-            bloodlustTrait(player);
+            DTEMbloodlustTrait(player);
         end
-        if player:getModData().DTisNervousWreck == false or player:getModData().DTisMelancholic == false then
-            pillsTraitsDevelopment(player);
+        if player:getModData().DTEMisNervousWreckTrait == false or player:getModData().DTEMisMelancholicTrait == false then
+            DTEMpillsTraitsDevelopment(player);
         end
-        if player:getModData().DTisNervousWreck == true then
-            nervousWreckTrait(player);
+        if player:getModData().DTEMisNervousWreckTrait == true then
+            DTEMnervousWreckTrait(player);
         end
-        if player:getModData().DTisMelancholic == true then
-            melancholicTrait(player);
+        if player:getModData().DTEMisMelancholicTrait == true then
+            DTEMmelancholicTrait(player);
         end
-        DToverdoseDecrease(player);
+        DTEMoverdoseDecrease(player);
     end
 end
-Events.EveryHours.Add(DTEveryHoursMain);
+Events.EveryHours.Add(DTEMEveryHoursMain);
 
 -- EveryDays Main Method to call others
-function DTEveryDaysMain()
+function DTEMEveryDaysMain()
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
 
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryDays EVENT
-        emotionalIntelligenceRecipes(player);
+        DTEMemotionalIntelligenceRecipes(player);
     end
 end
-Events.EveryDays.Add(DTEveryDaysMain);
+Events.EveryDays.Add(DTEMEveryDaysMain);
 
 -- OnZombieDead Main Method to call others
-function DTOnZombieDeadMain(zombie)
+function DTEMOnZombieDeadMain(zombie)
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
@@ -155,42 +155,42 @@ function DTOnZombieDeadMain(zombie)
             DTEMtraitsGainsByKills(player);
         end
         if player:HasTrait("Bloodlust") then
-            bloodlustTraitOnZombieKill(player);
+            DTEMbloodlustTraitOnZombieKill(player);
         end
     end
 end
-Events.OnZombieDead.Add(DTOnZombieDeadMain);
+Events.OnZombieDead.Add(DTEMOnZombieDeadMain);
 
 -- LevelPerk Main Method to call others
-function DTLevelPerkMain(player, perk, perkLevel, addBuffer)
+function DTEMLevelPerkMain(player, perk, perkLevel, addBuffer)
 
     -- CALL TO OTHER METHODS THAT RUNS BASED ON THE LevelPerk EVENT
     DTEMtraitsGainsByLevel(player, perk, perkLevel);
     --recipesByPerksLevel(player, perk, perkLevel);
 
 end
-Events.LevelPerk.Add(DTLevelPerkMain);
+Events.LevelPerk.Add(DTEMLevelPerkMain);
 
 -- OnWeaponHitTree Main Method to call others
-function DTOnWeaponHitTreeMain(player, weapon)
+function DTEMOnWeaponHitTreeMain(player, weapon)
 
     -- CALL TO OTHER METHODS THAT RUNS BASED ON THE OnWeaponHitTree EVENT
-    tweaksToOnHitTree(player, weapon);
+    DTEMonHitTree(player, weapon);
 end
-Events.OnWeaponHitTree.Add(DTOnWeaponHitTreeMain);
+Events.OnWeaponHitTree.Add(DTEMOnWeaponHitTreeMain);
 
 -- OnWeaponSwingHitPoint Main Method to call others
-function DTOnWeaponSwingHitPointMain(player, weapon)
+function DTEMOnWeaponSwingHitPointMain(player, weapon)
 
     -- CALL TO OTHER METHODS THAT RUNS BASED ON THE OnWeaponSwingHitPoint EVENT
-    tweaksToSwingWeapon(player, weapon);
+    DTEMonSwingWeapon(player, weapon);
 end
-Events.OnWeaponSwingHitPoint.Add(DTOnWeaponSwingHitPointMain);
+Events.OnWeaponSwingHitPoint.Add(DTEMOnWeaponSwingHitPointMain);
 
 -- OnWeaponHitCharacter Method to call others
-function DTOnWeaponHitCharacterMain(player, target, weapon, damage)
+function DTEMOnWeaponHitCharacterMain(player, target, weapon, damage)
 
-    -- CALL TO OTHER METHODS THAT RUNS BASED ON THE onPlayerHittingAZombie EVENT
-    onPlayerHittingAZombie(player, target, weapon, damage);
+    -- CALL TO OTHER METHODS THAT RUNS BASED ON THE DTEMonPlayerHittingAZombie EVENT
+    DTEMonPlayerHittingAZombie(player, target, weapon, damage);
 end
-Events.OnWeaponHitCharacter.Add(DTOnWeaponHitCharacterMain);
+Events.OnWeaponHitCharacter.Add(DTEMOnWeaponHitCharacterMain);

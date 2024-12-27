@@ -1,11 +1,11 @@
 ---@diagnostic disable: undefined-global
-DTBaseGameCharacterDetails = {}
+DTEMBaseGameCharacterDetails = {}
 
 ------------------------------------------------------------
 ----- NEW TRAITS / TRAITS REBALANCE / TRAITS EXCLUSIONS -----
 ------------------------------------------------------------
-DTBaseGameCharacterDetails.DoTraits = function()
-    print("DT Logger: DTBaseGameCharacterDetails.DoTraits function");
+DTEMBaseGameCharacterDetails.DoTraits = function()
+    print("DT Logger: DTEMBaseGameCharacterDetails.DoTraits function");
 
     local isMP = (isClient() or isServer());
 
@@ -642,8 +642,8 @@ end
 ---------------------------------
 ----- PROFESSIONS REBALANCE -----
 ---------------------------------
-DTBaseGameCharacterDetails.DoProfessions = function()
-    print("DT Logger: DTBaseGameCharacterDetails.DoProfessions function");
+DTEMBaseGameCharacterDetails.DoProfessions = function()
+    print("DT Logger: DTEMBaseGameCharacterDetails.DoProfessions function");
 
     -- SNAKE ALICE BACKPACK COMPATIBILITY
     if getActivatedMods():contains("AliceSPack") then
@@ -1300,8 +1300,8 @@ end
 ----------------------------------------------
 ----- INITIALIZATION FOR A NEW CHARACTER -----
 ----------------------------------------------
-DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, character)
-    --print("DT Logger: running DTBaseGameCharacterDetails.DoNewCharacterInitializations function");
+DTEMBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, character)
+    --print("DT Logger: running DTEMBaseGameCharacterDetails.DoNewCharacterInitializations function");
     local player = getSpecificPlayer(playernum);
 
     -- TRAITS CHANGE
@@ -1319,162 +1319,162 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
     end
 
     -- INITIALIZATION FOR KILLS PATH
-    if player:getModData().DTKillsPath == nil then
+    if player:getModData().DTEMKillsPath == nil then
         if player:HasTrait("Cowardly") then
-            player:getModData().DTKillsPath = 1;
+            player:getModData().DTEMKillsPath = 1;
         elseif player:HasTrait("Brave") then
-            player:getModData().DTKillsPath = 2;
+            player:getModData().DTEMKillsPath = 2;
         elseif player:HasTrait("Desensitized") then
-            player:getModData().DTKillsPath = 3;
+            player:getModData().DTEMKillsPath = 3;
         else
-            player:getModData().DTKillsPath = 4;
+            player:getModData().DTEMKillsPath = 4;
         end
     end
     -- INITIALIZATION FOR KILLS SYSTEM
-    if player:getModData().DTKillscheck2 == nil then
-        player:getModData().DTKillscheck2 = 0;
+    if player:getModData().DTEMKillscheck2 == nil then
+        player:getModData().DTEMKillscheck2 = 0;
     end
     -- INITIALIZATION FOR DEXTROUS/ALLTHUMBS
-    if player:getModData().DTatdTraits == nil then
+    if player:getModData().DTEMallThumbsDextrousTraits == nil then
         if player:HasTrait("AllThumbs") then
             if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                player:getModData().DTatdTraits = -125000;
+                player:getModData().DTEMallThumbsDextrousTraits = -125000;
             elseif player:getDescriptor():getProfession() == "burglar" then
-                player:getModData().DTatdTraits = -150000;
+                player:getModData().DTEMallThumbsDextrousTraits = -150000;
             elseif player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" then
-                player:getModData().DTatdTraits = -175000;
+                player:getModData().DTEMallThumbsDextrousTraits = -175000;
             else
-                player:getModData().DTatdTraits = -200000;
+                player:getModData().DTEMallThumbsDextrousTraits = -200000;
             end
         elseif player:HasTrait("Dextrous") then
-            player:getModData().DTatdTraits = 200000;
+            player:getModData().DTEMallThumbsDextrousTraits = 200000;
         else
             if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                player:getModData().DTatdTraits = 75000;
+                player:getModData().DTEMallThumbsDextrousTraits = 75000;
             elseif player:getDescriptor():getProfession() == "burglar" then
-                player:getModData().DTatdTraits = 50000;
+                player:getModData().DTEMallThumbsDextrousTraits = 50000;
             elseif player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" then
-                player:getModData().DTatdTraits = 35000;
+                player:getModData().DTEMallThumbsDextrousTraits = 35000;
             else
-                player:getModData().DTatdTraits = 0;
+                player:getModData().DTEMallThumbsDextrousTraits = 0;
             end
 
         end
     end
     -- INITIALIZATION FOR ORGANIZED/DISORGANIZED TRAITS
-    if player:getModData().DTdoTraits == nil then
+    if player:getModData().DTEMdisorganizedOrganizedTraits == nil then
         if player:HasTrait("Disorganized") then
             if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                player:getModData().DTdoTraits = -200000;
+                player:getModData().DTEMdisorganizedOrganizedTraits = -200000;
             elseif player:getDescriptor():getProfession() == "carpenter" or player:getDescriptor():getProfession() == "chef" or 
             player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" or 
             player:getDescriptor():getProfession() == "metalworker" or player:getDescriptor():getProfession() == "mechanics" then
-                player:getModData().DTdoTraits = -250000;
+                player:getModData().DTEMdisorganizedOrganizedTraits = -250000;
             else
-                player:getModData().DTdoTraits = -300000;
+                player:getModData().DTEMdisorganizedOrganizedTraits = -300000;
             end
         elseif player:HasTrait("Organized") then
-            player:getModData().DTdoTraits = 300000;
+            player:getModData().DTEMdisorganizedOrganizedTraits = 300000;
         else
             if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                player:getModData().DTdoTraits = 100000;
+                player:getModData().DTEMdisorganizedOrganizedTraits = 100000;
             elseif player:getDescriptor():getProfession() == "carpenter" or player:getDescriptor():getProfession() == "chef" or 
             player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" or 
             player:getDescriptor():getProfession() == "metalworker" or player:getDescriptor():getProfession() == "mechanics" then
-                player:getModData().DTdoTraits = 50000;
+                player:getModData().DTEMdisorganizedOrganizedTraits = 50000;
             else
-                player:getModData().DTdoTraits = 0;
+                player:getModData().DTEMdisorganizedOrganizedTraits = 0;
             end
         end
     end
     -- INITIALIZATION FOR OUTDOORSMAN TRAIT
-    if player:getModData().DTOutdoorsCounter == nil then
+    if player:getModData().DTOutdoorsmanTrait == nil then
         if player:HasTrait("Outdoorsman") then
-            player:getModData().DTOutdoorsCounter = 600000;
+            player:getModData().DTOutdoorsmanTrait = 600000;
         else
             if player:getDescriptor():getProfession() == "parkranger" then
-                player:getModData().DTOutdoorsCounter = 200000;
+                player:getModData().DTOutdoorsmanTrait = 200000;
             elseif player:getDescriptor():getProfession() == "farmer" or player:getDescriptor():getProfession() == "fisherman" then
-                player:getModData().DTOutdoorsCounter = 100000;
+                player:getModData().DTOutdoorsmanTrait = 100000;
             elseif player:getDescriptor():getProfession() == "lumberjack" then
-                player:getModData().DTOutdoorsCounter = 50000;
+                player:getModData().DTOutdoorsmanTrait = 50000;
             else
-                player:getModData().DTOutdoorsCounter = 0;
+                player:getModData().DTOutdoorsmanTrait = 0;
             end
         end
     end
     -- INITIALIZATION FOR CATSEYES TRAIT
-    if player:getModData().DTCatsEyesCounter == nil then
+    if player:getModData().DTEMCatsEyesTrait == nil then
         if player:HasTrait("NightVision") then
-            player:getModData().DTCatsEyesCounter = 150000;
+            player:getModData().DTEMCatsEyesTrait = 150000;
         else
             if player:getDescriptor():getProfession() == "securityguard" then
-                player:getModData().DTCatsEyesCounter = 75000;
+                player:getModData().DTEMCatsEyesTrait = 75000;
             elseif player:getDescriptor():getProfession() == "burglar" then
-                player:getModData().DTCatsEyesCounter = 50000;
+                player:getModData().DTEMCatsEyesTrait = 50000;
             elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
-                player:getModData().DTCatsEyesCounter = 25000;
+                player:getModData().DTEMCatsEyesTrait = 25000;
             else
-                player:getModData().DTCatsEyesCounter = 0;
+                player:getModData().DTEMCatsEyesTrait = 0;
             end
         end
     end
     -- INITIALIZATION FOR RAIN TRAITS
-    if player:getModData().DTRainTraits == nil then
+    if player:getModData().DTEMRainTraits == nil then
         if player:HasTrait("Pluviophile") then
-            player:getModData().DTRainTraits = 40000;
+            player:getModData().DTEMRainTraits = 40000;
         elseif player:HasTrait("Pluviophobia") then
-            player:getModData().DTRainTraits = -40000;
+            player:getModData().DTEMRainTraits = -40000;
         else
-            player:getModData().DTRainTraits = 0;
+            player:getModData().DTEMRainTraits = 0;
         end
     end
     -- INITIALIZATION FOR CLAUSTROPHOBIC AND AGORAPHOBIC TRAITS
-    if player:getModData().DTagoraClaustroCounter == nil then
-        player:getModData().DTagoraClaustroCounter = 0;
+    if player:getModData().DTEMagoraphobicClaustrophobicTraits == nil then
+        player:getModData().DTEMagoraphobicClaustrophobicTraits = 0;
     end
     -- INITIALIZATION FOR SMOKER TRAIT
-    if player:getModData().DTdaysSinceLastSmoke == nil then
-        player:getModData().DTdaysSinceLastSmoke = 0;
+    if player:getModData().DTEMdaysSinceLastSmoke == nil then
+        player:getModData().DTEMdaysSinceLastSmoke = 0;
     end
     -- INITIALIZATION FOR BLOODLUST TRAIT
-    if player:getModData().DTKillscheck == nil then
-        player:getModData().DTKillscheck = 0;
+    if player:getModData().DTEMKillscheck == nil then
+        player:getModData().DTEMKillscheck = 0;
     end
-    if player:getModData().DTtimesinceLastKill == nil then
-        player:getModData().DTtimesinceLastKill = 0;
+    if player:getModData().DTEMtimeSinceLastKill == nil then
+        player:getModData().DTEMtimeSinceLastKill = 0;
     end
     -- INITIALIZATION FOR ALCOHOLIC TRAIT
-    if player:getModData().DTalcoholicTrait == nil then
+    if player:getModData().DTEMalcoholicTrait == nil then
         if player:HasTrait("Alcoholic") then
-            player:getModData().DTalcoholicTrait = -44640;
+            player:getModData().DTEMalcoholicTrait = -44640;
         else
-            player:getModData().DTalcoholicTrait = 0;
+            player:getModData().DTEMalcoholicTrait = 0;
         end
     end
-    if player:getModData().DTtimeSinceLastDrink == nil then
-        player:getModData().DTtimeSinceLastDrink = 0;
+    if player:getModData().DTEMtimeSinceLastDrink == nil then
+        player:getModData().DTEMtimeSinceLastDrink = 0;
     end
     -- INITIALIZATION FOR ANOREXIC TRAIT
-    if player:getModData().DTthresholdToObtainLoseAnorexy == nil then
+    if player:getModData().DTEManorexyTrait == nil then
         if player:HasTrait("Anorexy") then
-            player:getModData().DTthresholdToObtainLoseAnorexy = -720;
+            player:getModData().DTEManorexyTrait = -720;
         else
-            player:getModData().DTthresholdToObtainLoseAnorexy = 0;
+            player:getModData().DTEManorexyTrait = 0;
         end
     end
     -- INITIALIZATION FOR PHYSICALLY ACTIVE/SEDENTARY TRAITS
-    if player:getModData().DTObtainLoseActiveSedentary == nil then
+    if player:getModData().DTEMphysicallyActiveSedentaryTraits == nil then
         if player:HasTrait("PhysicallyActive") then
-            player:getModData().DTObtainLoseActiveSedentary = 60000;
+            player:getModData().DTEMphysicallyActiveSedentaryTraits = 60000;
         elseif player:HasTrait("Sedentary") then
-            player:getModData().DTObtainLoseActiveSedentary = -60000;
+            player:getModData().DTEMphysicallyActiveSedentaryTraits = -60000;
         else
-            player:getModData().DTObtainLoseActiveSedentary = 0;
+            player:getModData().DTEMphysicallyActiveSedentaryTraits = 0;
         end
     end
     -- INITIALIZATION FOR HARD OF HEARING AND KEEN HEARING TRAITS
-    if player:getModData().DTKeenHardOfHearing == nil then
+    if player:getModData().DTEMkeenHearingHardOfHearingTraits == nil then
         local total = 0;
         -- AGILITY SKILLS
         total = total + player:getPerkLevel(Perks.Sneak);
@@ -1492,13 +1492,13 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
         -- SURVIVALIST SKILLS
         total = total + player:getPerkLevel(Perks.PlantScavenging);
         -- MOD DATA = TOTAL
-        player:getModData().DTKeenHardOfHearing = total;
+        player:getModData().DTEMkeenHearingHardOfHearingTraits = total;
         -- CHECKS IF THE PLAYER HAS THE NECESSARY TO REMOVE HARD OF HEARING OR OBTAIN KEEN HEARING
-        if player:getModData().DTKeenHardOfHearing >= 30 and player:HasTrait("HardOfHearing") then
+        if player:getModData().DTEMkeenHearingHardOfHearingTraits >= 30 and player:HasTrait("HardOfHearing") then
             player:getTraits():remove("HardOfHearing");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_hardhear"), false, HaloTextHelper.getColorGreen());
         end
-        if player:getModData().DTKeenHardOfHearing >= 50 and not player:HasTrait("KeenHearing") and
+        if player:getModData().DTEMkeenHearingHardOfHearingTraits >= 50 and not player:HasTrait("KeenHearing") and
             not player:HasTrait("Deaf") then
             player:getTraits():add("KeenHearing");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_keenhearing"), true,
@@ -1506,7 +1506,7 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
         end
     end
     -- INITIALIZATION FOR SLOW LEARNER AND FAST LEARNER TRAITS
-    if player:getModData().DTSlowFastLearner == nil then
+    if player:getModData().DTEMslowFastLearnerTraits == nil then
         local total = 0;
         -- CRAFTING SKILLS
         total = total + player:getPerkLevel(Perks.Woodwork);
@@ -1522,127 +1522,127 @@ DTBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, c
         total = total + player:getPerkLevel(Perks.Trapping);
         total = total + player:getPerkLevel(Perks.PlantScavenging);
         -- MOD DATA = TOTAL
-        player:getModData().DTSlowFastLearner = total;
+        player:getModData().DTEMslowFastLearnerTraits = total;
         -- CHECKS IF THE PLAYER HAS THE NECESSARY TO REMOVE SLOW LEARNER OR OBTAIN FAST LEARNER
-        if player:getModData().DTSlowFastLearner >= 30 and player:HasTrait("SlowLearner") then
+        if player:getModData().DTEMslowFastLearnerTraits >= 30 and player:HasTrait("SlowLearner") then
             player:getTraits():remove("SlowLearner");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_SlowLearner"), false,
                 HaloTextHelper.getColorGreen());
         end
-        if player:getModData().DTSlowFastLearner >= 50 and not player:HasTrait("FastLearner") then
+        if player:getModData().DTEMslowFastLearnerTraits >= 50 and not player:HasTrait("FastLearner") then
             player:getTraits():add("FastLearner");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_FastLearner"), true,
                 HaloTextHelper.getColorGreen());
         end
     end
     -- INITIALIZATION FOR WETNESS MOODLE
-    if player:getModData().DTgenerateAColdChance == nil then
-        player:getModData().DTgenerateAColdChance = 0;
+    if player:getModData().DTEMgenerateAColdChance == nil then
+        player:getModData().DTEMgenerateAColdChance = 0;
     end
     -- INITIALIZATION FOR NERVOUS WRECK
-    if player:getModData().DTisNervousWreck == nil then
+    if player:getModData().DTEMisNervousWreckTrait == nil then
         if player:HasTrait("NervousWreck") then
-            player:getModData().DTisNervousWreck = true;
+            player:getModData().DTEMisNervousWreckTrait = true;
         else
-            player:getModData().DTisNervousWreck = false;
+            player:getModData().DTEMisNervousWreckTrait = false;
         end
     end
-    if player:getModData().DTPillsBeta == nil then
-        player:getModData().DTPillsBeta = 0;
+    if player:getModData().DTEMpillsBetaBlockers == nil then
+        player:getModData().DTEMpillsBetaBlockers = 0;
     end
     -- INITIALIZATION FOR MELANCHOLIC
-    if player:getModData().DTisMelancholic == nil then
+    if player:getModData().DTEMisMelancholicTrait == nil then
         if player:HasTrait("Melancholic") then
-            player:getModData().DTisMelancholic = true;
+            player:getModData().DTEMisMelancholicTrait = true;
         else
-            player:getModData().DTisMelancholic = false;
+            player:getModData().DTEMisMelancholicTrait = false;
         end
     end
-    if player:getModData().DTPillsAntiDep == nil then
-        player:getModData().DTPillsAntiDep = 0;
+    if player:getModData().DTEMpillsAntidepressants == nil then
+        player:getModData().DTEMpillsAntidepressants = 0;
     end
     -- INITIALIZATION FOR OVERDOSE 
-    if player:getModData().DTOverdose == nil then
-        player:getModData().DTOverdose = 0;
+    if player:getModData().DTEMoverdose == nil then
+        player:getModData().DTEMoverdose = 0;
     end
     -- INITIALIZATION FOR EMOTIONAL INTELLIGENCE
-    if player:getModData().DTstressIntelligence == nil then
-        player:getModData().DTstressIntelligence = false;
+    if player:getModData().DTEMstressIntelligence == nil then
+        player:getModData().DTEMstressIntelligence = false;
     end
-    if player:getModData().DTunhappynessIntelligence == nil then
-        player:getModData().DTunhappynessIntelligence = false;
+    if player:getModData().DTEMunhappynessIntelligence == nil then
+        player:getModData().DTEMunhappynessIntelligence = false;
     end
-    if player:getModData().DTboredomIntelligence == nil then
-        player:getModData().DTboredomIntelligence = false;
+    if player:getModData().DTEMboredomIntelligence == nil then
+        player:getModData().DTEMboredomIntelligence = false;
     end
-    if player:getModData().DTangerIntelligence == nil then
-        player:getModData().DTangerIntelligence = false;
+    if player:getModData().DTEMangerIntelligence == nil then
+        player:getModData().DTEMangerIntelligence = false;
     end
-    if player:getModData().DTPlantsKnowledge == nil then
-        player:getModData().DTPlantsKnowledge = 0;
+    if player:getModData().DTEMplantsKnowledge == nil then
+        player:getModData().DTEMplantsKnowledge = 0;
     end
     -- INITIALIZATION FOR ALLERGIES
-    if player:getModData().DTFoodAllergy == nil then
-        player:getModData().DTFoodAllergy = 0;
+    if player:getModData().DTEMfoodAllergy == nil then
+        player:getModData().DTEMfoodAllergy = 0;
     end
-    if player:getModData().DTDrugsAllergy == nil then
-        player:getModData().DTDrugsAllergy = 0;
+    if player:getModData().DTEMdrugsAllergy == nil then
+        player:getModData().DTEMdrugsAllergy = 0;
     end
     -- INITIALIZATION FOR PASSING OUT
-    if player:getModData().DTpassingOut == nil then
-        player:getModData().DTpassingOut = 0;
+    if player:getModData().DTEMpassingOut == nil then
+        player:getModData().DTEMpassingOut = 0;
     end
-    if player:getModData().DTpassingOutQuietTime == nil then
-        player:getModData().DTpassingOutQuietTime = 0;
+    if player:getModData().DTEMpassingOutQuietTime == nil then
+        player:getModData().DTEMpassingOutQuietTime = 0;
     end
     -- INITIALIZATION FOR FLIMSY/FRAIL TRAITS
-    if player:getModData().DTCurrentStrXPLevel == nil then
-        player:getModData().DTCurrentStrXPLevel = 0;
+    if player:getModData().DTEMcurrentStrXPLevel == nil then
+        player:getModData().DTEMcurrentStrXPLevel = 0;
     end
     -- INITIALIZATION FOR FLABBY/BRITTLEKNEES
-    if player:getModData().DTCurrentFitXPLevel == nil then
-        player:getModData().DTCurrentFitXPLevel = 0;
+    if player:getModData().DTEMcurrentFitXPLevel == nil then
+        player:getModData().DTEMcurrentFitXPLevel = 0;
     end
     -- INITIALIZATION FOR ADDICTED TO CAFFEINE TRAIT
-    if player:getModData().DTaddictedToCaffeineTrait == nil then
+    if player:getModData().DTEMaddictedToCaffeineTrait == nil then
         if player:HasTrait("AddictedToCaffeine") then
-            player:getModData().DTaddictedToCaffeineTrait = -10080;
+            player:getModData().DTEMaddictedToCaffeineTrait = -10080;
         else
-            player:getModData().DTaddictedToCaffeineTrait = 0;
+            player:getModData().DTEMaddictedToCaffeineTrait = 0;
         end
     end
-    if player:getModData().DTtimeSinceLastCaffeine == nil then
-        player:getModData().DTtimeSinceLastCaffeine = 0;
+    if player:getModData().DTEMtimeSinceLastCaffeine == nil then
+        player:getModData().DTEMtimeSinceLastCaffeine = 0;
     end
-    if player:getModData().DTcaffeineOnBody == nil then
-        player:getModData().DTcaffeineOnBody = 0;
+    if player:getModData().DTEMcaffeineOnBody == nil then
+        player:getModData().DTEMcaffeineOnBody = 0;
     end
 end
 
 ----------------------------------------------------
 ----- INITIALIZATION FOR AN EXISTING CHARACTER -----
 ----------------------------------------------------
-DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
+DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
     -- NPC MOD COMPATIBILITY
-    if (player:getModData().DTKillsPath == nil or player:getModData().DTKillscheck2 == nil or
-        player:getModData().DTatdTraits == nil or player:getModData().DTdoTraits == nil or
-        player:getModData().DTOutdoorsCounter == nil or player:getModData().DTCatsEyesCounter == nil or
-        player:getModData().DTRainTraits == nil or player:getModData().DTagoraClaustroCounter == nil or
-        player:getModData().DTdaysSinceLastSmoke == nil or player:getModData().DTKillscheck == nil or
-        player:getModData().DTtimesinceLastKill == nil or player:getModData().DTalcoholicTrait == nil or
-        player:getModData().DTtimeSinceLastDrink == nil or player:getModData().DTthresholdToObtainLoseAnorexy == nil or
-        player:getModData().DTObtainLoseActiveSedentary == nil or player:getModData().DTKeenHardOfHearing == nil or
-        player:getModData().DTSlowFastLearner == nil or player:getModData().DTgenerateAColdChance == nil or 
-        player:getModData().DTisNervousWreck == nil or player:getModData().DTisMelancholic == nil or 
-        player:getModData().DTPillsBeta == nil or player:getModData().DTPillsAntiDep == nil or 
-        player:getModData().DTOverdose == nil or player:getModData().DTstressIntelligence == nil or 
-        player:getModData().DTunhappynessIntelligence == nil or player:getModData().DTboredomIntelligence == nil or
-        player:getModData().DTangerIntelligence == nil or player:getModData().DTPlantsKnowledge == nil or
-        player:getModData().DTFoodAllergy == nil or player:getModData().DTDrugsAllergy == nil or
-        player:getModData().DTpassingOut == nil or player:getModData().DTpassingOutQuietTime == nil or
-        player:getModData().DTCurrentStrXPLevel == nil or player:getModData().DTCurrentFitXPLevel == nil or
-        player:getModData().DTaddictedToCaffeineTrait == nil or player:getModData().DTtimeSinceLastCaffeine or
-        player:getModData().DTcaffeineOnBody == nil) then
+    if (player:getModData().DTEMKillsPath == nil or player:getModData().DTEMKillscheck2 == nil or
+        player:getModData().DTEMallThumbsDextrousTraits == nil or player:getModData().DTEMdisorganizedOrganizedTraits == nil or
+        player:getModData().DTOutdoorsmanTrait == nil or player:getModData().DTEMCatsEyesTrait == nil or
+        player:getModData().DTEMRainTraits == nil or player:getModData().DTEMagoraphobicClaustrophobicTraits == nil or
+        player:getModData().DTEMdaysSinceLastSmoke == nil or player:getModData().DTEMKillscheck == nil or
+        player:getModData().DTEMtimeSinceLastKill == nil or player:getModData().DTEMalcoholicTrait == nil or
+        player:getModData().DTEMtimeSinceLastDrink == nil or player:getModData().DTEManorexyTrait == nil or
+        player:getModData().DTEMphysicallyActiveSedentaryTraits == nil or player:getModData().DTEMkeenHearingHardOfHearingTraits == nil or
+        player:getModData().DTEMslowFastLearnerTraits == nil or player:getModData().DTEMgenerateAColdChance == nil or 
+        player:getModData().DTEMisNervousWreckTrait == nil or player:getModData().DTEMisMelancholicTrait == nil or 
+        player:getModData().DTEMpillsBetaBlockers == nil or player:getModData().DTEMpillsAntidepressants == nil or 
+        player:getModData().DTEMoverdose == nil or player:getModData().DTEMstressIntelligence == nil or 
+        player:getModData().DTEMunhappynessIntelligence == nil or player:getModData().DTEMboredomIntelligence == nil or
+        player:getModData().DTEMangerIntelligence == nil or player:getModData().DTEMplantsKnowledge == nil or
+        player:getModData().DTEMfoodAllergy == nil or player:getModData().DTEMdrugsAllergy == nil or
+        player:getModData().DTEMpassingOut == nil or player:getModData().DTEMpassingOutQuietTime == nil or
+        player:getModData().DTEMcurrentStrXPLevel == nil or player:getModData().DTEMcurrentFitXPLevel == nil or
+        player:getModData().DTEMaddictedToCaffeineTrait == nil or player:getModData().DTEMtimeSinceLastCaffeine or
+        player:getModData().DTEMcaffeineOnBody == nil) then
 
         -- TRAITS CHANGE
         if player:HasTrait("PhysicallyActive2") then
@@ -1659,162 +1659,162 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
         end
 
         -- INITIALIZATION FOR KILLS PATH
-        if player:getModData().DTKillsPath == nil then
+        if player:getModData().DTEMKillsPath == nil then
             if player:HasTrait("Cowardly") then
-                player:getModData().DTKillsPath = 1;
+                player:getModData().DTEMKillsPath = 1;
             elseif player:HasTrait("Brave") then
-                player:getModData().DTKillsPath = 2;
+                player:getModData().DTEMKillsPath = 2;
             elseif player:HasTrait("Desensitized") then
-                player:getModData().DTKillsPath = 3;
+                player:getModData().DTEMKillsPath = 3;
             else
-                player:getModData().DTKillsPath = 4;
+                player:getModData().DTEMKillsPath = 4;
             end
         end
         -- INITIALIZATION FOR KILLS SYSTEM
-        if player:getModData().DTKillscheck2 == nil then
-            player:getModData().DTKillscheck2 = 0;
+        if player:getModData().DTEMKillscheck2 == nil then
+            player:getModData().DTEMKillscheck2 = 0;
         end
         -- INITIALIZATION FOR DEXTROUS/ALLTHUMBS
-        if player:getModData().DTatdTraits == nil then
+        if player:getModData().DTEMallThumbsDextrousTraits == nil then
             if player:HasTrait("AllThumbs") then
                 if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                    player:getModData().DTatdTraits = -125000;
+                    player:getModData().DTEMallThumbsDextrousTraits = -125000;
                 elseif player:getDescriptor():getProfession() == "burglar" then
-                    player:getModData().DTatdTraits = -150000;
+                    player:getModData().DTEMallThumbsDextrousTraits = -150000;
                 elseif player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" then
-                    player:getModData().DTatdTraits = -175000;
+                    player:getModData().DTEMallThumbsDextrousTraits = -175000;
                 else
-                    player:getModData().DTatdTraits = -200000;
+                    player:getModData().DTEMallThumbsDextrousTraits = -200000;
                 end
             elseif player:HasTrait("Dextrous") then
-                player:getModData().DTatdTraits = 200000;
+                player:getModData().DTEMallThumbsDextrousTraits = 200000;
             else
                 if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                    player:getModData().DTatdTraits = 75000;
+                    player:getModData().DTEMallThumbsDextrousTraits = 75000;
                 elseif player:getDescriptor():getProfession() == "burglar" then
-                    player:getModData().DTatdTraits = 50000;
+                    player:getModData().DTEMallThumbsDextrousTraits = 50000;
                 elseif player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" then
-                    player:getModData().DTatdTraits = 35000;
+                    player:getModData().DTEMallThumbsDextrousTraits = 35000;
                 else
-                    player:getModData().DTatdTraits = 0;
+                    player:getModData().DTEMallThumbsDextrousTraits = 0;
                 end
 
             end
         end
         -- INITIALIZATION FOR ORGANIZED/DISORGANIZED TRAITS
-        if player:getModData().DTdoTraits == nil then
+        if player:getModData().DTEMdisorganizedOrganizedTraits == nil then
             if player:HasTrait("Disorganized") then
                 if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                    player:getModData().DTdoTraits = -200000;
+                    player:getModData().DTEMdisorganizedOrganizedTraits = -200000;
                 elseif player:getDescriptor():getProfession() == "carpenter" or player:getDescriptor():getProfession() == "chef" or 
                 player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" or 
                 player:getDescriptor():getProfession() == "metalworker" or player:getDescriptor():getProfession() == "mechanics" then
-                    player:getModData().DTdoTraits = -250000;
+                    player:getModData().DTEMdisorganizedOrganizedTraits = -250000;
                 else
-                    player:getModData().DTdoTraits = -300000;
+                    player:getModData().DTEMdisorganizedOrganizedTraits = -300000;
                 end
             elseif player:HasTrait("Organized") then
-                player:getModData().DTdoTraits = 300000;
+                player:getModData().DTEMdisorganizedOrganizedTraits = 300000;
             else
                 if player:getDescriptor():getProfession() == "nurse" or player:getDescriptor():getProfession() == "doctor" then
-                    player:getModData().DTdoTraits = 100000;
+                    player:getModData().DTEMdisorganizedOrganizedTraits = 100000;
                 elseif player:getDescriptor():getProfession() == "carpenter" or player:getDescriptor():getProfession() == "chef" or 
                 player:getDescriptor():getProfession() == "electrician" or player:getDescriptor():getProfession() == "engineer" or 
                 player:getDescriptor():getProfession() == "metalworker" or player:getDescriptor():getProfession() == "mechanics" then
-                    player:getModData().DTdoTraits = 50000;
+                    player:getModData().DTEMdisorganizedOrganizedTraits = 50000;
                 else
-                    player:getModData().DTdoTraits = 0;
+                    player:getModData().DTEMdisorganizedOrganizedTraits = 0;
                 end
             end
         end
         -- INITIALIZATION FOR OUTDOORSMAN TRAIT
-        if player:getModData().DTOutdoorsCounter == nil then
+        if player:getModData().DTOutdoorsmanTrait == nil then
             if player:HasTrait("Outdoorsman") then
-                player:getModData().DTOutdoorsCounter = 600000;
+                player:getModData().DTOutdoorsmanTrait = 600000;
             else
                 if player:getDescriptor():getProfession() == "parkranger" then
-                    player:getModData().DTOutdoorsCounter = 200000;
+                    player:getModData().DTOutdoorsmanTrait = 200000;
                 elseif player:getDescriptor():getProfession() == "farmer" or player:getDescriptor():getProfession() == "fisherman" then
-                    player:getModData().DTOutdoorsCounter = 100000;
+                    player:getModData().DTOutdoorsmanTrait = 100000;
                 elseif player:getDescriptor():getProfession() == "lumberjack" then
-                    player:getModData().DTOutdoorsCounter = 50000;
+                    player:getModData().DTOutdoorsmanTrait = 50000;
                 else
-                    player:getModData().DTOutdoorsCounter = 0;
+                    player:getModData().DTOutdoorsmanTrait = 0;
                 end
             end
         end
         -- INITIALIZATION FOR CATSEYES TRAIT
-        if player:getModData().DTCatsEyesCounter == nil then
+        if player:getModData().DTEMCatsEyesTrait == nil then
             if player:HasTrait("NightVision") then
-                player:getModData().DTCatsEyesCounter = 150000;
+                player:getModData().DTEMCatsEyesTrait = 150000;
             else
                 if player:getDescriptor():getProfession() == "securityguard" then
-                    player:getModData().DTCatsEyesCounter = 75000;
+                    player:getModData().DTEMCatsEyesTrait = 75000;
                 elseif player:getDescriptor():getProfession() == "burglar" then
-                    player:getModData().DTCatsEyesCounter = 50000;
+                    player:getModData().DTEMCatsEyesTrait = 50000;
                 elseif player:getDescriptor():getProfession() == "fireofficer" or player:getDescriptor():getProfession() == "policeofficer" then
-                    player:getModData().DTCatsEyesCounter = 25000;
+                    player:getModData().DTEMCatsEyesTrait = 25000;
                 else
-                    player:getModData().DTCatsEyesCounter = 0;
+                    player:getModData().DTEMCatsEyesTrait = 0;
                 end
             end
         end
         -- INITIALIZATION FOR RAIN TRAITS
-        if player:getModData().DTRainTraits == nil then
+        if player:getModData().DTEMRainTraits == nil then
             if player:HasTrait("Pluviophile") then
-                player:getModData().DTRainTraits = 40000;
+                player:getModData().DTEMRainTraits = 40000;
             elseif player:HasTrait("Pluviophobia") then
-                player:getModData().DTRainTraits = -40000;
+                player:getModData().DTEMRainTraits = -40000;
             else
-                player:getModData().DTRainTraits = 0;
+                player:getModData().DTEMRainTraits = 0;
             end
         end
         -- INITIALIZATION FOR CLAUSTROPHOBIC AND AGORAPHOBIC TRAITS
-        if player:getModData().DTagoraClaustroCounter == nil then
-            player:getModData().DTagoraClaustroCounter = 0;
+        if player:getModData().DTEMagoraphobicClaustrophobicTraits == nil then
+            player:getModData().DTEMagoraphobicClaustrophobicTraits = 0;
         end
         -- INITIALIZATION FOR SMOKER TRAIT
-        if player:getModData().DTdaysSinceLastSmoke == nil then
-            player:getModData().DTdaysSinceLastSmoke = 0;
+        if player:getModData().DTEMdaysSinceLastSmoke == nil then
+            player:getModData().DTEMdaysSinceLastSmoke = 0;
         end
         -- INITIALIZATION FOR BLOODLUST TRAIT
-        if player:getModData().DTKillscheck == nil then
-            player:getModData().DTKillscheck = 0;
+        if player:getModData().DTEMKillscheck == nil then
+            player:getModData().DTEMKillscheck = 0;
         end
-        if player:getModData().DTtimesinceLastKill == nil then
-            player:getModData().DTtimesinceLastKill = 0;
+        if player:getModData().DTEMtimeSinceLastKill == nil then
+            player:getModData().DTEMtimeSinceLastKill = 0;
         end
         -- INITIALIZATION FOR ALCOHOLIC TRAIT
-        if player:getModData().DTalcoholicTrait == nil then
+        if player:getModData().DTEMalcoholicTrait == nil then
             if player:HasTrait("Alcoholic") then
-                player:getModData().DTalcoholicTrait = -44640;
+                player:getModData().DTEMalcoholicTrait = -44640;
             else
-                player:getModData().DTalcoholicTrait = 0;
+                player:getModData().DTEMalcoholicTrait = 0;
             end
         end
-        if player:getModData().DTtimeSinceLastDrink == nil then
-            player:getModData().DTtimeSinceLastDrink = 0;
+        if player:getModData().DTEMtimeSinceLastDrink == nil then
+            player:getModData().DTEMtimeSinceLastDrink = 0;
         end
         -- INITIALIZATION FOR ANOREXIC TRAIT
-        if player:getModData().DTthresholdToObtainLoseAnorexy == nil then
+        if player:getModData().DTEManorexyTrait == nil then
             if player:HasTrait("Anorexy") then
-                player:getModData().DTthresholdToObtainLoseAnorexy = -720;
+                player:getModData().DTEManorexyTrait = -720;
             else
-                player:getModData().DTthresholdToObtainLoseAnorexy = 0;
+                player:getModData().DTEManorexyTrait = 0;
             end
         end
         -- INITIALIZATION FOR PHYSICALLY ACTIVE/SEDENTARY TRAITS
-        if player:getModData().DTObtainLoseActiveSedentary == nil then
+        if player:getModData().DTEMphysicallyActiveSedentaryTraits == nil then
             if player:HasTrait("PhysicallyActive") then
-                player:getModData().DTObtainLoseActiveSedentary = 60000;
+                player:getModData().DTEMphysicallyActiveSedentaryTraits = 60000;
             elseif player:HasTrait("Sedentary") then
-                player:getModData().DTObtainLoseActiveSedentary = -60000;
+                player:getModData().DTEMphysicallyActiveSedentaryTraits = -60000;
             else
-                player:getModData().DTObtainLoseActiveSedentary = 0;
+                player:getModData().DTEMphysicallyActiveSedentaryTraits = 0;
             end
         end
         -- INITIALIZATION FOR HARD OF HEARING AND KEEN HEARING TRAITS
-        if player:getModData().DTKeenHardOfHearing == nil then
+        if player:getModData().DTEMkeenHearingHardOfHearingTraits == nil then
             local total = 0;
             -- AGILITY SKILLS
             total = total + player:getPerkLevel(Perks.Sneak);
@@ -1832,14 +1832,14 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
             -- SURVIVALIST SKILLS
             total = total + player:getPerkLevel(Perks.PlantScavenging);
             -- MOD DATA = TOTAL
-            player:getModData().DTKeenHardOfHearing = total;
+            player:getModData().DTEMkeenHearingHardOfHearingTraits = total;
             -- CHECKS IF THE PLAYER HAS THE NECESSARY TO REMOVE HARD OF HEARING OR OBTAIN KEEN HEARING
-            if player:getModData().DTKeenHardOfHearing >= 30 and player:HasTrait("HardOfHearing") then
+            if player:getModData().DTEMkeenHearingHardOfHearingTraits >= 30 and player:HasTrait("HardOfHearing") then
                 player:getTraits():remove("HardOfHearing");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_hardhear"), false,
                     HaloTextHelper.getColorGreen());
             end
-            if player:getModData().DTKeenHardOfHearing >= 50 and not player:HasTrait("KeenHearing") and
+            if player:getModData().DTEMkeenHearingHardOfHearingTraits >= 50 and not player:HasTrait("KeenHearing") and
                 not player:HasTrait("Deaf") then
                 player:getTraits():add("KeenHearing");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_keenhearing"), true,
@@ -1847,7 +1847,7 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
             end
         end
         -- INITIALIZATION FOR SLOW LEARNER AND FAST LEARNER TRAITS
-        if player:getModData().DTSlowFastLearner == nil then
+        if player:getModData().DTEMslowFastLearnerTraits == nil then
             local total = 0;
             -- CRAFTING SKILLS
             total = total + player:getPerkLevel(Perks.Woodwork);
@@ -1863,104 +1863,104 @@ DTBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
             total = total + player:getPerkLevel(Perks.Trapping);
             total = total + player:getPerkLevel(Perks.PlantScavenging);
             -- MOD DATA = TOTAL
-            player:getModData().DTSlowFastLearner = total;
+            player:getModData().DTEMslowFastLearnerTraits = total;
             -- CHECKS IF THE PLAYER HAS THE NECESSARY TO REMOVE SLOW LEARNER OR OBTAIN FAST LEARNER
-            if player:getModData().DTSlowFastLearner >= 30 and player:HasTrait("SlowLearner") then
+            if player:getModData().DTEMslowFastLearnerTraits >= 30 and player:HasTrait("SlowLearner") then
                 player:getTraits():remove("SlowLearner");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_SlowLearner"), false,
                     HaloTextHelper.getColorGreen());
             end
-            if player:getModData().DTSlowFastLearner >= 50 and not player:HasTrait("FastLearner") then
+            if player:getModData().DTEMslowFastLearnerTraits >= 50 and not player:HasTrait("FastLearner") then
                 player:getTraits():add("FastLearner");
                 HaloTextHelper.addTextWithArrow(player, getText("UI_trait_FastLearner"), true,
                     HaloTextHelper.getColorGreen());
             end
         end
         -- INITIALIZATION FOR WETNESS MOODLE
-        if player:getModData().DTgenerateAColdChance == nil then
-            player:getModData().DTgenerateAColdChance = 0;
+        if player:getModData().DTEMgenerateAColdChance == nil then
+            player:getModData().DTEMgenerateAColdChance = 0;
         end
         -- INITIALIZATION FOR NERVOUS WRECK
-        if player:getModData().DTisNervousWreck == nil then
+        if player:getModData().DTEMisNervousWreckTrait == nil then
             if player:HasTrait("NervousWreck") then
-                player:getModData().DTisNervousWreck = true;
+                player:getModData().DTEMisNervousWreckTrait = true;
             else
-                player:getModData().DTisNervousWreck = false;
+                player:getModData().DTEMisNervousWreckTrait = false;
             end
         end
-        if player:getModData().DTPillsBeta == nil then
-            player:getModData().DTPillsBeta = 0;
+        if player:getModData().DTEMpillsBetaBlockers == nil then
+            player:getModData().DTEMpillsBetaBlockers = 0;
         end
         -- INITIALIZATION FOR MELANCHOLIC
-        if player:getModData().DTisMelancholic == nil then
+        if player:getModData().DTEMisMelancholicTrait == nil then
             if player:HasTrait("Melancholic") then
-                player:getModData().DTisMelancholic = true;
+                player:getModData().DTEMisMelancholicTrait = true;
             else
-                player:getModData().DTisMelancholic = false;
+                player:getModData().DTEMisMelancholicTrait = false;
             end
         end
-        if player:getModData().DTPillsAntiDep == nil then
-            player:getModData().DTPillsAntiDep = 0;
+        if player:getModData().DTEMpillsAntidepressants == nil then
+            player:getModData().DTEMpillsAntidepressants = 0;
         end
         -- INITIALIZATION FOR OVERDOSE 
-        if player:getModData().DTOverdose == nil then
-            player:getModData().DTOverdose = 0;
+        if player:getModData().DTEMoverdose == nil then
+            player:getModData().DTEMoverdose = 0;
         end
         -- INITIALIZATION FOR EMOTIONAL INTELLIGENCE
-        if player:getModData().DTstressIntelligence == nil then
-            player:getModData().DTstressIntelligence = false;
+        if player:getModData().DTEMstressIntelligence == nil then
+            player:getModData().DTEMstressIntelligence = false;
         end
-        if player:getModData().DTunhappynessIntelligence == nil then
-            player:getModData().DTunhappynessIntelligence = false;
+        if player:getModData().DTEMunhappynessIntelligence == nil then
+            player:getModData().DTEMunhappynessIntelligence = false;
         end
-        if player:getModData().DTboredomIntelligence == nil then
-            player:getModData().DTboredomIntelligence = false;
+        if player:getModData().DTEMboredomIntelligence == nil then
+            player:getModData().DTEMboredomIntelligence = false;
         end
-        if player:getModData().DTangerIntelligence == nil then
-            player:getModData().DTangerIntelligence = false;
+        if player:getModData().DTEMangerIntelligence == nil then
+            player:getModData().DTEMangerIntelligence = false;
         end
-        if player:getModData().DTPlantsKnowledge == nil then
-            player:getModData().DTPlantsKnowledge = 0;
+        if player:getModData().DTEMplantsKnowledge == nil then
+            player:getModData().DTEMplantsKnowledge = 0;
         end
         -- INITIALIZATION FOR ALLERGIES
-        if player:getModData().DTFoodAllergy == nil then
-            player:getModData().DTFoodAllergy = 0;
+        if player:getModData().DTEMfoodAllergy == nil then
+            player:getModData().DTEMfoodAllergy = 0;
         end
-        if player:getModData().DTDrugsAllergy == nil then
-            player:getModData().DTDrugsAllergy = 0;
+        if player:getModData().DTEMdrugsAllergy == nil then
+            player:getModData().DTEMdrugsAllergy = 0;
         end
         -- INITIALIZATION FOR PASSING OUT
-        if player:getModData().DTpassingOut == nil then
-            player:getModData().DTpassingOut = 0;
+        if player:getModData().DTEMpassingOut == nil then
+            player:getModData().DTEMpassingOut = 0;
         end
-        if player:getModData().DTpassingOutQuietTime == nil then
-            player:getModData().DTpassingOutQuietTime = 0;
+        if player:getModData().DTEMpassingOutQuietTime == nil then
+            player:getModData().DTEMpassingOutQuietTime = 0;
         end
         -- INITIALIZATION FOR FLIMSY/FRAIL TRAITS
-        if player:getModData().DTCurrentStrXPLevel == nil then
-            player:getModData().DTCurrentStrXPLevel = 0;
+        if player:getModData().DTEMcurrentStrXPLevel == nil then
+            player:getModData().DTEMcurrentStrXPLevel = 0;
         end
         -- INITIALIZATION FOR FLABBY/BRITTLEKNEES
-        if player:getModData().DTCurrentFitXPLevel == nil then
-            player:getModData().DTCurrentFitXPLevel = 0;
+        if player:getModData().DTEMcurrentFitXPLevel == nil then
+            player:getModData().DTEMcurrentFitXPLevel = 0;
         end
         -- INITIALIZATION FOR ADDICTED TO CAFFEINE TRAIT
-        if player:getModData().DTaddictedToCaffeineTrait == nil then
+        if player:getModData().DTEMaddictedToCaffeineTrait == nil then
             if player:HasTrait("AddictedToCaffeine") then
-                player:getModData().DTaddictedToCaffeineTrait = -10080;
+                player:getModData().DTEMaddictedToCaffeineTrait = -10080;
             else
-                player:getModData().DTaddictedToCaffeineTrait = 0;
+                player:getModData().DTEMaddictedToCaffeineTrait = 0;
             end
         end
-        if player:getModData().DTtimeSinceLastCaffeine == nil then
-            player:getModData().DTtimeSinceLastCaffeine = 0;
+        if player:getModData().DTEMtimeSinceLastCaffeine == nil then
+            player:getModData().DTEMtimeSinceLastCaffeine = 0;
         end
-        if player:getModData().DTcaffeineOnBody == nil then
-            player:getModData().DTcaffeineOnBody = 0;
+        if player:getModData().DTEMcaffeineOnBody == nil then
+            player:getModData().DTEMcaffeineOnBody = 0;
         end
     end
 end
 
-Events.OnGameBoot.Add(DTBaseGameCharacterDetails.DoTraits);
-Events.OnGameBoot.Add(DTBaseGameCharacterDetails.DoProfessions);
-Events.OnCreatePlayer.Add(DTBaseGameCharacterDetails.DoNewCharacterInitializations);
+Events.OnGameBoot.Add(DTEMBaseGameCharacterDetails.DoTraits);
+Events.OnGameBoot.Add(DTEMBaseGameCharacterDetails.DoProfessions);
+Events.OnCreatePlayer.Add(DTEMBaseGameCharacterDetails.DoNewCharacterInitializations);

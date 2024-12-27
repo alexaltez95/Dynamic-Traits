@@ -1,7 +1,7 @@
 -- ADDITIONAL EFFECTS TO HEAVY LOAD MOODLE
 -- If the player is with a Heavy Load there are minimum chances of getting a fracture.
-function fracturesIfHeavyLoad(player)
-    --print("DT Logger: running fracturesIfHeavyLoad function");
+function DTEMfracturesIfHeavyLoad(player)
+    --print("DT Logger: running DTEMfracturesIfHeavyLoad function");
 	
     -- The player has Heavy Load and is not in a vehicle
     if player:getMoodles():getMoodleLevel(MoodleType.HeavyLoad) == 4 and player:getVehicle() == nil then
@@ -81,103 +81,103 @@ function fracturesIfHeavyLoad(player)
 end
 
 -- ADDITIONAL EFFECTS TO WETNESS MOODLE
-function expandedWetnessMoodle(player)
-    --print("DT Logger: running expandedWetnessMoodle function");
+function DTEMexpandedWetnessMoodle(player)
+    --print("DT Logger: running DTEMexpandedWetnessMoodle function");
     if player:getMoodles():getMoodleLevel(MoodleType.Wet) == 1 then
-        player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 1;
+        player:getModData().DTEMgenerateAColdChance = player:getModData().DTEMgenerateAColdChance + 1;
     elseif player:getMoodles():getMoodleLevel(MoodleType.Wet) == 2 then
-        player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 2;
+        player:getModData().DTEMgenerateAColdChance = player:getModData().DTEMgenerateAColdChance + 2;
     elseif player:getMoodles():getMoodleLevel(MoodleType.Wet) == 3 then
-        player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 3;
-        DTgenerateACold(player, 500, ZombRand(25, 50));
+        player:getModData().DTEMgenerateAColdChance = player:getModData().DTEMgenerateAColdChance + 3;
+        DTEMgenerateACold(player, 500, ZombRand(25, 50));
     elseif player:getMoodles():getMoodleLevel(MoodleType.Wet) == 4 then
-        player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance + 4;
-        DTgenerateACold(player, 300, ZombRand(25, 50));
+        player:getModData().DTEMgenerateAColdChance = player:getModData().DTEMgenerateAColdChance + 4;
+        DTEMgenerateACold(player, 300, ZombRand(25, 50));
     else
-        player:getModData().DTgenerateAColdChance = player:getModData().DTgenerateAColdChance - 1;
-        if player:getModData().DTgenerateAColdChance < 0 then
-            player:getModData().DTgenerateAColdChance = 0;
+        player:getModData().DTEMgenerateAColdChance = player:getModData().DTEMgenerateAColdChance - 1;
+        if player:getModData().DTEMgenerateAColdChance < 0 then
+            player:getModData().DTEMgenerateAColdChance = 0;
         end
     end
 end
 
 -- ADDITIONAL EFFECTS TO HASACOLD MOODLE
-function expandedHasAColdMoodle(player)
-    --print("DT Logger: running expandedHasAColdMoodle function");
+function DTEMexpandedHasAColdMoodle(player)
+    --print("DT Logger: running DTEMexpandedHasAColdMoodle function");
     if player:getMoodles():getMoodleLevel(MoodleType.HasACold) == 1 then
         -- HEADACHE
-        DTapplyPain(player, ZombRand(20), "Head", ZombRand(30));
+        DTEMapplyPain(player, ZombRand(20), "Head", ZombRand(30));
     elseif player:getMoodles():getMoodleLevel(MoodleType.HasACold) == 2 then
         -- HEADACHE
-        DTapplyPain(player, ZombRand(15), "Head", ZombRand(45));
+        DTEMapplyPain(player, ZombRand(15), "Head", ZombRand(45));
         -- FATIGUE
-        DTincreaseFatigue(player, ZombRand(15), 0.05);
+        DTEMincreaseFatigue(player, ZombRand(15), 0.05);
     elseif player:getMoodles():getMoodleLevel(MoodleType.HasACold) == 3 then
         -- HEADACHE
-        DTapplyPain(player, ZombRand(10), "Head", ZombRand(60));
+        DTEMapplyPain(player, ZombRand(10), "Head", ZombRand(60));
         -- FATIGUE
-        DTincreaseFatigue(player, ZombRand(13), 0.10);
+        DTEMincreaseFatigue(player, ZombRand(13), 0.10);
         -- POISON
-        DTincreaseSickness(player, ZombRand(7), ZombRand(15));
+        DTEMincreaseFoodSickness(player, ZombRand(7), ZombRand(15));
     elseif player:getMoodles():getMoodleLevel(MoodleType.HasACold) == 4 then
         -- HEADACHE
-        DTapplyPain(player, ZombRand(5), "Head", ZombRand(75));
+        DTEMapplyPain(player, ZombRand(5), "Head", ZombRand(75));
         -- FATIGUE
-        DTincreaseFatigue(player, ZombRand(9), 0.13);
+        DTEMincreaseFatigue(player, ZombRand(9), 0.13);
         -- ENDURANCE
-        DTdecreaseEndurance(player, ZombRand(9), 0.13);
+        DTEMdecreaseEndurance(player, ZombRand(9), 0.13);
         -- POISON
-        DTincreaseSickness(player, ZombRand(5), ZombRand(20));
+        DTEMincreaseFoodSickness(player, ZombRand(5), ZombRand(20));
     end
 end
 
 -- ADDITIONAL EFFECTS TO SICK MOODLE
-function expandedSickMoodle(player)
-    --print("DT Logger: running expandedSickMoodle function");
+function DTEMexpandedSicknessMoodle(player)
+    --print("DT Logger: running DTEMexpandedSicknessMoodle function");
     for i = 0, player:getBodyDamage():getBodyParts():size() - 1 do
         local bodyPart = player:getBodyDamage():getBodyParts():get(i);
         if bodyPart:getWoundInfectionLevel() > 0 then
             --print("bodyPart:getWoundInfectionLevel(): " .. bodyPart:getWoundInfectionLevel())
-            DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getWoundInfectionLevel()));
+            DTEMincreaseFoodSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getWoundInfectionLevel()));
             if bodyPart:getDeepWoundTime() > 0 then
                 --print("Deep Wound Time: " .. bodyPart:getDeepWoundTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getDeepWoundTime()));
+                DTEMincreaseFoodSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getDeepWoundTime()));
             elseif bodyPart:getStitchTime() > 0 then
                 --print("Stitch Time: " .. bodyPart:getStitchTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getStitchTime() / 2));
+                DTEMincreaseFoodSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getStitchTime() / 2));
             end
             if bodyPart:getCutTime() > 0 then
                 --print("Cut Time: " .. bodyPart:getCutTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getCutTime()));
+                DTEMincreaseFoodSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getCutTime()));
             end
             if bodyPart:getScratchTime() > 0 then
                 --print("Scratch Time: " .. bodyPart:getScratchTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getScratchTime()));
+                DTEMincreaseFoodSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getScratchTime()));
             end
             -- For those that plays without infection
             if bodyPart:getBiteTime() > 0 then
                 --print("Bite Time: " .. bodyPart:getBiteTime())
-                DTincreaseSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getBiteTime()));
+                DTEMincreaseFoodSicknessByWounds(player, ZombRand(3), ZombRand(bodyPart:getBiteTime()));
             end
         end
         if bodyPart:getDeepWoundTime() > 0 or bodyPart:getStitchTime() > 0 then
-            DTincreaseStress(player, ZombRand(5), 0.15);
+            DTEMincreaseStress(player, ZombRand(5), 0.15);
         end
         if bodyPart:getCutTime() > 0 then
-            DTincreaseStress(player, ZombRand(5), 0.13);
+            DTEMincreaseStress(player, ZombRand(5), 0.13);
         end
         if bodyPart:getScratchTime() > 0 then
-            DTincreaseStress(player, ZombRand(5), 0.10);
+            DTEMincreaseStress(player, ZombRand(5), 0.10);
         end
         -- For those that plays without infection
         if bodyPart:getBiteTime() > 0 then
-            DTincreaseStress(player, ZombRand(5), 0.15);
+            DTEMincreaseStress(player, ZombRand(5), 0.15);
         end
     end
 end
 
-function expandedMoodlesCheckStats(player)
-    --print("DT Logger: running expandedMoodlesCheckStats function");
+function DTEMexpandedMoodlesCheckStats(player)
+    --print("DT Logger: running DTEMexpandedMoodlesCheckStats function");
 
     -- GETTING CURRENT STATS
     local currentDrunkeness = player:getStats():getDrunkenness();
@@ -186,52 +186,52 @@ function expandedMoodlesCheckStats(player)
     local currentStress = player:getStats():getStress();
     
     -- INCREASING ANGRY WHEN BEING DRUNK
-    DTincreaseAnger(player, ZombRand(30), currentDrunkeness / 100);
+    DTEMincreaseAnger(player, ZombRand(30), currentDrunkeness / 100);
 
     -- INCREASING STRESS & UNHAPPYNESS WHEN BEING ANGRY
-    DTincreaseStress(player, ZombRand(20), currentAnger / 10);
-    DTincreaseUnhappiness(player, ZombRand(30), currentAnger * 10);
+    DTEMincreaseStress(player, ZombRand(20), currentAnger / 10);
+    DTEMincreaseUnhappiness(player, ZombRand(30), currentAnger * 10);
 
     -- INCREASING WETNESS WHEN BEING PANICKED
-    DTincreaseWetness(player, ZombRand(30), currentPanic / 10);
+    DTEMincreaseWetness(player, ZombRand(30), currentPanic / 10);
 
     -- INCREASING WETNESS WHEN BEING STRESSED
-    DTincreaseWetness(player, ZombRand(30), currentStress * 10);
+    DTEMincreaseWetness(player, ZombRand(30), currentStress * 10);
 
     -- PASSING OUT MECHANIC
     if player:getMoodles():getMoodleLevel(MoodleType.Tired) == 4 and player:getMoodles():getMoodleLevel(MoodleType.Panic) == 0 and
             not player:isAsleep() and player:getMoodles():getMoodleLevel(MoodleType.Hypothermia) < 3 then
         if (ZombRand(3)) == 0 then
-            player:getModData().DTpassingOut = player:getModData().DTpassingOut + ZombRand(3) + (DTluckyUnluckyModifier(player, 3) * -1) + 1;
+            player:getModData().DTEMpassingOut = player:getModData().DTEMpassingOut + ZombRand(3) + (DTEMluckyUnluckyModifier(player, 3) * -1) + 1;
         end
-        --print("player:getModData().DTpassingOut: " .. player:getModData().DTpassingOut);
-        if player:getModData().DTpassingOut >= 125 then
+        --print("player:getModData().DTEMpassingOut: " .. player:getModData().DTEMpassingOut);
+        if player:getModData().DTEMpassingOut >= 125 then
             --print("Player reached the Pass out threshold");
             -- If the player player is not Running, Sprinting or Walking, then force to sleep
             if not player:isPlayerMoving() and not player:isRunning() and not player:isSprinting() and not player:isAiming() then
                 --print("Player is not moving or aiming, increasing quiet time");
                 --ISWorldObjectContextMenu.onSleepWalkToComplete(player:getPlayerNum(), nil)
-                player:getModData().DTpassingOutQuietTime = player:getModData().DTpassingOutQuietTime + 1;
-                --print("player:getModData().DTpassingOutQuietTime: " .. player:getModData().DTpassingOutQuietTime);
-                if player:getModData().DTpassingOutQuietTime > 7 then
+                player:getModData().DTEMpassingOutQuietTime = player:getModData().DTEMpassingOutQuietTime + 1;
+                --print("player:getModData().DTEMpassingOutQuietTime: " .. player:getModData().DTEMpassingOutQuietTime);
+                if player:getModData().DTEMpassingOutQuietTime > 7 then
                     --print("Player is not moving or aiming, and was quiet for a while. Forcing player to sleep");
                     player:setAsleep(true);
                     UIManager.setFadeBeforeUI(player:getPlayerNum(), true)
                     UIManager.FadeOut(player:getPlayerNum(), 1)
-                    player:getModData().DTpassingOut = 0;
-                    player:getModData().DTpassingOutQuietTime = 0;
+                    player:getModData().DTEMpassingOut = 0;
+                    player:getModData().DTEMpassingOutQuietTime = 0;
                 end
             else
                 --print("The player is not quiet, can't fall asleep");
-                player:getModData().DTpassingOutQuietTime = 0;
-                --print("player:getModData().DTpassingOutQuietTime: " .. player:getModData().DTpassingOutQuietTime);
+                player:getModData().DTEMpassingOutQuietTime = 0;
+                --print("player:getModData().DTEMpassingOutQuietTime: " .. player:getModData().DTEMpassingOutQuietTime);
             end
         end
     else
-        --print("player:getModData().DTpassingOut: " .. player:getModData().DTpassingOut);
-        player:getModData().DTpassingOut = player:getModData().DTpassingOut - 1 - player:getMoodles():getMoodleLevel(MoodleType.Panic);
-        if player:getModData().DTpassingOut < 0 then
-            player:getModData().DTpassingOut = 0;
+        --print("player:getModData().DTEMpassingOut: " .. player:getModData().DTEMpassingOut);
+        player:getModData().DTEMpassingOut = player:getModData().DTEMpassingOut - 1 - player:getMoodles():getMoodleLevel(MoodleType.Panic);
+        if player:getModData().DTEMpassingOut < 0 then
+            player:getModData().DTEMpassingOut = 0;
         end
     end
 end

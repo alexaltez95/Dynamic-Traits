@@ -10,7 +10,7 @@ function DTEMtraitsGainsByBodyConditions(player)
         if player:HasTrait("Flimsy") then
             player:getTraits():remove("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), false, HaloTextHelper.getColorGreen());
-            if player:getModData().DTCurrentStrXPLevel == 0 then
+            if player:getModData().DTEMcurrentStrXPLevel == 0 then
                 DTEMsaveCurrentStrXPLevel(player);
             end
             player:LevelPerk(Perks.Strength);
@@ -20,15 +20,15 @@ function DTEMtraitsGainsByBodyConditions(player)
         if not player:HasTrait("Frail") then
             player:getTraits():add("Frail");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Frail"), true, HaloTextHelper.getColorRed());
-            if player:getModData().DTCurrentStrXPLevel == 0 then
+            if player:getModData().DTEMcurrentStrXPLevel == 0 then
                 DTEMsaveCurrentStrXPLevel(player);
             end
             player:LoseLevel(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
             player:LoseLevel(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-            player:getXp():AddXP(Perks.Strength, player:getModData().DTCurrentStrXPLevel);
-            player:getModData().DTCurrentStrXPLevel = 0;
+            player:getXp():AddXP(Perks.Strength, player:getModData().DTEMcurrentStrXPLevel);
+            player:getModData().DTEMcurrentStrXPLevel = 0;
         end
         if player:HasTrait("Athletic") then
             if player:HasTrait("Asthmatic") then
@@ -84,7 +84,7 @@ function DTEMtraitsGainsByBodyConditions(player)
         if player:HasTrait("Frail") then
             player:getTraits():remove("Frail");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Frail"), false, HaloTextHelper.getColorGreen());
-            if player:getModData().DTCurrentStrXPLevel == 0 then
+            if player:getModData().DTEMcurrentStrXPLevel == 0 then
                 DTEMsaveCurrentStrXPLevel(player);
             end
             player:LevelPerk(Perks.Strength);
@@ -117,13 +117,13 @@ function DTEMtraitsGainsByBodyConditions(player)
         if not player:HasTrait("Flimsy") then
             player:getTraits():add("Flimsy");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flimsy"), true, HaloTextHelper.getColorRed());
-            if player:getModData().DTCurrentStrXPLevel == 0 then
+            if player:getModData().DTEMcurrentStrXPLevel == 0 then
                 DTEMsaveCurrentStrXPLevel(player);
             end
             player:LoseLevel(Perks.Strength);
             player:getXp():setXPToLevel(Perks.Strength, player:getPerkLevel(Perks.Strength));
-            player:getXp():AddXP(Perks.Strength, player:getModData().DTCurrentStrXPLevel);
-            player:getModData().DTCurrentStrXPLevel = 0;
+            player:getXp():AddXP(Perks.Strength, player:getModData().DTEMcurrentStrXPLevel);
+            player:getModData().DTEMcurrentStrXPLevel = 0;
         end
         --- If "Strong" or "Stout" are not present "LigthEater" is obtained, otherwise it is removed ---
         if player:HasTrait("Strong") or player:HasTrait("Stout") then
@@ -311,7 +311,7 @@ function DTEMtraitsGainsByBodyConditions(player)
         if player:HasTrait("BrittleKnees") then
             player:getTraits():remove("BrittleKnees");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_BrittleKnees"), false, HaloTextHelper.getColorGreen());
-            if player:getModData().DTCurrentFitXPLevel == 0 then
+            if player:getModData().DTEMcurrentFitXPLevel == 0 then
                 DTEMsaveCurrentFitXPLevel(player);
             end
             player:LevelPerk(Perks.Fitness);
@@ -335,13 +335,13 @@ function DTEMtraitsGainsByBodyConditions(player)
         if not player:HasTrait("Flabby") then
             player:getTraits():add("Flabby");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flabby"), true, HaloTextHelper.getColorRed());
-            if player:getModData().DTCurrentFitXPLevel == 0 then
+            if player:getModData().DTEMcurrentFitXPLevel == 0 then
                 DTEMsaveCurrentFitXPLevel(player);
             end
             player:LoseLevel(Perks.Fitness);
             player:getXp():setXPToLevel(Perks.Fitness, player:getPerkLevel(Perks.Fitness));
-            player:getXp():AddXP(Perks.Fitness, player:getModData().DTCurrentFitXPLevel);
-            player:getModData().DTCurrentFitXPLevel = 0;
+            player:getXp():AddXP(Perks.Fitness, player:getModData().DTEMcurrentFitXPLevel);
+            player:getModData().DTEMcurrentFitXPLevel = 0;
         end
         if not player:HasTrait("HeartyAppitite") then
             player:getTraits():add("HeartyAppitite");
@@ -400,7 +400,7 @@ function DTEMtraitsGainsByBodyConditions(player)
         if player:HasTrait("Flabby") then
             player:getTraits():remove("Flabby");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Flabby"), false, HaloTextHelper.getColorGreen());
-            if player:getModData().DTCurrentFitXPLevel == 0 then
+            if player:getModData().DTEMcurrentFitXPLevel == 0 then
                 DTEMsaveCurrentFitXPLevel(player);
             end
             player:LevelPerk(Perks.Fitness);
@@ -410,15 +410,15 @@ function DTEMtraitsGainsByBodyConditions(player)
         if not player:HasTrait("BrittleKnees") then
             player:getTraits():add("BrittleKnees");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_BrittleKnees"), true, HaloTextHelper.getColorRed());
-            if player:getModData().DTCurrentFitXPLevel == 0 then
+            if player:getModData().DTEMcurrentFitXPLevel == 0 then
                 DTEMsaveCurrentFitXPLevel(player);
             end
             player:LoseLevel(Perks.Fitness);
             player:getXp():setXPToLevel(Perks.Fitness, player:getPerkLevel(Perks.Fitness));
             player:LoseLevel(Perks.Fitness);
             player:getXp():setXPToLevel(Perks.Fitness, player:getPerkLevel(Perks.Fitness));
-            player:getXp():AddXP(Perks.Fitness, player:getModData().DTCurrentFitXPLevel);
-            player:getModData().DTCurrentFitXPLevel = 0;
+            player:getXp():AddXP(Perks.Fitness, player:getModData().DTEMcurrentFitXPLevel);
+            player:getModData().DTEMcurrentFitXPLevel = 0;
         end
         if not player:HasTrait("HeartyAppitite") then
             player:getTraits():add("HeartyAppitite");
@@ -484,8 +484,8 @@ function DTEMsaveCurrentStrXPLevel(player)
         currentLevelXP = currentLevelXP - DTEMXPPerLevel[i]
         --print("Current Level XP: " .. currentLevelXP)
     end
-    player:getModData().DTCurrentStrXPLevel = currentLevelXP;
-    --print("player:getModData().DTCurrentStrXPLevel: " .. player:getModData().DTCurrentStrXPLevel);
+    player:getModData().DTEMcurrentStrXPLevel = currentLevelXP;
+    --print("player:getModData().DTEMcurrentStrXPLevel: " .. player:getModData().DTEMcurrentStrXPLevel);
 end
 
 function DTEMsaveCurrentFitXPLevel(player)
@@ -498,6 +498,6 @@ function DTEMsaveCurrentFitXPLevel(player)
         currentLevelXP = currentLevelXP - DTEMXPPerLevel[i]
         --print("Current Level XP: " .. currentLevelXP)
     end
-    player:getModData().DTCurrentFitXPLevel = currentLevelXP;
-    --print("player:getModData().DTCurrentStrXPLevel: " .. player:getModData().DTCurrentFitXPLevel);
+    player:getModData().DTEMcurrentFitXPLevel = currentLevelXP;
+    --print("player:getModData().DTEMcurrentStrXPLevel: " .. player:getModData().DTEMcurrentFitXPLevel);
 end

@@ -1,6 +1,6 @@
 -- Gain trait "Herbalist" when the "Herbalist" recipe is read.
-function traitsByRecipes(player)
-    --print("DT Logger: running traitsByRecipes function");
+function DTEMtraitsByRecipes(player)
+    --print("DT Logger: running DTEMtraitsByRecipes function");
     local playerRecipes = player:getKnownRecipes();
     --[[ if playerRecipes:contains("Herbalist") and not player:HasTrait("Herbalist") and not player:HasTrait("Herbalist2") then
         player:getTraits():add("Herbalist");

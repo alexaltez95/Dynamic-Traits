@@ -3,28 +3,28 @@ function DTEMsmokerTrait(player)
     --print("DT Logger: running smokerTrait function");
     local currentTimeSinceLastSmoke = player:getTimeSinceLastSmoke();
     if currentTimeSinceLastSmoke == 10 then
-        player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + 1;
+        player:getModData().DTEMdaysSinceLastSmoke = player:getModData().DTEMdaysSinceLastSmoke + 1;
         if ZombRand(25) == 0 then
-            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + DTluckyUnluckyModifier(player, 7);
+            player:getModData().DTEMdaysSinceLastSmoke = player:getModData().DTEMdaysSinceLastSmoke + DTEMluckyUnluckyModifier(player, 7);
         end
     else
-        player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke - 5;
+        player:getModData().DTEMdaysSinceLastSmoke = player:getModData().DTEMdaysSinceLastSmoke - 5;
         if ZombRand(25) == 0 then
-            player:getModData().DTdaysSinceLastSmoke = player:getModData().DTdaysSinceLastSmoke + DTluckyUnluckyModifier(player, 7);
+            player:getModData().DTEMdaysSinceLastSmoke = player:getModData().DTEMdaysSinceLastSmoke + DTEMluckyUnluckyModifier(player, 7);
         end
     end
     -- CHECK THE VALUE TO KEEP IT INTO THE LIMITS
-    if player:getModData().DTdaysSinceLastSmoke < 0 then
-        player:getModData().DTdaysSinceLastSmoke = 0;
+    if player:getModData().DTEMdaysSinceLastSmoke < 0 then
+        player:getModData().DTEMdaysSinceLastSmoke = 0;
     end
     -- CHECK IF THE PLAYER ACHIEVED THE REQUIREMENTS TO REMOVE SMOKER
-    if player:getModData().DTdaysSinceLastSmoke >= 1080 then
+    if player:getModData().DTEMdaysSinceLastSmoke >= 1080 then
         player:setTimeSinceLastSmoke(0);
         player:getStats():setStressFromCigarettes(0);
         player:getTraits():remove("Smoker");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Smoker"), false, HaloTextHelper.getColorGreen());
     end
-    --print("DT Logger: DTdaysSinceLastSmoke value is " .. player:getModData().DTdaysSinceLastSmoke);
+    --print("DT Logger: DTdaysSinceLastSmoke value is " .. player:getModData().DTEMdaysSinceLastSmoke);
 end
 
 function DTEMsmokerCough(player)
@@ -40,133 +40,133 @@ end
 
 -- ALCOHOLIC TRAIT
 function DTEMalcoholicTrait(player)
-    --print("DT Logger: running alcoholicTrait function");
+    --print("DT Logger: running DTEMalcoholicTrait function");
     if player:getMoodles():getMoodleLevel(MoodleType.Drunk) == 0 then
-        player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait + 1;
-        player:getModData().DTtimeSinceLastDrink = player:getModData().DTtimeSinceLastDrink + 1;
+        player:getModData().DTEMalcoholicTrait = player:getModData().DTEMalcoholicTrait + 1;
+        player:getModData().DTEMtimeSinceLastDrink = player:getModData().DTEMtimeSinceLastDrink + 1;
         -- Checks if the player has the Alcoholic trait
         if player:HasTrait("Alcoholic") then
             -- Checks if the player haven't drink for at least 24 hours
-            if player:getModData().DTtimeSinceLastDrink > 1440 then
+            if player:getModData().DTEMtimeSinceLastDrink > 1440 then
                 --print("Apply effects for more than 24 hours")
                 -- ANGER
-                DTincreaseAnger(player, ZombRand(60), 0.20);
+                DTEMincreaseAnger(player, ZombRand(60), 0.20);
                 -- STRESS
-                DTincreaseStress(player, ZombRand(55), 0.10);
+                DTEMincreaseStress(player, ZombRand(55), 0.10);
                 -- UNHAPPYNESS
-                DTincreaseUnhappiness(player, ZombRand(60), 3);
+                DTEMincreaseUnhappiness(player, ZombRand(60), 3);
             end
             -- Checks if the player haven't drink for at least 48 hours
-            if player:getModData().DTtimeSinceLastDrink > 2880 then
+            if player:getModData().DTEMtimeSinceLastDrink > 2880 then
                 --print("Apply effects for more than 48 hours")
                 -- FATIGUE
-                DTincreaseFatigue(player, ZombRand(70), 0.05);
+                DTEMincreaseFatigue(player, ZombRand(70), 0.05);
                 -- HEADACHE
-                DTapplyPain(player, ZombRand(180), "Head", ZombRand(75));
+                DTEMapplyPain(player, ZombRand(180), "Head", ZombRand(75));
             end
             -- Checks if the player haven't drink for at least 72 hours
-            if player:getModData().DTtimeSinceLastDrink > 4320 then
+            if player:getModData().DTEMtimeSinceLastDrink > 4320 then
                 --print("Apply effects for more than 72 hours")
                 -- POISON
-                DTincreaseSickness(player, ZombRand(70), ZombRand(15));
+                DTEMincreaseFoodSickness(player, ZombRand(70), ZombRand(15));
             end
         end
     else
-        player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait - (player:getMoodles():getMoodleLevel(MoodleType.Drunk) * 3);
-        player:getModData().DTtimeSinceLastDrink = 0;
+        player:getModData().DTEMalcoholicTrait = player:getModData().DTEMalcoholicTrait - (player:getMoodles():getMoodleLevel(MoodleType.Drunk) * 3);
+        player:getModData().DTEMtimeSinceLastDrink = 0;
     end
     if ZombRand(30) == 0 then
-        player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait + DTluckyUnluckyModifier(player, 30);
+        player:getModData().DTEMalcoholicTrait = player:getModData().DTEMalcoholicTrait + DTEMluckyUnluckyModifier(player, 30);
     end
 
     -- Checks the value too keep it between the limits
-    if player:getModData().DTtimeSinceLastDrink > 4500 then
-        player:getModData().DTtimeSinceLastDrink = 4500;
+    if player:getModData().DTEMtimeSinceLastDrink > 4500 then
+        player:getModData().DTEMtimeSinceLastDrink = 4500;
     end
-    if player:getModData().DTalcoholicTrait > 50000 then
-        player:getModData().DTalcoholicTrait = 50000;
-    elseif player:getModData().DTalcoholicTrait < -50000 then
-        player:getModData().DTalcoholicTrait = -50000;
+    if player:getModData().DTEMalcoholicTrait > 50000 then
+        player:getModData().DTEMalcoholicTrait = 50000;
+    elseif player:getModData().DTEMalcoholicTrait < -50000 then
+        player:getModData().DTEMalcoholicTrait = -50000;
     end
     -- Checks if the player achieved the requirements to remove/obtain Alcoholic
-    if player:HasTrait("Alcoholic") and player:getModData().DTalcoholicTrait > 44640 then
+    if player:HasTrait("Alcoholic") and player:getModData().DTEMalcoholicTrait > 44640 then
         player:getTraits():remove("Alcoholic");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Alcoholic"), false, HaloTextHelper.getColorGreen());
-    elseif not player:HasTrait("Alcoholic") and player:getModData().DTalcoholicTrait < -44640 then
+    elseif not player:HasTrait("Alcoholic") and player:getModData().DTEMalcoholicTrait < -44640 then
         player:getTraits():add("Alcoholic");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Alcoholic"), true, HaloTextHelper.getColorRed());
     end
-    --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait);
-    --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTtimeSinceLastDrink);
+    --print("DT Logger: DTEMalcoholicTrait value is " .. player:getModData().DTEMalcoholicTrait);
+    --print("DT Logger: DTEMtimeSinceLastDrink value is " .. player:getModData().DTEMtimeSinceLastDrink);
 end
 
 -- ADDICTED TO CAFFEINE TRAIT
 function DTEMaddictedToCaffeineTrait(player)
-    --print("DT Logger: running addictedToCaffeineTrait function");
-    player:getModData().DTtimeSinceLastCaffeine = player:getModData().DTtimeSinceLastCaffeine + 1;
-    player:getModData().DTcaffeineOnBody = player:getModData().DTcaffeineOnBody - 1;
+    --print("DT Logger: running DTEMaddictedToCaffeineTrait function");
+    player:getModData().DTEMtimeSinceLastCaffeine = player:getModData().DTEMtimeSinceLastCaffeine + 1;
+    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody - 1;
     -- Caffeine on body, progressing to obtain the trait
-    if player:getModData().DTcaffeineOnBody > 0 then
+    if player:getModData().DTEMcaffeineOnBody > 0 then
         --print("Caffeine on body")
-        player:getModData().DTaddictedToCaffeineTrait = player:getModData().DTaddictedToCaffeineTrait - 1;
+        player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait - 1;
         -- Caffeine on body and the trait is present, decreasing stress, anger and fatigue.
         if player:HasTrait("AddictedToCaffeine") then
             --print("The trait is present, positively affecting the player")
-            DTdecreaseStress(player, 0.01);
-            DTdecreaseAnger(player, 0.01);
-            DTdecreaseFatigue(player, ZombRand(10), 0.01);
+            DTEMdecreaseStress(player, 0.01);
+            DTEMdecreaseAnger(player, 0.01);
+            DTEMdecreaseFatigue(player, ZombRand(10), 0.01);
         end
     -- 24 hours without caffeine, progressing to remove the trait
-    elseif player:getModData().DTtimeSinceLastCaffeine > 1440 then
+    elseif player:getModData().DTEMtimeSinceLastCaffeine > 1440 then
         --print("More than 24 hours without caffeine")
-        player:getModData().DTaddictedToCaffeineTrait = player:getModData().DTaddictedToCaffeineTrait + 1;
+        player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + 1;
         -- 24 hours without caffeine and the trait is present, increasing stress, anger and fatigue.
         if player:HasTrait("AddictedToCaffeine") then
             --print("Trait is present, negatively affecting the player")
-            DTincreaseStress(player, ZombRand(90),0.15);
-            DTincreaseAnger(player, ZombRand(90),0.15);
+            DTEMincreaseStress(player, ZombRand(90),0.15);
+            DTEMincreaseAnger(player, ZombRand(90),0.15);
             -- During the day the fatigue increases
             if getGameTime():getHour() > 6 and getGameTime():getHour() < 20 and
-            player:getModData().DTtimeSinceLastCaffeine > 1440 and player:getModData().DTtimeSinceLastCaffeine < 7200 then
+            player:getModData().DTEMtimeSinceLastCaffeine > 1440 and player:getModData().DTEMtimeSinceLastCaffeine < 7200 then
                 --print("Day hour, increasing fatigue")
-                DTincreaseFatigue(player, ZombRand(45), 0.01);
+                DTEMincreaseFatigue(player, ZombRand(45), 0.01);
             end
-            DTapplyPain(player, ZombRand(360), "Head", ZombRand(75));
+            DTEMapplyPain(player, ZombRand(360), "Head", ZombRand(75));
         end
     end
 
     -- Between 24 and 120 hours without caffeine being an addicted. During the night the fatigue decreases (Insomnia).
     if player:HasTrait("AddictedToCaffeine") then
         if (getGameTime():getHour() <= 6 or getGameTime():getHour() >= 20) and
-        player:getModData().DTtimeSinceLastCaffeine > 1440 and player:getModData().DTtimeSinceLastCaffeine < 7200 then
+        player:getModData().DTEMtimeSinceLastCaffeine > 1440 and player:getModData().DTEMtimeSinceLastCaffeine < 7200 then
             --print("Night hour, decreasing fatigue")
-            DTdecreaseFatigue(player, ZombRand(30), 0.01);
+            DTEMdecreaseFatigue(player, ZombRand(30), 0.01);
         end
     end
 
     -- Checks the values too keep them between the limits
-    if player:getModData().DTcaffeineOnBody < 0 then
-        player:getModData().DTcaffeineOnBody = 0;
+    if player:getModData().DTEMcaffeineOnBody < 0 then
+        player:getModData().DTEMcaffeineOnBody = 0;
     end
-    if player:getModData().DTtimeSinceLastCaffeine > 7500 then
-        player:getModData().DTtimeSinceLastCaffeine = 7500;
+    if player:getModData().DTEMtimeSinceLastCaffeine > 7500 then
+        player:getModData().DTEMtimeSinceLastCaffeine = 7500;
     end
-    if player:getModData().DTaddictedToCaffeineTrait > 14400 then
-        player:getModData().DTaddictedToCaffeineTrait = 14400;
-    elseif player:getModData().DTaddictedToCaffeineTrait < -14400 then
-        player:getModData().DTaddictedToCaffeineTrait = -14400;
+    if player:getModData().DTEMaddictedToCaffeineTrait > 14400 then
+        player:getModData().DTEMaddictedToCaffeineTrait = 14400;
+    elseif player:getModData().DTEMaddictedToCaffeineTrait < -14400 then
+        player:getModData().DTEMaddictedToCaffeineTrait = -14400;
     end
 
     -- Checks the values to see if the player can obtain or remove the trait
-    if player:HasTrait("AddictedToCaffeine") and player:getModData().DTaddictedToCaffeineTrait > 10080 then
+    if player:HasTrait("AddictedToCaffeine") and player:getModData().DTEMaddictedToCaffeineTrait > 10080 then
         player:getTraits():remove("AddictedToCaffeine");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AddictedToCaffeine"), false, HaloTextHelper.getColorGreen());
-    elseif not player:HasTrait("AddictedToCaffeine") and player:getModData().DTaddictedToCaffeineTrait < -10080 then
+    elseif not player:HasTrait("AddictedToCaffeine") and player:getModData().DTEMaddictedToCaffeineTrait < -10080 then
         player:getTraits():add("AddictedToCaffeine");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AddictedToCaffeine"), true, HaloTextHelper.getColorRed());
     end
 
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTaddictedToCaffeineTrait);
+    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
+    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
+    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
 end

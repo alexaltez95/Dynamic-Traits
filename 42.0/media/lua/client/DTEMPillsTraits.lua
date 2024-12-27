@@ -11,22 +11,22 @@ function ISTakePillAction:perform()
     local player = self.character;
     local pill = self.item;
     -- ANTIDEPRESSANTS
-    if pill:getType() == "PillsAntiDep" and player:getModData().DTisMelancholic == true then
-        player:getModData().DTPillsAntiDep = player:getModData().DTPillsAntiDep - 48;
-        if player:getModData().DTPillsAntiDep < 0 then
-            player:getModData().DTPillsAntiDep = 0;
+    if pill:getType() == "PillsAntiDep" and player:getModData().DTEMisMelancholicTrait == true then
+        player:getModData().DTEMpillsAntidepressants = player:getModData().DTEMpillsAntidepressants - 48;
+        if player:getModData().DTEMpillsAntidepressants < 0 then
+            player:getModData().DTEMpillsAntidepressants = 0;
         end
-        if player:getModData().DTPillsAntiDep <= 48 and player:HasTrait("Melancholic") then
+        if player:getModData().DTEMpillsAntidepressants <= 48 and player:HasTrait("Melancholic") then
             player:getTraits():remove("Melancholic");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Melancholic"), false, HaloTextHelper.getColorGreen());
         end
     -- BETABLOCKERS
-    elseif pill:getType() == "PillsBeta" and player:getModData().DTisNervousWreck == true then
-        player:getModData().DTPillsBeta = player:getModData().DTPillsBeta - 48;
-        if player:getModData().DTPillsBeta < 0 then
-            player:getModData().DTPillsBeta = 0;
+    elseif pill:getType() == "PillsBeta" and player:getModData().DTEMisNervousWreckTrait == true then
+        player:getModData().DTEMpillsBetaBlockers = player:getModData().DTEMpillsBetaBlockers - 48;
+        if player:getModData().DTEMpillsBetaBlockers < 0 then
+            player:getModData().DTEMpillsBetaBlockers = 0;
         end
-        if player:getModData().DTPillsBeta <= 48 and player:HasTrait("NervousWreck") then
+        if player:getModData().DTEMpillsBetaBlockers <= 48 and player:HasTrait("NervousWreck") then
             player:getTraits():remove("NervousWreck");
             HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NervousWreck"), false, HaloTextHelper.getColorGreen());
         end
@@ -45,12 +45,12 @@ function ISTakePillAction:perform()
         end
     end
 
-    --print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose);
-    --print("DT Logger: DTDrugsAllergy value is " .. player:getModData().DTDrugsAllergy);
+    --print("DT Logger: DTOverdose value is " .. player:getModData().DTEMoverdose);
+    --print("DT Logger: DTDrugsAllergy value is " .. player:getModData().DTEMdrugsAllergy);
 end
 
-function checkReduceInfectionPower(player)
-    --print("DT Logger: running checkReduceInfectionPower function");
+function DTEMcheckReduceInfectionPower(player)
+    --print("DT Logger: running DTEMcheckReduceInfectionPower function");
     if player:getReduceInfectionPower() > 0 and player:HasTrait("PillsAllergy") then
         if ZombRand(9) == 0 then
             DTDrugsAllergy.allergyIncrease(player, (player:getReduceInfectionPower() / 4));
@@ -58,57 +58,57 @@ function checkReduceInfectionPower(player)
     end
 end
 
-function nervousWreckTrait(player)
-    --print("DT Logger: running nervousWreckTrait function");
-    player:getModData().DTPillsBeta = player:getModData().DTPillsBeta + 1;
-    if player:getModData().DTPillsBeta > 240 then
-        player:getModData().DTPillsBeta = 240;
+function DTEMnervousWreckTrait(player)
+    --print("DT Logger: running DTEMnervousWreckTrait function");
+    player:getModData().DTEMpillsBetaBlockers = player:getModData().DTEMpillsBetaBlockers + 1;
+    if player:getModData().DTEMpillsBetaBlockers > 240 then
+        player:getModData().DTEMpillsBetaBlockers = 240;
     end
-    if player:getModData().DTPillsBeta > 48 and not player:HasTrait("NervousWreck") then
+    if player:getModData().DTEMpillsBetaBlockers > 48 and not player:HasTrait("NervousWreck") then
         player:getTraits():add("NervousWreck");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_NervousWreck"), true, HaloTextHelper.getColorRed());
     end
     if player:HasTrait("NervousWreck") then
-        DTincreaseStress(player, 0, 0.1);
+        DTEMincreaseStress(player, 0, 0.1);
     end
-    --print("DT Logger: DTPillsBeta value is " .. player:getModData().DTPillsBeta);
+    --print("DT Logger: DTPillsBeta value is " .. player:getModData().DTEMpillsBetaBlockers);
 end
 
-function melancholicTrait(player)
-    --print("DT Logger: running melancholicTrait function");
-    player:getModData().DTPillsAntiDep = player:getModData().DTPillsAntiDep + 1;
-    if player:getModData().DTPillsAntiDep > 240 then
-        player:getModData().DTPillsAntiDep = 240;
+function DTEMmelancholicTrait(player)
+    --print("DT Logger: running DTEMmelancholicTrait function");
+    player:getModData().DTEMpillsAntidepressants = player:getModData().DTEMpillsAntidepressants + 1;
+    if player:getModData().DTEMpillsAntidepressants > 240 then
+        player:getModData().DTEMpillsAntidepressants = 240;
     end
-    if player:getModData().DTPillsAntiDep > 48 and not player:HasTrait("Melancholic") then
+    if player:getModData().DTEMpillsAntidepressants > 48 and not player:HasTrait("Melancholic") then
         player:getTraits():add("Melancholic");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_Melancholic"), true, HaloTextHelper.getColorRed());
     end
     if player:HasTrait("Melancholic") then
-        DTincreaseUnhappiness(player, 0, 3);
+        DTEMincreaseUnhappiness(player, 0, 3);
     end
-    --print("DT Logger: DTPillsAntiDep value is " .. player:getModData().DTPillsAntiDep);
+    --print("DT Logger: DTPillsAntiDep value is " .. player:getModData().DTEMpillsAntidepressants);
 end
 
-function pillsTraitsDevelopment(player)
-    --print("DT Logger: running pillsTraitsDevelopment function");
+function DTEMpillsTraitsDevelopment(player)
+    --print("DT Logger: running DTEMpillsTraitsDevelopment function");
     if player:getHoursSurvived() > 168 then
-        if player:getModData().DTisMelancholic == false and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) ~= 0 then
+        if player:getModData().DTEMisMelancholicTrait == false and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) ~= 0 then
             local range = player:getHoursSurvived() / player:getMoodles():getMoodleLevel(MoodleType.Unhappy);
             --print("Hours survived: " .. player:getHoursSurvived());
             --print("Unhappy moodle level: " .. player:getMoodles():getMoodleLevel(MoodleType.Unhappy));
             --print("Range: " .. range);
             if ZombRand(range) == 0 then
-                player:getModData().DTisMelancholic = true;
+                player:getModData().DTEMisMelancholicTrait = true;
             end
         end
-        if player:getModData().DTisNervousWreck == false and player:getMoodles():getMoodleLevel(MoodleType.Stress) ~= 0 then
+        if player:getModData().DTEMisNervousWreckTrait == false and player:getMoodles():getMoodleLevel(MoodleType.Stress) ~= 0 then
             local range = player:getHoursSurvived() / player:getMoodles():getMoodleLevel(MoodleType.Stress);
             --print("Hours survived: " .. player:getHoursSurvived());
             --print("Stress moodle level: " .. player:getMoodles():getMoodleLevel(MoodleType.Stress));
             --print("Range: " .. range);
             if ZombRand(range) == 0 then
-                player:getModData().DTisNervousWreck = true;
+                player:getModData().DTEMisNervousWreckTrait = true;
             end
         end
     end

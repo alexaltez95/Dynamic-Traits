@@ -3,15 +3,15 @@ function ISFishingAction:perform()
     vanillaFishingAction(self);
     local player = self.character;
     if player:HasTrait("Fishing") then
-        DTdecreaseStress(player, 0.07);
-        DTdecreaseUnhappiness(player, 7);
-        DTdecreaseStressFromCigarettes(player, 1);
-        DTdecreaseAnger(player, 0.07);
+        DTEMdecreaseStress(player, 0.07);
+        DTEMdecreaseUnhappiness(player, 7);
+        DTEMdecreaseStressFromCigarettes(player, 1);
+        DTEMdecreaseAnger(player, 0.07);
     end
     if player:getDescriptor():getProfession() == "fisherman" then 
-        DTdecreaseStress(player, 0.15);
-        DTdecreaseUnhappiness(player, 15);
-        DTdecreaseStressFromCigarettes(player, 1);
-        DTdecreaseAnger(player, 0.15);
+        DTEMdecreaseStress(player, 0.15);
+        DTEMdecreaseUnhappiness(player, 15);
+        DTEMdecreaseStressFromCigarettes(player, 1);
+        DTEMdecreaseAnger(player, 0.15);
     end
 end ]]

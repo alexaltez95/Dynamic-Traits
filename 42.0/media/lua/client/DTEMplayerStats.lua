@@ -1,5 +1,5 @@
-function DTincreaseSickness(player, chance, poison)
-    --print("DT Logger: running DTincreaseSickness function");
+function DTEMincreaseFoodSickness(player, chance, poison)
+    --print("DT Logger: running DTEMincreaseFoodSickness function");
     --print("DT Logger: Chance: " .. chance);
     --print("DT Logger: Poison: " .. poison);
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
@@ -46,10 +46,10 @@ function DTincreaseSickness(player, chance, poison)
     end
 end
 
-function DTincreaseSicknessByWounds(player, chance, poison)
+function DTEMincreaseFoodSicknessByWounds(player, chance, poison)
     --print("DT Logger: Chance: " .. chance);
     --print("DT Logger: Poison: " .. poison);
-    --print("DT Logger: running DTincreaseSicknessByWounds function");
+    --print("DT Logger: running DTEMincreaseFoodSicknessByWounds function");
     local currentFoodPoison = player:getBodyDamage():getFoodSicknessLevel();
     if chance == 0 then
         if ZombRand(2) == 0 then
@@ -86,8 +86,8 @@ function DTincreaseSicknessByWounds(player, chance, poison)
     end
 end
 
-function DTincreaseStress(player, chance, stress)
-    --print("DT Logger: running DTincreaseStress function");
+function DTEMincreaseStress(player, chance, stress)
+    --print("DT Logger: running DTEMincreaseStress function");
     --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Stress only increases if the player is not sleeping.
@@ -95,7 +95,7 @@ function DTincreaseStress(player, chance, stress)
             --print("DT Logger: player is not sleeping, increasing stress");
             local currentStress = player:getStats():getStress();
             -- If the books set for Stress is all read, the stress gained is reduced in 30%.
-            if player:getModData().DTstressIntelligence == true then
+            if player:getModData().DTEMstressIntelligence == true then
                 stress = stress * 0.7;
             end
             -- If Nervous Wreck trait is present the stress gained increases in 30%.
@@ -111,8 +111,8 @@ function DTincreaseStress(player, chance, stress)
     end
 end
 
-function DTdecreaseStress(player, stress)
-    --print("DT Logger: running DTdecreaseStress function");
+function DTEMdecreaseStress(player, stress)
+    --print("DT Logger: running DTEMdecreaseStress function");
     local currentStress = player:getStats():getStress();
     player:getStats():setStress(currentStress - stress);
     if player:getStats():getStress() < 0 then
@@ -120,8 +120,8 @@ function DTdecreaseStress(player, stress)
     end
 end
 
-function DTdecreaseStressFromCigarettes(player, stress)
-    --print("DT Logger: running DTdecreaseStressFromCigarettes function");
+function DTEMdecreaseStressFromCigarettes(player, stress)
+    --print("DT Logger: running DTEMdecreaseStressFromCigarettes function");
     local currentStressByCigarettes = player:getStats():getStressFromCigarettes();
     player:getStats():setStressFromCigarettes(currentStressByCigarettes - stress);
     if player:getStats():getStressFromCigarettes() < 0 then
@@ -129,8 +129,8 @@ function DTdecreaseStressFromCigarettes(player, stress)
     end
 end
 
-function DTincreaseUnhappiness(player, chance, unhappyness)
-    --print("DT Logger: running DTincreaseUnhappiness function");
+function DTEMincreaseUnhappiness(player, chance, unhappyness)
+    --print("DT Logger: running DTEMincreaseUnhappiness function");
     --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Unhappyness only increases if the player is not sleeping.
@@ -138,7 +138,7 @@ function DTincreaseUnhappiness(player, chance, unhappyness)
             --print("DT Logger: player is not sleeping, increasing unhappyness");
             local currentUnhappyness = player:getBodyDamage():getUnhappynessLevel();
             -- If the books set for Unhappyness is all read, the unhappyness gained is reduced in 30%.
-            if player:getModData().DTunhappynessIntelligence == true then
+            if player:getModData().DTEMunhappynessIntelligence == true then
                 unhappyness = unhappyness * 0.7;
             end
             -- If Melancholic trait is present the Unhappyness gained increases in 30%.
@@ -154,8 +154,8 @@ function DTincreaseUnhappiness(player, chance, unhappyness)
     end
 end
 
-function DTdecreaseUnhappiness(player, unhappyness)
-    --print("DT Logger: running DTdecreaseUnhappiness function");
+function DTEMdecreaseUnhappiness(player, unhappyness)
+    --print("DT Logger: running DTEMdecreaseUnhappiness function");
     local currentUnhappyness = player:getBodyDamage():getUnhappynessLevel();
     player:getBodyDamage():setUnhappynessLevel(currentUnhappyness - unhappyness);
     if player:getBodyDamage():getUnhappynessLevel() < 0 then
@@ -163,8 +163,8 @@ function DTdecreaseUnhappiness(player, unhappyness)
     end
 end
 
-function DTincreaseBoredom(player, chance, boredom)
-    --print("DT Logger: running DTincreaseBoredom function");
+function DTEMincreaseBoredom(player, chance, boredom)
+    --print("DT Logger: running DTEMincreaseBoredom function");
     --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         -- Boredom only increases if the player is not sleeping.
@@ -172,7 +172,7 @@ function DTincreaseBoredom(player, chance, boredom)
             --print("DT Logger: player is not sleeping, increasing boredom");
             local currentBoredom = player:getBodyDamage():getBoredomLevel();
             -- If the books set for Boredom is all read, the boredom gained is reduced in 30%.
-            if player:getModData().DTboredomIntelligence == true then
+            if player:getModData().DTEMboredomIntelligence == true then
                 boredom = boredom * 0.7;
             end
             player:getBodyDamage():setBoredomLevel(currentBoredom + boredom);
@@ -183,8 +183,8 @@ function DTincreaseBoredom(player, chance, boredom)
     end
 end
 
-function DTdecreaseBoredom(player, boredom)
-    --print("DT Logger: running DTdecreaseBoredom function");
+function DTEMdecreaseBoredom(player, boredom)
+    --print("DT Logger: running DTEMdecreaseBoredom function");
     local currentBoredom = player:getBodyDamage():getBoredomLevel();
     player:getBodyDamage():setBoredomLevel(currentBoredom - boredom);
     if player:getBodyDamage():getBoredomLevel() < 0 then
@@ -192,8 +192,8 @@ function DTdecreaseBoredom(player, boredom)
     end
 end
 
-function DTincreaseFatigue(player, chance, fatigue)
-    --print("DT Logger: running DTincreaseFatigue function");
+function DTEMincreaseFatigue(player, chance, fatigue)
+    --print("DT Logger: running DTEMincreaseFatigue function");
     if chance == 0 then
         if not player:isAsleep() then
             --print("DT Logger: player is not sleeping, increasing fatigue");
@@ -206,8 +206,8 @@ function DTincreaseFatigue(player, chance, fatigue)
     end
 end
 
-function DTdecreaseFatigue(player, chance, fatigue)
-    --print("DT Logger: running DTdecreaseFatigue function");
+function DTEMdecreaseFatigue(player, chance, fatigue)
+    --print("DT Logger: running DTEMdecreaseFatigue function");
     if chance == 0 then
         local currentFatigue = player:getStats():getFatigue();
         player:getStats():setFatigue(currentFatigue - fatigue);
@@ -217,8 +217,8 @@ function DTdecreaseFatigue(player, chance, fatigue)
     end
 end
 
-function DTdecreaseEndurance(player, chance, endurance)
-    --print("DT Logger: running DTdecreaseEndurance function");
+function DTEMdecreaseEndurance(player, chance, endurance)
+    --print("DT Logger: running DTEMdecreaseEndurance function");
     if chance == 0 then
         if not player:isAsleep() then
             --print("DT Logger: player is not sleeping, decreasing endurance");
@@ -231,8 +231,8 @@ function DTdecreaseEndurance(player, chance, endurance)
     end
 end
 
-function DTincreaseWetness(player, chance, wetness)
-    --print("DT Logger: running DTincreaseWetness function");
+function DTEMincreaseWetness(player, chance, wetness)
+    --print("DT Logger: running DTEMincreaseWetness function");
     --print("DT Logger: chance: " .. chance);
     if chance == 0 then
         local currentWetness = player:getBodyDamage():getWetness();
@@ -243,8 +243,8 @@ function DTincreaseWetness(player, chance, wetness)
     end
 end
 
-function DTincreaseAnger(player, chance, anger)
-    --print("DT Logger: running DTincreaseAnger function");
+function DTEMincreaseAnger(player, chance, anger)
+    --print("DT Logger: running DTEMincreaseAnger function");
     --print("DT Logger: chance: " .. chance);
     --print("DT Logger: anger: " .. anger);
     if chance == 0 then
@@ -252,7 +252,7 @@ function DTincreaseAnger(player, chance, anger)
             --print("DT Logger: player is not sleeping, increasing anger");
             local currentAnger = player:getStats():getAnger();
             -- If the books set for Anger is all read, the Anger gained is reduced in 30%.
-            if player:getModData().DTangerIntelligence == true then
+            if player:getModData().DTEMangerIntelligence == true then
                 anger = anger * 0.7;
             end
             player:getStats():setAnger(currentAnger + anger);
@@ -263,8 +263,8 @@ function DTincreaseAnger(player, chance, anger)
     end
 end
 
-function DTdecreaseAnger(player, anger)
-    --print("DT Logger: running DTdecreaseAnger function");
+function DTEMdecreaseAnger(player, anger)
+    --print("DT Logger: running DTEMdecreaseAnger function");
     --print("DT Logger: anger: " .. anger);
     local currentAnger = player:getStats():getAnger();
     player:getStats():setAnger(currentAnger - anger);
@@ -273,8 +273,8 @@ function DTdecreaseAnger(player, anger)
     end
 end
 
-function DTapplyPain(player, chance, bodyPart, pain)
-    --print("DT Logger: running DTapplyPain function");
+function DTEMapplyPain(player, chance, bodyPart, pain)
+    --print("DT Logger: running DTEMapplyPain function");
     if chance == 0 then
         local bodyPartAux = BodyPartType.FromString(bodyPart);
         local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPartAux);
@@ -290,8 +290,8 @@ end
 -- @param player The player object.
 -- @param chance The chance condition to be met (0 to apply the effect).
 -- @param health The amount of health to decrease from the body part.
-function DTdecreaseBodyPartHealth(player, chance, health)
-    --print("DT Logger: running DTdecreaseBodyPartHealth function");
+function DTEMdecreaseBodyPartHealth(player, chance, health)
+    --print("DT Logger: running DTEMdecreaseBodyPartHealth function");
     --print("DT Logger: chance: " .. chance);
     --print("DT Logger: health: " .. health);
     if chance == 0 then
@@ -304,8 +304,8 @@ function DTdecreaseBodyPartHealth(player, chance, health)
     end
 end
 
-function DTapplyXPBoost(player, perk, boostLevel)
-    --print("DT Logger: running DTapplyXPBoost function");
+function DTEMapplyXPBoost(player, perk, boostLevel)
+    --print("DT Logger: running DTEMapplyXPBoost function");
     local currentXPBoost = player:getXp():getPerkBoost(perk);
     local newBoost = currentXPBoost + boostLevel;
     if newBoost > 3 then
@@ -315,8 +315,8 @@ function DTapplyXPBoost(player, perk, boostLevel)
     end
 end
 
-function DTgenerateACold(player, baseRange, coldStrength)
-    --print("DT Logger: running DTgenerateACold function");
+function DTEMgenerateACold(player, baseRange, coldStrength)
+    --print("DT Logger: running DTEMgenerateACold function");
     local currentColdStrength = player:getBodyDamage():getColdStrength();
     local auxRange = baseRange;
     -- Increases the range if Outdoorsman is present
@@ -330,13 +330,13 @@ function DTgenerateACold(player, baseRange, coldStrength)
     elseif player:HasTrait("ProneToIllness") then
         auxRange = auxRange * 0.5;
     end
-    local range = auxRange - player:getModData().DTgenerateAColdChance;
+    local range = auxRange - player:getModData().DTEMgenerateAColdChance;
     if range < 0 then
         range = 0;
     end
     if ZombRand(range) == 0 then
         player:getBodyDamage():setHasACold(true);
         player:getBodyDamage():setColdStrength(currentColdStrength + coldStrength);
-        player:getModData().DTgenerateAColdChance = 0;
+        player:getModData().DTEMgenerateAColdChance = 0;
     end
 end

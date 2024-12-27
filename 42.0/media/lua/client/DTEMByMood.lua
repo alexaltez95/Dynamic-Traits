@@ -73,7 +73,7 @@ function DTEMnightmaresTrait(player)
     if player:HasTrait("Nightmares") and player:isAsleep() and ZombRand(100) == 0 then
         player:forceAwake();
         player:getStats():setPanic(95);
-        DTincreaseStress(player, 0, 0.5);
-        DTincreaseWetness(player, 0, ZombRand(99));
+        DTEMincreaseStress(player, 0, 0.5);
+        DTEMincreaseWetness(player, 0, ZombRand(99));
     end
 end
