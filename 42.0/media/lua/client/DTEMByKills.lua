@@ -1,4 +1,4 @@
-function traitsGainsByKills(player)
+function DTEMtraitsGainsByKills(player)
     --print("DT Logger: running traitsGainsByKills function");
     if player:HasTrait("Agoraphobic") or player:HasTrait("Claustophobic") then
         if ZombRand(5) == 0 then
