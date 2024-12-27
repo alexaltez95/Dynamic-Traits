@@ -45,8 +45,8 @@ function ISTakePillAction:perform()
         end
     end
 
-    --print("DT Logger: DTOverdose value is " .. player:getModData().DTEMoverdose);
-    --print("DT Logger: DTDrugsAllergy value is " .. player:getModData().DTEMdrugsAllergy);
+    --print("DT Logger: DTEMoverdose value is " .. player:getModData().DTEMoverdose);
+    --print("DT Logger: DTEMdrugsAllergy value is " .. player:getModData().DTEMdrugsAllergy);
 end
 
 function DTEMcheckReduceInfectionPower(player)
@@ -71,7 +71,7 @@ function DTEMnervousWreckTrait(player)
     if player:HasTrait("NervousWreck") then
         DTEMincreaseStress(player, 0, 0.1);
     end
-    --print("DT Logger: DTPillsBeta value is " .. player:getModData().DTEMpillsBetaBlockers);
+    --print("DT Logger: DTEMpillsBetaBlockers value is " .. player:getModData().DTEMpillsBetaBlockers);
 end
 
 function DTEMmelancholicTrait(player)
@@ -87,7 +87,7 @@ function DTEMmelancholicTrait(player)
     if player:HasTrait("Melancholic") then
         DTEMincreaseUnhappiness(player, 0, 3);
     end
-    --print("DT Logger: DTPillsAntiDep value is " .. player:getModData().DTEMpillsAntidepressants);
+    --print("DT Logger: DTEMpillsAntidepressants value is " .. player:getModData().DTEMpillsAntidepressants);
 end
 
 function DTEMpillsTraitsDevelopment(player)
