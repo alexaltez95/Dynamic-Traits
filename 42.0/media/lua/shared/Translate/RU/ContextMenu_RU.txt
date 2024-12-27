@@ -1,6 +1,6 @@
 ContextMenu_RU = {
-	ContextMenu_StudyPlant = "Изучить",
-	ContextMenu_StudyPlantTT = "Изучить ягоды или грибы, чтобы научиться распознавать какие из них являются ядовитыми, а какие нет.",	
-	ContextMenu_IdentifyHalf = "Изучить половину",
-	ContextMenu_IdentifyAll = "Изучить все"
+	ContextMenu_StudyPlant = "В»Р·СѓС‡РёС‚СЊ",
+	ContextMenu_StudyPlantTT = "В»Р·СѓС‡РёС‚СЊ В¤РіРѕРґС‹ РёР»Рё РіСЂРёР±С‹, С‡С‚РѕР±С‹ РЅР°СѓС‡РёС‚СЊСЃВ¤ СЂР°СЃРїРѕР·РЅР°РІР°С‚СЊ РєР°РєРёРµ РёР· РЅРёС… В¤РІР»В¤СЋС‚СЃВ¤ В¤РґРѕРІРёС‚С‹РјРё, Р° РєР°РєРёРµ РЅРµС‚.",	
+	ContextMenu_IdentifyHalf = "В»Р·СѓС‡РёС‚СЊ РїРѕР»РѕРІРёРЅСѓ",
+	ContextMenu_IdentifyAll = "В»Р·СѓС‡РёС‚СЊ РІСЃРµ"
 }

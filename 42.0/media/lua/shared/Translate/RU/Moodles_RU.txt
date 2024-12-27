@@ -1,19 +1,19 @@
 Moodles_RU = {
 
-	Moodles_DTOverdose2_lvl2 = "Передозировка",
-	Moodles_Desc_DTOverdose2_lvl2 = "Легкое волнение и потливость.",
-	Moodles_DTOverdose3_lvl3 = "Сильная передозировка",
-	Moodles_Desc_DTOverdose3_lvl3 = "Сильная слабость.",
-	Moodles_DTOverdose4_lvl4 = "Критическая передозировка",
-	Moodles_Desc_DTOverdose4_lvl4 = "Интоксикация, возможен летальный исход.",
+	Moodles_DTOverdose2_lvl2 = "РџРµСЂРµРґРѕР·РёСЂРѕРІРєР°",
+	Moodles_Desc_DTOverdose2_lvl2 = "Р›РµРіРєРѕРµ РІРѕР»РЅРµРЅРёРµ Рё РїРѕС‚Р»РёРІРѕСЃС‚СЊ.",
+	Moodles_DTOverdose3_lvl3 = "РЎРёР»СЊРЅР°СЏ РїРµСЂРµРґРѕР·РёСЂРѕРІРєР°",
+	Moodles_Desc_DTOverdose3_lvl3 = "РЎРёР»СЊРЅР°СЏ СЃР»Р°Р±РѕСЃС‚СЊ.",
+	Moodles_DTOverdose4_lvl4 = "РљСЂРёС‚РёС‡РµСЃРєР°СЏ РїРµСЂРµРґРѕР·РёСЂРѕРІРєР°",
+	Moodles_Desc_DTOverdose4_lvl4 = "РРЅС‚РѕРєСЃРёРєР°С†РёСЏ, РІРѕР·РјРѕР¶РµРЅ Р»РµС‚Р°Р»СЊРЅС‹Р№ РёСЃС…РѕРґ.",
 	
-	Moodles_DTFoodAllergy1_lvl1 = "Легкая аллергия",
-	Moodles_Desc_DTFoodAllergy1_lvl1 = "Изредка непроизвольно чихает.",
-	Moodles_DTFoodAllergy2_lvl2 = "Аллергия",
-	Moodles_Desc_DTFoodAllergy2_lvl2 = "Непроизвольно чихает.<br>Зуд в различных частях тела.<br>Вы чувствуете боль от царапин.",
-	Moodles_DTFoodAllergy3_lvl3 = "Сильная аллергия",
-	Moodles_Desc_DTFoodAllergy3_lvl3 = "Всё тело зудит.<br>Боль усиливается.",
-	Moodles_DTFoodAllergy4_lvl4 = "Анафилаксия",
-	Moodles_Desc_DTFoodAllergy4_lvl4 = "Аллергическая реакция охватила всё тело. Вы задыхаетесь.<br>Сонливость, выносливость и здоровье уменьшаются.",	
+	Moodles_DTFoodAllergy1_lvl1 = "Р›РµРіРєР°СЏ Р°Р»Р»РµСЂРіРёСЏ",
+	Moodles_Desc_DTFoodAllergy1_lvl1 = "РР·СЂРµРґРєР° РЅРµРїСЂРѕРёР·РІРѕР»СЊРЅРѕ С‡РёС…Р°РµС‚.",
+	Moodles_DTFoodAllergy2_lvl2 = "РђР»Р»РµСЂРіРёСЏ",
+	Moodles_Desc_DTFoodAllergy2_lvl2 = "РќРµРїСЂРѕРёР·РІРѕР»СЊРЅРѕ С‡РёС…Р°РµС‚.<br>Р—СѓРґ РІ СЂР°Р·Р»РёС‡РЅС‹С… С‡Р°СЃС‚СЏС… С‚РµР»Р°.<br>Р’С‹ С‡СѓРІСЃС‚РІСѓРµС‚Рµ Р±РѕР»СЊ РѕС‚ С†Р°СЂР°РїРёРЅ.",
+	Moodles_DTFoodAllergy3_lvl3 = "РЎРёР»СЊРЅР°СЏ Р°Р»Р»РµСЂРіРёСЏ",
+	Moodles_Desc_DTFoodAllergy3_lvl3 = "Р’СЃС‘ С‚РµР»Рѕ Р·СѓРґРёС‚.<br>Р‘РѕР»СЊ СѓСЃРёР»РёРІР°РµС‚СЃСЏ.",
+	Moodles_DTFoodAllergy4_lvl4 = "РђРЅР°С„РёР»Р°РєСЃРёСЏ",
+	Moodles_Desc_DTFoodAllergy4_lvl4 = "РђР»Р»РµСЂРіРёС‡РµСЃРєР°СЏ СЂРµР°РєС†РёСЏ РѕС…РІР°С‚РёР»Р° РІСЃС‘ С‚РµР»Рѕ. Р’С‹ Р·Р°РґС‹С…Р°РµС‚РµСЃСЊ.<br>РЎРѕРЅР»РёРІРѕСЃС‚СЊ, РІС‹РЅРѕСЃР»РёРІРѕСЃС‚СЊ Рё Р·РґРѕСЂРѕРІСЊРµ СѓРјРµРЅСЊС€Р°СЋС‚СЃСЏ.",	
 	
 }

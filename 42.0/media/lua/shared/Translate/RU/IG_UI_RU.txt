@@ -1,4 +1,4 @@
 IGUI_RU = {
-	IGUI_PlayerText_PlantStudyDone = "Готово",
-	IGUI_PlayerText_PlantStudyAlreadyDone = "Уже было изучено ранее",
+	IGUI_PlayerText_PlantStudyDone = "Р“РѕС‚РѕРІРѕ",
+	IGUI_PlayerText_PlantStudyAlreadyDone = "РЈР¶Рµ Р±С‹Р»Рѕ РёР·СѓС‡РµРЅРѕ СЂР°РЅРµРµ",
 }
