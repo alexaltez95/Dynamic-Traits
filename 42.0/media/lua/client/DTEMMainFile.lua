@@ -26,7 +26,7 @@ function DTEveryOneMinuteMain()
         traitsByRecipes(player);
 
         if not player:HasTrait("Dextrous") or not player:HasTrait("Organized") then
-            traitsByMovingObjects(player);
+            DTEMtraitsByMovingObjects(player);
         end
         rainTraits(player);
 
