@@ -1,4 +1,4 @@
-function traitsByMoods(player)
+function DTEMtraitsByMoods(player)
     --print("DT Logger: running traitsByMoods function");
     if player:getMoodles():getMoodleLevel(MoodleType.Bored) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Unhappy) == 0 and
     player:getMoodles():getMoodleLevel(MoodleType.Stress) == 0 and player:getMoodles():getMoodleLevel(MoodleType.Hungry) == 0 then
@@ -68,7 +68,7 @@ function traitsByMoods(player)
 end
 
 -- NIGHTMARES TRAITS
-function nightmaresTrait(player)
+function DTEMnightmaresTrait(player)
     --print("DT Logger: running nightmaresTrait function");
     if player:HasTrait("Nightmares") and player:isAsleep() and ZombRand(100) == 0 then
         player:forceAwake();

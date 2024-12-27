@@ -22,7 +22,7 @@ function DTEveryOneMinuteMain()
         pillsAllergyMoodleUpdate(player);
 
         DTEMtraitsGainsByBodyConditions(player);
-        traitsByMoods(player);
+        DTEMtraitsByMoods(player);
         traitsByRecipes(player);
 
         if not player:HasTrait("Dextrous") or not player:HasTrait("Organized") then
@@ -77,7 +77,7 @@ function DTEveryTenMinutesMain()
             anorexyTraitHungerSymptoms(player);
         end
         activeSedentaryTraits(player);
-        nightmaresTrait(player);
+        DTEMnightmaresTrait(player);
            
         expandedWetnessMoodle(player);
         expandedHasAColdMoodle(player);
