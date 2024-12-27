@@ -39,7 +39,7 @@ function DTEMsmokerCough(player)
 end
 
 -- ALCOHOLIC TRAIT
-function DTEMDTalcoholicTrait(player)
+function DTEMalcoholicTrait(player)
     --print("DT Logger: running alcoholicTrait function");
     if player:getMoodles():getMoodleLevel(MoodleType.Drunk) == 0 then
         player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait + 1;

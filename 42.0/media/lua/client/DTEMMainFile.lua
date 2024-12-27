@@ -28,15 +28,15 @@ function DTEveryOneMinuteMain()
         if not player:HasTrait("Dextrous") or not player:HasTrait("Organized") then
             DTEMtraitsByMovingObjects(player);
         end
-        rainTraits(player);
+        DTEMrainTraits(player);
 
         if player:HasTrait("Agoraphobic") or player:HasTrait("Claustophobic") then
-            agoraphobicClaustrophobicTraits(player);
+            DTEMagoraphobicClaustrophobicTraits(player);
         end
 
-        catsEyes(player);
-        outdoorsmanTrait(player);
-        DTalcoholicTrait(player);
+        DTEMcatsEyes(player);
+        DTEMoutdoorsmanTrait(player);
+        DTEMalcoholicTrait(player);
         --[[ if getActivatedMods():contains("LeGourmetRevolution") then
             addictedToCaffeineTrait(player);
         end ]]
@@ -74,9 +74,9 @@ function DTEveryTenMinutesMain()
             luckyUnluckyEffectsForAgoraClaustroTraits(player);
         end
         if player:HasTrait("Anorexy") then
-            anorexyTraitHungerSymptoms(player);
+            DTEManorexyTraitHungerSymptoms(player);
         end
-        activeSedentaryTraits(player);
+        DTEMactiveSedentaryTraits(player);
         DTEMnightmaresTrait(player);
            
         expandedWetnessMoodle(player);
@@ -108,9 +108,9 @@ function DTEveryHoursMain()
             DTEMsmokerTrait(player);
         end
 
-        anorexyTrait(player);
+        DTEManorexyTrait(player);
         if player:HasTrait("Anorexy") then
-            anorexyTraitPassiveSymptoms(player);
+            DTEManorexyTraitPassiveSymptoms(player);
         end
 
         if not getActivatedMods():contains("FWOFitnessWorkoutOverhaul") then

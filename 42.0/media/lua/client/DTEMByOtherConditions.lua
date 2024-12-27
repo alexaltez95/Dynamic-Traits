@@ -1,5 +1,5 @@
 -- OUTDOORSMAN TRAIT
-function outdoorsmanTrait(player)
+function DTEMoutdoorsmanTrait(player)
     --print("DT Logger: running outdoorsmanTrait function");
     local climateManager = getClimateManager();
     local rainIntensity = climateManager:getRainIntensity();
@@ -100,7 +100,7 @@ function outdoorsmanTrait(player)
     --print("DT Logger: DTOutdoorsCounter value is " .. player:getModData().DTOutdoorsCounter);
 end
 
-function catsEyes(player)
+function DTEMcatsEyes(player)
     --print("DT Logger: running catsEyes function");
     if not player:isAsleep() then
         local playerSquare = player:getCurrentSquare();
@@ -144,7 +144,7 @@ function catsEyes(player)
 end
 
 -- RAIN TRAITS
-function rainTraits(player)
+function DTEMrainTraits(player)
     --print("DT Logger: running rainTraits function");
     local climateManager = getClimateManager();
     local rainIntensity = climateManager:getRainIntensity();
@@ -153,9 +153,9 @@ function rainTraits(player)
         -- THE PLAYER NEEDS TO BE OUTSIDE, NOT IN A VEHICLE AND IT MUST BE RAINING
 
         if player:HasTrait("Pluviophile") then
-            pluviophileTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
+            DTEMpluviophileTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
         elseif player:HasTrait("Pluviophobia") then
-            pluviophobiaTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
+            DTEMpluviophobiaTrait(player, rainIntensity / 100, rainIntensity, rainIntensity / 100);
             player:getModData().DTRainTraits = player:getModData().DTRainTraits + (rainIntensity * 10);
         else
             player:getModData().DTRainTraits = player:getModData().DTRainTraits + (rainIntensity * 10);
@@ -186,7 +186,7 @@ function rainTraits(player)
     --print("DT Logger: DTRainTraits value is " .. player:getModData().DTRainTraits);
 end
 
-function pluviophileTrait(player, stress, unhappyness, anger)
+function DTEMpluviophileTrait(player, stress, unhappyness, anger)
     --print("DT Logger: running pluviophileTrait function");
     local wornItems = player:getWornItems();
     local wearingPoncho = false;
@@ -230,7 +230,7 @@ function pluviophileTrait(player, stress, unhappyness, anger)
     end
 end
 
-function pluviophobiaTrait(player, stress, unhappyness, anger)
+function DTEMpluviophobiaTrait(player, stress, unhappyness, anger)
     --print("DT Logger: running pluviophobiaTrait function");
     local wornItems = player:getWornItems();
     local wearingPoncho = false;
@@ -272,7 +272,7 @@ function pluviophobiaTrait(player, stress, unhappyness, anger)
 end
 
 -- CLAUSTROPHOBIC AND AGORAPHOBIC TRAITS
-function agoraphobicClaustrophobicTraits(player)
+function DTEMagoraphobicClaustrophobicTraits(player)
     --print("DT Logger: running agoraphobicClaustrophobicTraits function");
     if player:isOutside() and player:HasTrait("Agoraphobic") then
         player:getModData().DTagoraClaustroCounter = player:getModData().DTagoraClaustroCounter + 1;
@@ -291,7 +291,7 @@ function agoraphobicClaustrophobicTraits(player)
     end
     --print("DT Logger: DTagoraClaustroCounter value is " .. player:getModData().DTagoraClaustroCounter);
 end
-function luckyUnluckyEffectsForAgoraClaustroTraits(player)
+function DTEMluckyUnluckyEffectsForAgoraClaustroTraits(player)
     --print("DT Logger: running luckyUnluckyEffectsForAgoraClaustroTraits function");
     if ZombRand(10) == 0 then
         player:getModData().DTagoraClaustroCounter = player:getModData().DTagoraClaustroCounter + DTluckyUnluckyModifier(player, 10);
@@ -299,7 +299,7 @@ function luckyUnluckyEffectsForAgoraClaustroTraits(player)
 end
 
 -- ANOREXIA TRAIT
-function anorexyTrait(player)
+function DTEManorexyTrait(player)
     --print("DT Logger: running anorexyTrait function");
     if player:HasTrait("Emaciated") or player:HasTrait("Very Underweight") then
         -- Based on the Unhapyness the rate to obtain Anorexia is lower/higher.
@@ -368,7 +368,7 @@ function anorexyTrait(player)
     --print("DT Logger: DTthresholdToObtainLoseAnorexy value is " .. player:getModData().DTthresholdToObtainLoseAnorexy);
 end
 
-function anorexyTraitHungerSymptoms(player)
+function DTEManorexyTraitHungerSymptoms(player)
     --print("DT Logger: running anorexyTraitHungerSymptoms function");
     if player:getMoodles():getMoodleLevel(MoodleType.FoodEaten) == 1 then
         -- UNHAPPYNESS
@@ -401,7 +401,7 @@ function anorexyTraitHungerSymptoms(player)
     end
 end
 
-function anorexyTraitPassiveSymptoms(player)
+function DTEManorexyTraitPassiveSymptoms(player)
     --print("DT Logger: running anorexyTraitPassiveSymptoms function");
     if not player:isAsleep() then
         -- While the player is not sleeping the stats are negatively affected every hour.
@@ -420,7 +420,7 @@ function anorexyTraitPassiveSymptoms(player)
 end
 
 -- PHYSICALLY ACTIVE AND SEDENTARY TRAITS
-function activeSedentaryTraits(player)
+function DTEMactiveSedentaryTraits(player)
     --print("DT Logger: running activeSedentaryTraits function");
     player:getModData().DTObtainLoseActiveSedentary = player:getModData().DTObtainLoseActiveSedentary - 0.5;
     if player:getModData().DTObtainLoseActiveSedentary < -70000 then
