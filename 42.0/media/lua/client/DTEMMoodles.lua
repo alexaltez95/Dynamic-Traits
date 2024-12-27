@@ -3,7 +3,7 @@ MF.createMoodle("dtemoverdose");
 MF.createMoodle("dtembloodlust");
 MF.createMoodle("dtemcaffeine");
 MF.createMoodle("dtempillsallergy");
-MF.createMoodle("dtfoodallergy");
+MF.createMoodle("dtemfoodallergy");
 
 -- OVERDOSE MOODLE
 function DTEMoverdoseMoodleUpdate(player)
@@ -92,19 +92,19 @@ end
 function DTEMfoodAllergyMoodleUpdate(player)
     --print("Player food allergy: " .. player:getModData().DTEMfoodAllergy);
     if player:getModData().DTEMfoodAllergy > 20 and player:getModData().DTEMfoodAllergy <= 40 then
-        MF.getMoodle("dtfoodallergy"):setValue(0.4);
+        MF.getMoodle("dtemfoodallergy"):setValue(0.4);
         --print("Moodle 1")
     elseif player:getModData().DTEMfoodAllergy > 40 and player:getModData().DTEMfoodAllergy <= 60 then
-        MF.getMoodle("dtfoodallergy"):setValue(0.3);
+        MF.getMoodle("dtemfoodallergy"):setValue(0.3);
         --print("Moodle 2")
     elseif player:getModData().DTEMfoodAllergy > 60 and player:getModData().DTEMfoodAllergy <= 80 then
-        MF.getMoodle("dtfoodallergy"):setValue(0.2);
+        MF.getMoodle("dtemfoodallergy"):setValue(0.2);
         --print("Moodle 3")
     elseif player:getModData().DTEMfoodAllergy > 80 and player:getModData().DTEMfoodAllergy <= 100 then
-        MF.getMoodle("dtfoodallergy"):setValue(0.1);
+        MF.getMoodle("dtemfoodallergy"):setValue(0.1);
         --print("Moodle 4")
     else
-        MF.getMoodle("dtfoodallergy"):setValue(0.5);
+        MF.getMoodle("dtemfoodallergy"):setValue(0.5);
         --print("No Moodle")
     end
 end
