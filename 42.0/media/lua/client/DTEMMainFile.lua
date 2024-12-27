@@ -165,7 +165,7 @@ Events.OnZombieDead.Add(DTOnZombieDeadMain);
 function DTLevelPerkMain(player, perk, perkLevel, addBuffer)
 
     -- CALL TO OTHER METHODS THAT RUNS BASED ON THE LevelPerk EVENT
-    traitsGainsByLevel(player, perk, perkLevel);
+    DTEMtraitsGainsByLevel(player, perk, perkLevel);
     --recipesByPerksLevel(player, perk, perkLevel);
 
 end
