@@ -21,7 +21,7 @@ function DTEveryOneMinuteMain()
         foodAllergyMoodleUpdate(player);
         pillsAllergyMoodleUpdate(player);
 
-        traitsGainsByBodyConditions(player);
+        DTEMtraitsGainsByBodyConditions(player);
         traitsByMoods(player);
         traitsByRecipes(player);
 
