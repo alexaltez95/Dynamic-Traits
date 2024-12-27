@@ -40,7 +40,7 @@ function DTEveryOneMinuteMain()
         --[[ if getActivatedMods():contains("LeGourmetRevolution") then
             addictedToCaffeineTrait(player);
         end ]]
-        addictedToCaffeineTrait(player);
+        DTEMaddictedToCaffeineTrait(player);
 
         expandedMoodlesCheckStats(player);
         checkReduceInfectionPower(player);
@@ -83,12 +83,12 @@ function DTEveryTenMinutesMain()
         expandedHasAColdMoodle(player);
         expandedSickMoodle(player);
 
-        DToverdoseMoodleLv2(player);
-        DToverdoseMoodleLv3(player);
-        DToverdoseMoodleLv4(player);
+        DTEMoverdoseMoodleLv2Effects(player);
+        DTEMoverdoseMoodleLv3Effects(player);
+        DTEMoverdoseMoodleLv4Effects(player);
 
         if player:HasTrait("Smoker") then
-            smokerCough(player);
+            DTEMsmokerCough(player);
         end
 
         if player:HasTrait("Bloodlust") then
@@ -105,7 +105,7 @@ function DTEveryHoursMain()
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryHours EVENT
         if player:HasTrait("Smoker") then
-            smokerTrait(player);
+            DTEMsmokerTrait(player);
         end
 
         anorexyTrait(player);

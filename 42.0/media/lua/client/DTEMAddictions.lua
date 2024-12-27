@@ -1,5 +1,5 @@
 -- SMOKER TRAIT
-function smokerTrait(player)
+function DTEMsmokerTrait(player)
     --print("DT Logger: running smokerTrait function");
     local currentTimeSinceLastSmoke = player:getTimeSinceLastSmoke();
     if currentTimeSinceLastSmoke == 10 then
@@ -27,7 +27,7 @@ function smokerTrait(player)
     --print("DT Logger: DTdaysSinceLastSmoke value is " .. player:getModData().DTdaysSinceLastSmoke);
 end
 
-function smokerCough(player)
+function DTEMsmokerCough(player)
     --print("DT Logger: running smokerCough function");
     local currentTimeSinceLastSmoke = player:getTimeSinceLastSmoke();
     local currentEndurance = player:getStats():getEndurance();
@@ -39,7 +39,7 @@ function smokerCough(player)
 end
 
 -- ALCOHOLIC TRAIT
-function DTalcoholicTrait(player)
+function DTEMDTalcoholicTrait(player)
     --print("DT Logger: running alcoholicTrait function");
     if player:getMoodles():getMoodleLevel(MoodleType.Drunk) == 0 then
         player:getModData().DTalcoholicTrait = player:getModData().DTalcoholicTrait + 1;
@@ -101,7 +101,7 @@ function DTalcoholicTrait(player)
 end
 
 -- ADDICTED TO CAFFEINE TRAIT
-function addictedToCaffeineTrait(player)
+function DTEMaddictedToCaffeineTrait(player)
     --print("DT Logger: running addictedToCaffeineTrait function");
     player:getModData().DTtimeSinceLastCaffeine = player:getModData().DTtimeSinceLastCaffeine + 1;
     player:getModData().DTcaffeineOnBody = player:getModData().DTcaffeineOnBody - 1;
