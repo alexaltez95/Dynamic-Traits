@@ -19,7 +19,7 @@ function ISDrinkFluidAction:perform()
         -- OVERDOSE MECHANIC
         local overdoseIncrease = fluidAlcohol + (fluidHungerChange / 2) + (fluidThirstChange / 2)
         --print("Overdose total: " .. overdoseIncrease)
-        DToverdoseIncrease(player, overdoseIncrease)
+        DTEMoverdoseIncrease(player, overdoseIncrease)
 
         -- ALCOHOLIC TRAIT
         --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTalcoholicTrait)
