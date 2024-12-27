@@ -1,7 +1,7 @@
 -- OVERDOSE FUNCTIONS
 function DToverdoseIncrease(player, overdose)
-	print("DT Logger: running overdoseIncrease function");
-	print("overdose: " .. overdose)
+	--print("DT Logger: running overdoseIncrease function");
+	--print("overdose: " .. overdose)
 	if player:HasTrait("IronGut") then
 		player:getModData().DTOverdose = player:getModData().DTOverdose + (overdose * 0.7);
 	elseif player:HasTrait("WeakStomach") then
@@ -12,7 +12,7 @@ function DToverdoseIncrease(player, overdose)
 	if player:getModData().DTOverdose > 100 then
 		player:getModData().DTOverdose = 100;
 	end
-	print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose)
+	--print("DT Logger: DTOverdose value is " .. player:getModData().DTOverdose)
 end
 
 function DToverdoseDecrease(player)
