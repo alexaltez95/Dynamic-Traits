@@ -1301,7 +1301,7 @@ end
 ----- INITIALIZATION FOR A NEW CHARACTER -----
 ----------------------------------------------
 DTEMBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum, character)
-    --print("DT Logger: running DTEMBaseGameCharacterDetails.DoNewCharacterInitializations function");
+    --print("DT Logger: running DTEMBaseGameCharacterDetails.DoNewCharacterInitializations function")
     local player = getSpecificPlayer(playernum);
 
     -- TRAITS CHANGE
@@ -1623,6 +1623,7 @@ end
 ----- INITIALIZATION FOR AN EXISTING CHARACTER -----
 ----------------------------------------------------
 DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations = function(player)
+    --print("DT Logger: running DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations function")
     -- NPC MOD COMPATIBILITY
     if (player:getModData().DTEMKillsPath == nil or player:getModData().DTEMKillscheck2 == nil or
         player:getModData().DTEMallThumbsDextrousTraits == nil or player:getModData().DTEMdisorganizedOrganizedTraits == nil or

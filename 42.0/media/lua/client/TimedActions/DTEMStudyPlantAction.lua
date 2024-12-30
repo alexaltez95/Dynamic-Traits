@@ -30,9 +30,10 @@ function DTEMStudyPlantAction:perform()
     self.prim = self.character:getPrimaryHandItem();
 	if self.prim and StudyPlantsDefs[self.character:getPrimaryHandItem():getType()] then
 		if(self.item:getModData().DTEMAlreadyStudied == nil) then
-			self.character:getModData().DTEMPlantsKnowledge = self.character:getModData().DTEMPlantsKnowledge + ZombRand(5);
-			--print("DTPlantsKnowledge: " .. self.character:getModData().DTEMPlantsKnowledge);
-			if self.character:getModData().DTEMPlantsKnowledge > 175 and not self.character:HasTrait("Herbalist") and not self.character:HasTrait("Herbalist2") then
+
+			self.character:getModData().DTEMplantsKnowledge = self.character:getModData().DTEMplantsKnowledge + ZombRand(5);
+
+			if self.character:getModData().DTEMplantsKnowledge > 175 and not self.character:HasTrait("Herbalist") and not self.character:HasTrait("Herbalist2") then
 				self.character:getTraits():add("Herbalist");
 				HaloTextHelper.addTextWithArrow(self.character, getText("UI_trait_Herbalist"), true, HaloTextHelper.getColorGreen());
 				local playerRecipes = self.character:getKnownRecipes();
@@ -40,6 +41,7 @@ function DTEMStudyPlantAction:perform()
 					playerRecipes:add("Herbalist");
 				end
 			end
+			
 			self.character:Say(getText("IGUI_PlayerText_PlantStudyDone"));
 			self.item:getModData().DTEMAlreadyStudied = true;
 		else
