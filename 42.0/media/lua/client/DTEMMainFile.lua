@@ -18,8 +18,7 @@ function DTEMEveryOneMinuteMain()
         DTEMoverdoseMoodleUpdate(player);
         DTEMbloodlustMoodleUpdate(player);
         DTEMcaffeineMoodleUpdate(player);
-        DTEMfoodAllergyMoodleUpdate(player);
-        DTEMpillsAllergyMoodleUpdate(player);
+        DTEMallergyMoodleUpdate(player);
 
         DTEMtraitsGainsByBodyConditions(player);
         DTEMtraitsByMoods(player);
@@ -44,17 +43,12 @@ function DTEMEveryOneMinuteMain()
 
         DTEMexpandedMoodlesCheckStats(player);
         DTEMcheckReduceInfectionPower(player);
-        DTFoodAllergy.allergyDecrease(player);
-        DTFoodAllergy.allergyMoodleLv1(player);
-        DTFoodAllergy.allergyMoodleLv2(player);
-        DTFoodAllergy.allergyMoodleLv3(player);
-        DTFoodAllergy.allergyMoodleLv4(player);
 
-        DTDrugsAllergy.allergyDecrease(player);
-        DTDrugsAllergy.allergyMoodleLv1(player);
-        DTDrugsAllergy.allergyMoodleLv2(player);
-        DTDrugsAllergy.allergyMoodleLv3(player);
-        DTDrugsAllergy.allergyMoodleLv4(player);
+        DTEMallergyDecrease(player);
+        DTEMallergyMoodleLv1(player);
+        DTEMallergyMoodleLv2(player);
+        DTEMallergyMoodleLv3(player);
+        DTEMallergyMoodleLv4(player);
 
         DTEMfracturesIfHeavyLoad(player);
 

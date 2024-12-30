@@ -1582,11 +1582,8 @@ DTEMBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum,
         player:getModData().DTEMplantsKnowledge = 0;
     end
     -- INITIALIZATION FOR ALLERGIES
-    if player:getModData().DTEMfoodAllergy == nil then
-        player:getModData().DTEMfoodAllergy = 0;
-    end
-    if player:getModData().DTEMdrugsAllergy == nil then
-        player:getModData().DTEMdrugsAllergy = 0;
+    if player:getModData().DTEMallergy == nil then
+        player:getModData().DTEMallergy = 0;
     end
     -- INITIALIZATION FOR PASSING OUT
     if player:getModData().DTEMpassingOut == nil then
@@ -1639,11 +1636,10 @@ DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations = function(playe
         player:getModData().DTEMoverdose == nil or player:getModData().DTEMstressIntelligence == nil or 
         player:getModData().DTEMunhappynessIntelligence == nil or player:getModData().DTEMboredomIntelligence == nil or
         player:getModData().DTEMangerIntelligence == nil or player:getModData().DTEMplantsKnowledge == nil or
-        player:getModData().DTEMfoodAllergy == nil or player:getModData().DTEMdrugsAllergy == nil or
-        player:getModData().DTEMpassingOut == nil or player:getModData().DTEMpassingOutQuietTime == nil or
-        player:getModData().DTEMcurrentStrXPLevel == nil or player:getModData().DTEMcurrentFitXPLevel == nil or
-        player:getModData().DTEMaddictedToCaffeineTrait == nil or player:getModData().DTEMtimeSinceLastCaffeine or
-        player:getModData().DTEMcaffeineOnBody == nil) then
+        player:getModData().DTEMallergy == nil or player:getModData().DTEMpassingOut == nil or 
+        player:getModData().DTEMpassingOutQuietTime == nil or player:getModData().DTEMcurrentStrXPLevel == nil or 
+        player:getModData().DTEMcurrentFitXPLevel == nil or player:getModData().DTEMaddictedToCaffeineTrait == nil or 
+        player:getModData().DTEMtimeSinceLastCaffeine or player:getModData().DTEMcaffeineOnBody == nil) then
 
         -- TRAITS CHANGE
         if player:HasTrait("PhysicallyActive2") then
@@ -1924,11 +1920,8 @@ DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations = function(playe
             player:getModData().DTEMplantsKnowledge = 0;
         end
         -- INITIALIZATION FOR ALLERGIES
-        if player:getModData().DTEMfoodAllergy == nil then
-            player:getModData().DTEMfoodAllergy = 0;
-        end
-        if player:getModData().DTEMdrugsAllergy == nil then
-            player:getModData().DTEMdrugsAllergy = 0;
+        if player:getModData().DTEMallergy == nil then
+            player:getModData().DTEMallergy = 0;
         end
         -- INITIALIZATION FOR PASSING OUT
         if player:getModData().DTEMpassingOut == nil then

@@ -36,24 +36,24 @@ function ISTakePillAction:perform()
     if pill:getType() == "PillsVitamins" then
         DTEMoverdoseIncrease(player, 8);
         if player:HasTrait("PillsAllergy") then
-            DTDrugsAllergy.allergyIncrease(player, 15);
+            DTEMallergyIncrease(player, 15);
         end
     else
         DTEMoverdoseIncrease(player, 12);
         if player:HasTrait("PillsAllergy") then
-            DTDrugsAllergy.allergyIncrease(player, 30);
+            DTEMallergyIncrease(player, 30);
         end
     end
 
     --print("DT Logger: DTEMoverdose value is " .. player:getModData().DTEMoverdose);
-    --print("DT Logger: DTEMdrugsAllergy value is " .. player:getModData().DTEMdrugsAllergy);
+    --print("DT Logger: DTEMallergy value is " .. player:getModData().DTEMallergy);
 end
 
 function DTEMcheckReduceInfectionPower(player)
     --print("DT Logger: running DTEMcheckReduceInfectionPower function");
     if player:getReduceInfectionPower() > 0 and player:HasTrait("PillsAllergy") then
         if ZombRand(9) == 0 then
-            DTDrugsAllergy.allergyIncrease(player, (player:getReduceInfectionPower() / 4));
+            DTEMallergyIncrease(player, (player:getReduceInfectionPower() / 4));
         end
     end
 end
