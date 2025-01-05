@@ -162,8 +162,8 @@ end
 
 function DTEMonPlayerHittingAZombie(player, target, weapon, damage)
     --print("DT Logger: running DTEMonPlayerHittingAZombie function");
-    if target:isZombie() then
-        --print("DT Logger: target is a zombie");
+    if target:isZombie() and not target:getVariableBoolean("Bandit") then
+        --print("DT Logger: target is a zombie and not a Bandit");
         if not weapon:getCategories():contains("Unarmed") then
             --print("DT Logger: using a weapon");
             --print("DT Logger: damage: " .. damage);
