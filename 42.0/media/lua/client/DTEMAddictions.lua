@@ -102,7 +102,7 @@ end
 
 -- ADDICTED TO CAFFEINE TRAIT
 function DTEMaddictedToCaffeineTrait(player)
-    print("DT Logger: running DTEMaddictedToCaffeineTrait function");
+    --print("DT Logger: running DTEMaddictedToCaffeineTrait function");
     player:getModData().DTEMtimeSinceLastCaffeine = player:getModData().DTEMtimeSinceLastCaffeine + 1;
     player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody - 1;
     -- Caffeine on body, progressing to obtain the trait
