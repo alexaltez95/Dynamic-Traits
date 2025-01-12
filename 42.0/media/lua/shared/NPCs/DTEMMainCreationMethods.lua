@@ -1603,7 +1603,7 @@ DTEMBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum,
     -- INITIALIZATION FOR ADDICTED TO CAFFEINE TRAIT
     if player:getModData().DTEMaddictedToCaffeineTrait == nil then
         if player:HasTrait("AddictedToCaffeine") then
-            player:getModData().DTEMaddictedToCaffeineTrait = -10080;
+            player:getModData().DTEMaddictedToCaffeineTrait = -20160;
         else
             player:getModData().DTEMaddictedToCaffeineTrait = 0;
         end
@@ -1941,7 +1941,7 @@ DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations = function(playe
         -- INITIALIZATION FOR ADDICTED TO CAFFEINE TRAIT
         if player:getModData().DTEMaddictedToCaffeineTrait == nil then
             if player:HasTrait("AddictedToCaffeine") then
-                player:getModData().DTEMaddictedToCaffeineTrait = -10080;
+                player:getModData().DTEMaddictedToCaffeineTrait = -20160;
             else
                 player:getModData().DTEMaddictedToCaffeineTrait = 0;
             end

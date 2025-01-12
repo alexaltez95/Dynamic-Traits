@@ -38,6 +38,12 @@ function ISTakePillAction:perform()
         if player:HasTrait("PillsAllergy") then
             DTEMallergyIncrease(player, 15);
         end
+        player:getModData().DTEMtimeSinceLastCaffeine = 0
+        player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + 50
+        player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait - 100
+        --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine)
+        --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody)
+        --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait)
     else
         DTEMoverdoseIncrease(player, 12);
         if player:HasTrait("PillsAllergy") then

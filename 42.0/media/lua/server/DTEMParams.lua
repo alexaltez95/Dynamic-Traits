@@ -9,32 +9,6 @@ end
 -- Change to fatigue decrease by Vitamins due to new Overdose mechanic
 DTEMsetItemParameter("Base.PillsVitamins", "FatigueChange", "-7")
 
---[[ -- Adds OnEat function to handle effects when Alcoholic drinks are consumed
-DTEMsetItemParameter("Base.BeerBottle", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.BeerCan", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.BeerImported", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Brandy", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Champagne", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Cider", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.CoffeeLiquer", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Curacao", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Gin", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Grenadine", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Port", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Rum", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Scotch", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Sherry", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Tequila", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Vermouth", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Vodka", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Whiskey", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Wine", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Wine2", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.WineOpen", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.Wine2Open", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.WineAged", "OnEat", "OnEat_Alcohol");
-DTEMsetItemParameter("Base.WineScrewtop", "OnEat", "OnEat_Alcohol"); ]]
-
 -- Adds OnEat function to handle effects when Mushrooms are consumed
 DTEMsetItemParameter("Base.MushroomGeneric1", "OnEat", "OnEat_Mushroom");
 DTEMsetItemParameter("Base.MushroomGeneric2", "OnEat", "OnEat_Mushroom");
@@ -56,6 +30,16 @@ DTEMsetItemParameter("Base.BerryPoisonIvy", "OnEat", "OnEat_Berry");
 DTEMsetItemParameter("Base.BeautyBerry", "OnEat", "OnEat_Berry");
 DTEMsetItemParameter("Base.HollyBerry", "OnEat", "OnEat_Berry");
 DTEMsetItemParameter("Base.WinterBerry", "OnEat", "OnEat_Berry");
+
+-- Adds OnEat function to handle effects when Caffeine is consumed
+DTEMsetItemParameter("Base.Coffee2", "OnEat", "OnEat_Coffee");
+DTEMsetItemParameter("Base.ChocolateCoveredCoffeeBeans", "OnEat", "OnEat_Coffee");
+DTEMsetItemParameter("Base.HotDrink", "OnEat", "OnEat_HotDrinks");
+DTEMsetItemParameter("Base.HotDrinkWhite", "OnEat", "OnEat_HotDrinks");
+DTEMsetItemParameter("Base.HotDrinkRed", "OnEat", "OnEat_HotDrinks");
+DTEMsetItemParameter("Base.HotDrinkSpiffo", "OnEat", "OnEat_HotDrinks");
+DTEMsetItemParameter("Base.HotDrinkTea", "OnEat", "OnEat_HotDrinks");
+
 
 -- SALADS
 local salad = ScriptManager.instance:getItem("farming.Salad");
@@ -215,49 +199,6 @@ if gum then
 	gum:DoParam("OnEat = OnEat_Gum");
 end
 
-if getActivatedMods():contains("LeGourmetRevolution") then
-	print("DT Logger: LeGourmetRevolution detected, adding OnEat params for Addicted to caffeine trait")
 
-	-- COFFEE
-	local coffee = ScriptManager.instance:getItem("Base.Coffee2");
-	if coffee then
-		coffee:DoParam("OnEat = OnEat_Coffee");
-	end
 
-	-- HOTDRINK
-	local hotdrink = ScriptManager.instance:getItem("Base.HotDrink");
-	if hotdrink then
-		hotdrink:DoParam("OnEat = OnEat_HotDrinks");
-	end
-
-	-- HOTDRINKWHITE
-	local hotdrinkwhite = ScriptManager.instance:getItem("Base.HotDrinkWhite");
-	if hotdrinkwhite then
-		hotdrinkwhite:DoParam("OnEat = OnEat_HotDrinks");
-	end
-
-	-- HOTDRINKRED
-	local hotdrinkred = ScriptManager.instance:getItem("Base.HotDrinkRed");
-	if hotdrinkred then
-		hotdrinkred:DoParam("OnEat = OnEat_HotDrinks");
-	end
-
-	-- HOTDRINKSPIFFO
-	local hotdrinkspiffo = ScriptManager.instance:getItem("Base.HotDrinkSpiffo");
-	if hotdrinkspiffo then
-		hotdrinkspiffo:DoParam("OnEat = OnEat_HotDrinks");
-	end
-
-	-- HOTDRINKTEA
-	local hotdrinktea = ScriptManager.instance:getItem("Base.HotDrinkTea");
-	if hotdrinktea then
-		hotdrinktea:DoParam("OnEat = OnEat_HotDrinks");
-	end
-
-	-- CHOCOLATECOVEREDCOFFEEBEANS
-	local chocolatecoveredcoffeebeans = ScriptManager.instance:getItem("Base.ChocolateCoveredCoffeeBeans");
-	if chocolatecoveredcoffeebeans then
-		chocolatecoveredcoffeebeans:DoParam("OnEat = OnEat_ChocolateCoveredCoffeeBeans");
-	end
-end
 

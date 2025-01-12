@@ -1,36 +1,57 @@
+--[[
+    Overrides the perform method of ISDrinkFluidAction to add custom behavior for handling alcohol and caffeine consumption.
+    
+    Original Method:
+    - Calls the original ISDrinkFluidAction.perform method.
+
+    Custom Behavior:
+    - Retrieves the player character and the drink item.
+    - Extracts fluid container properties such as hunger change, thirst change, alcohol content, and fatigue change.
+
+    Alcohol Handling:
+    - If the drink contains alcohol:
+        - Calculates an overdose increase value based on alcohol content, hunger change, and thirst change.
+        - Calls DTEMoverdoseIncrease function to update the overdose value.
+        - Updates the Alcoholic Trait ModData values by decreasing DTEMalcoholicTrait and resetting DTEMtimeSinceLastDrink.
+
+    Caffeine Handling:
+    - If the drink contains caffeine:
+        - Resets DTEMtimeSinceLastCaffeine to 0.
+        - Calculates a caffeine increase value based on hunger change, thirst change, and fatigue change.
+        - Updates the Addicted to Caffeine Trait ModData values by increasing DTEMcaffeineOnBody, decreasing DTEMaddictedToCaffeineTrait and resetting DTEMtimeSinceLastCaffeine.
+--]]
 require "TimedActions/ISDrinkFluidAction"
 
 local og_ISDrinkFluidAction_perform = ISDrinkFluidAction.perform
 function ISDrinkFluidAction:perform()
     og_ISDrinkFluidAction_perform(self)
-    --print("Percentage: " .. self.percentage)
-    --print("Executing ISDrinkFluidAction_eat")
     local player = self.character
     local drink = self.item
     local fluidContainerProperties = drink:getFluidContainer():getProperties()
     local fluidHungerChange = math.abs(fluidContainerProperties:getHungerChange())
     local fluidThirstChange = math.abs(fluidContainerProperties:getThirstChange())
     local fluidAlcohol = math.floor(fluidContainerProperties:getAlcohol() * 100)
-    --print("Hunger change for: " .. drink:getDisplayName() .. " is: " .. fluidHungerChange)
-    --print("Thirst change for: " .. drink:getDisplayName() .. " is: " .. fluidThirstChange)
-    --print("Alcohol for: " .. drink:getDisplayName() .. " is: " .. fluidAlcohol)
+    local fluidFatigueChange = math.abs(fluidContainerProperties:getFatigueChange())
+    -- If the Drink has Alcohol: 
+        -- The DTEMoverdoseIncrease function is called to update the Overdose value
+        -- The Alcoholic Trait ModData values are updated
     if fluidAlcohol > 0 then
-        --print("Drink has alcohol")
         -- OVERDOSE MECHANIC
         local overdoseIncrease = fluidAlcohol + (fluidHungerChange / 2) + (fluidThirstChange / 2)
-        --print("Overdose total: " .. overdoseIncrease)
         DTEMoverdoseIncrease(player, overdoseIncrease)
 
         -- ALCOHOLIC TRAIT
-        --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTEMalcoholicTrait)
-        --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTEMtimeSinceLastDrink)
         local alcoholicIncrease = (fluidHungerChange * 10) + (fluidThirstChange * 10) + (fluidAlcohol * 10)
-        --print("Alcoholic increase: " .. alcoholicIncrease)
         player:getModData().DTEMalcoholicTrait = player:getModData().DTEMalcoholicTrait - alcoholicIncrease
         player:getModData().DTEMtimeSinceLastDrink = 0;
-        --print("DT Logger: DTalcoholicTrait value is " .. player:getModData().DTEMalcoholicTrait);
-        --print("DT Logger: DTtimeSinceLastDrink value is " .. player:getModData().DTEMtimeSinceLastDrink);
     end
-    
-
+    -- If the Drink has Caffeine:
+        -- The Addicted to Caffeine Trait ModData values are updated
+    if fluidFatigueChange > 0 then
+        -- ADDICTED TO CAFFEINE TRAIT
+        player:getModData().DTEMtimeSinceLastCaffeine = 0
+        local caffeineIncrease = fluidHungerChange + fluidThirstChange + fluidFatigueChange
+        player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + caffeineIncrease
+        player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait - caffeineIncrease
+    end
 end

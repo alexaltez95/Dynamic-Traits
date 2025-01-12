@@ -102,7 +102,7 @@ end
 
 -- ADDICTED TO CAFFEINE TRAIT
 function DTEMaddictedToCaffeineTrait(player)
-    --print("DT Logger: running DTEMaddictedToCaffeineTrait function");
+    print("DT Logger: running DTEMaddictedToCaffeineTrait function");
     player:getModData().DTEMtimeSinceLastCaffeine = player:getModData().DTEMtimeSinceLastCaffeine + 1;
     player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody - 1;
     -- Caffeine on body, progressing to obtain the trait
@@ -147,21 +147,23 @@ function DTEMaddictedToCaffeineTrait(player)
     -- Checks the values too keep them between the limits
     if player:getModData().DTEMcaffeineOnBody < 0 then
         player:getModData().DTEMcaffeineOnBody = 0;
+    elseif player:getModData().DTEMcaffeineOnBody > 2500 then
+        player:getModData().DTEMcaffeineOnBody = 2500;
     end
     if player:getModData().DTEMtimeSinceLastCaffeine > 7500 then
         player:getModData().DTEMtimeSinceLastCaffeine = 7500;
     end
-    if player:getModData().DTEMaddictedToCaffeineTrait > 14400 then
-        player:getModData().DTEMaddictedToCaffeineTrait = 14400;
-    elseif player:getModData().DTEMaddictedToCaffeineTrait < -14400 then
-        player:getModData().DTEMaddictedToCaffeineTrait = -14400;
+    if player:getModData().DTEMaddictedToCaffeineTrait > 28800 then
+        player:getModData().DTEMaddictedToCaffeineTrait = 28800;
+    elseif player:getModData().DTEMaddictedToCaffeineTrait < -28800 then
+        player:getModData().DTEMaddictedToCaffeineTrait = -28800;
     end
 
     -- Checks the values to see if the player can obtain or remove the trait
-    if player:HasTrait("AddictedToCaffeine") and player:getModData().DTEMaddictedToCaffeineTrait > 10080 then
+    if player:HasTrait("AddictedToCaffeine") and player:getModData().DTEMaddictedToCaffeineTrait > 20160 then
         player:getTraits():remove("AddictedToCaffeine");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AddictedToCaffeine"), false, HaloTextHelper.getColorGreen());
-    elseif not player:HasTrait("AddictedToCaffeine") and player:getModData().DTEMaddictedToCaffeineTrait < -10080 then
+    elseif not player:HasTrait("AddictedToCaffeine") and player:getModData().DTEMaddictedToCaffeineTrait < -20160 then
         player:getTraits():add("AddictedToCaffeine");
         HaloTextHelper.addTextWithArrow(player, getText("UI_trait_AddictedToCaffeine"), true, HaloTextHelper.getColorRed());
     end

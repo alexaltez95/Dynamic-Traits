@@ -16,6 +16,59 @@ function OnEat_Berry(food, player)
     end
 end
 
+-- COFFEE
+function OnEat_Coffee(food, player)
+    --print("DT Logger: running OnEat_Coffee function")
+    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
+    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
+    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
+    player:getModData().DTEMtimeSinceLastCaffeine = 0;
+    local fluidHungerChange = math.abs(food:getHungerChange() * 100)
+    local fluidThirstChange = math.abs(food:getThirstChange() * 100)
+    local fluidFatigueChange = math.abs(food:getFatigueChange() * 100)
+    --print("Hunger change for: " .. food:getDisplayName() .. " is: " .. fluidHungerChange)
+    --print("Thirst change for: " .. food:getDisplayName() .. " is: " .. fluidThirstChange)
+    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. fluidFatigueChange)
+    local caffeineIncrease = (fluidHungerChange + fluidThirstChange + fluidFatigueChange) * 10
+    --print("Caffeine increase: " .. caffeineIncrease)
+    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + caffeineIncrease
+    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait - caffeineIncrease
+    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody)
+    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine)
+    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait)
+end
+
+-- HOTDRINKS
+function OnEat_HotDrinks(food, player)
+    --print("DT Logger: running OnEat_HotDrinks function")
+    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine)
+    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody)
+    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait)
+    local ingredients = food:getExtraItems();
+    --print(ingredients)
+    local fluidHungerChange = math.abs(food:getHungerChange() * 100)
+    local fluidThirstChange = math.abs(food:getThirstChange() * 100)
+    local fluidFatigueChange = math.abs(food:getFatigueChange() * 100)
+    if fluidFatigueChange > 0 then
+        --print("The HotDrink had caffeine")
+        local coffeeOrTeaAmount = 0
+        for i = 0, ingredients:size() - 1 do
+            if string.find(ingredients:get(i), "Coffee") or string.find(ingredients:get(i), "Teabag") then
+                --print("The HotDrink had Coffe or Tea")
+                coffeeOrTeaAmount = coffeeOrTeaAmount + 1
+            end
+        end
+        local caffeineIncrease = (fluidHungerChange + fluidThirstChange + fluidFatigueChange) * coffeeOrTeaAmount
+        --print("Caffeine increase: " .. caffeineIncrease)
+        player:getModData().DTEMtimeSinceLastCaffeine = 0
+        player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + caffeineIncrease
+        player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait - caffeineIncrease
+        --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine)
+        --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody)
+        --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait)
+    end
+end
+
 -- SALADS
 function OnEat_Salad(food, player)
     --print("DT Logger: running OnEat_Salad function")
@@ -339,104 +392,3 @@ function OnEat_Gum(food, player)
     end
 end
 
--- COFFEE
-function OnEat_Coffee(food, player)
-    --print("DT Logger: running OnEat_Coffee function")
-    player:getModData().DTEMtimeSinceLastCaffeine = 0;
-    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. (food:getFatigueChange() * 100) * -1)
-    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
-
--- HOTDRINKS
-function OnEat_HotDrinks(food, player)
-    --print("DT Logger: running OnEat_HotDrinks function")
-    local ingredients = food:getExtraItems();
-    --print(ingredients)
-    for i = 0, ingredients:size() - 1 do
-        if string.find(ingredients:get(i), "Coffee") or string.find(ingredients:get(i), "Teabag") then
-            --print("The HotDrink had Coffe or Tea")
-            player:getModData().DTEMtimeSinceLastCaffeine = 0;
-            player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-            player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-        end
-    end
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
-
--- CHOCOLATECOVEREDCOFFEEBEANS
-function OnEat_ChocolateCoveredCoffeeBeans(food, player)
-    --print("DT Logger: running OnEat_ChocolateCoveredCoffeeBeans function")
-    player:getModData().DTEMtimeSinceLastCaffeine = 0;
-    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. (food:getFatigueChange() * 100) * -1)
-    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
-
--- MATE
-function OnEat_DTMate(food, player)
-    --print("DT Logger: running OnEat_DTMate function")
-    player:getModData().DTEMtimeSinceLastCaffeine = 0;
-    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. (food:getFatigueChange() * 100) * -1)
-    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
-
--- ENERGY DRINKS
-function OnEat_DTEnergyDrinks(food, player)
-    --print("DT Logger: running OnEat_DTEnergyDrinks function")
-    player:getModData().DTEMtimeSinceLastCaffeine = 0;
-    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. (food:getFatigueChange() * 100) * -1)
-    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
-
--- MAXIMUM ENERGY DRINKS
-function OnEat_DTMaximumEnergyDrinks(food, player)
-    --print("DT Logger: running OnEat_DTMaximumEnergyDrinks function")
-    player:getModData().DTEMtimeSinceLastCaffeine = 0;
-    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. (food:getFatigueChange() * 100) * -1)
-    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
-
--- COLA DRINK
-function OnEat_DTColaBottle(food, player)
-    --print("DT Logger: running OnEat_DTColaBottle function")
-    player:getModData().DTEMtimeSinceLastCaffeine = 0;
-    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. (food:getFatigueChange() * 100) * -1)
-    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
-
--- SODA
-function OnEat_DTSoda(food, player)
-    --print("DT Logger: running OnEat_DTSoda function")
-    player:getModData().DTEMtimeSinceLastCaffeine = 0;
-    --print("Fatigue change for: " .. food:getDisplayName() .. " is: " .. (food:getFatigueChange() * 100) * -1)
-    player:getModData().DTEMcaffeineOnBody = player:getModData().DTEMcaffeineOnBody + (food:getFatigueChange() * 100 * -1 * 15);
-    player:getModData().DTEMaddictedToCaffeineTrait = player:getModData().DTEMaddictedToCaffeineTrait + (food:getFatigueChange() * 100 * 10);
-    --print("DT Logger: DTcaffeineOnBody value is " .. player:getModData().DTEMcaffeineOnBody);
-    --print("DT Logger: DTtimeSinceLastCaffeine value is " .. player:getModData().DTEMtimeSinceLastCaffeine);
-    --print("DT Logger: DTaddictedToCaffeineTrait value is " .. player:getModData().DTEMaddictedToCaffeineTrait);
-end
