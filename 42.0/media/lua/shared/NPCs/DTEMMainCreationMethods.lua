@@ -139,9 +139,10 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     local firstAid = TraitFactory.addTrait("FirstAid", getText("UI_trait_FirstAid"), 1, getText("UI_trait_FirstAidDesc"), false);
     firstAid:addXPBoost(Perks.Doctor, 2);
 
-    local handy = TraitFactory.addTrait("Handy", getText("UI_trait_handy"), 5, getText("UI_trait_handydesc"), false);
-    handy:addXPBoost(Perks.Maintenance, 1);
-    handy:addXPBoost(Perks.Woodwork, 1);
+    local handy = TraitFactory.addTrait("Handy", getText("UI_trait_handy"), 5, getText("UI_trait_handydesc"), false)
+    handy:addXPBoost(Perks.Maintenance, 1)
+    handy:addXPBoost(Perks.Woodwork, 1)
+    handy:addXPBoost(Perks.Carving, 1)
     
     local gardener = TraitFactory.addTrait("Gardener", getText("UI_trait_Gardener"), 2, getText("UI_trait_GardenerDesc"), false);
     gardener:addXPBoost(Perks.Farming, 1);
@@ -422,9 +423,10 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.addTrait("NervousWreck", getText("UI_trait_NervousWreck"), -4, getText("UI_trait_NervousWreckDesc"), false);
     TraitFactory.addTrait("Melancholic", getText("UI_trait_Melancholic"), -4, getText("UI_trait_MelancholicDesc"), false);
 
-    local handy2 = TraitFactory.addTrait("Handy2", getText("UI_trait_handy"), 0, getText("UI_trait_handydesc"), true);
-    handy2:addXPBoost(Perks.Maintenance, 1);
-    handy2:addXPBoost(Perks.Woodwork, 1);
+    local handy2 = TraitFactory.addTrait("Handy2", getText("UI_trait_handy"), 0, getText("UI_trait_handydesc"), true)
+    handy2:addXPBoost(Perks.Maintenance, 1)
+    handy2:addXPBoost(Perks.Woodwork, 1)
+    handy2:addXPBoost(Perks.Carving, 1)
 
     local herbalist2 = TraitFactory.addTrait("Herbalist2", getText("UI_trait_Herbalist"), 0, getText("UI_trait_HerbalistDesc"), true);
     herbalist2:getFreeRecipes():add("Herbalist");
@@ -723,9 +725,11 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
     end
 
     -- CONSTRUCTION WORKER PROFESSION REBALANCE
-    local constructionworker = ProfessionFactory.addProfession("constructionworker", getText("UI_prof_constructionworker"), "profession_constructionworker2", -2);
-	constructionworker:addXPBoost(Perks.SmallBlunt, 3);
-	constructionworker:addXPBoost(Perks.Woodwork, 3);
+    local constructionworker = ProfessionFactory.addProfession("constructionworker", getText("UI_prof_constructionworker"), "profession_constructionworker2", -4)
+	constructionworker:addXPBoost(Perks.SmallBlunt, 1)
+    constructionworker:addXPBoost(Perks.Maintenance, 1)
+	constructionworker:addXPBoost(Perks.Woodwork, 3)
+    constructionworker:addXPBoost(Perks.Masonry, 3)
 
     -- SECURITY GUARD PROFESSION REBALANCE
     local securityguard = ProfessionFactory.addProfession("securityguard", getText("UI_prof_securityguard"), "profession_securityguard2", -2);
@@ -736,17 +740,19 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
 
     -- CARPENTER PROFESSION REBALANCE
     if getActivatedMods():contains("TableSaw") then
-        local carpenter = ProfessionFactory.addProfession("carpenter", getText("UI_prof_Carpenter"), "profession_hammer2", -2);
-	    carpenter:addXPBoost(Perks.Woodwork, 3);
-        carpenter:addXPBoost(Perks.Carving, 1);
-	    carpenter:addXPBoost(Perks.SmallBlunt, 1);
-        carpenter:addFreeTrait("Handy2");
+        local carpenter = ProfessionFactory.addProfession("carpenter", getText("UI_prof_Carpenter"), "profession_hammer2", -4)
+	    carpenter:addXPBoost(Perks.Woodwork, 3)
+        carpenter:addXPBoost(Perks.Carving, 1)
+	    carpenter:addXPBoost(Perks.SmallBlunt, 1)
+        carpenter:addXPBoost(Perks.Maintenance, 1)
+        carpenter:addFreeTrait("Handy2")
     else
-        local carpenter = ProfessionFactory.addProfession("carpenter", getText("UI_prof_Carpenter"), "profession_hammer2", 0);
-	    carpenter:addXPBoost(Perks.Woodwork, 3);
-        carpenter:addXPBoost(Perks.Carving, 1);
-	    carpenter:addXPBoost(Perks.SmallBlunt, 1);
-        carpenter:addFreeTrait("Handy2");
+        local carpenter = ProfessionFactory.addProfession("carpenter", getText("UI_prof_Carpenter"), "profession_hammer2", -2)
+	    carpenter:addXPBoost(Perks.Woodwork, 3)
+        carpenter:addXPBoost(Perks.Carving, 1)
+	    carpenter:addXPBoost(Perks.SmallBlunt, 1)
+        carpenter:addXPBoost(Perks.Maintenance, 1)
+        carpenter:addFreeTrait("Handy2")
     end
 
     -- BURGLAR PROFESSION REBALANCE
@@ -865,15 +871,17 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
 
     -- REPAIRMAN PROFESSION REBALANCE
     if getActivatedMods():contains("AmmoMaker") then
-        local repairman = ProfessionFactory.addProfession("repairman", getText("UI_prof_Repairman"), "profession_repairman2", -5);
-	    repairman:addXPBoost(Perks.Woodwork, 1);
-	    repairman:addXPBoost(Perks.Maintenance, 3);
-	    repairman:addXPBoost(Perks.SmallBlunt, 1);
+        local repairman = ProfessionFactory.addProfession("repairman", getText("UI_prof_Repairman"), "profession_repairman2", -5)
+	    repairman:addXPBoost(Perks.Woodwork, 1)
+	    repairman:addXPBoost(Perks.Maintenance, 3)
+	    repairman:addXPBoost(Perks.SmallBlunt, 1)
+        repairman:addXPBoost(Perks.Carving, 1)
     else
         local repairman = ProfessionFactory.addProfession("repairman", getText("UI_prof_Repairman"), "profession_repairman2", -3);
-	    repairman:addXPBoost(Perks.Woodwork, 1);
-	    repairman:addXPBoost(Perks.Maintenance, 3);
-	    repairman:addXPBoost(Perks.SmallBlunt, 1);
+	    repairman:addXPBoost(Perks.Woodwork, 1)
+	    repairman:addXPBoost(Perks.Maintenance, 3)
+	    repairman:addXPBoost(Perks.SmallBlunt, 1)
+        repairman:addXPBoost(Perks.Carving, 1)
     end
 
     local rancher = ProfessionFactory.addProfession("rancher", getText("UI_prof_rancher"), "profession_rancher", -2);
@@ -890,7 +898,7 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
         farmer:getFreeRecipes():add("MakeFliesCureFromLooseTobacco");
         farmer:getFreeRecipes():add("MakeFliesCureFromChewingTobacco");
         farmer:getFreeRecipes():add("MakeAphidsCure");
-        farmer:getFreeRecipes():add("MakeSlugTrap");
+        --farmer:getFreeRecipes():add("MakeSlugTrap");
         farmer:getFreeRecipes():add("MakeScarecrow");
         farmer:getFreeRecipes():add("MakeBarbedWire");
 
@@ -1086,15 +1094,17 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
 
     -- LUMBERBACK PROFESSION REBALANCE
     if getActivatedMods():contains("AliceSPack") then
-        local lumberjack = ProfessionFactory.addProfession("lumberjack", getText("UI_prof_Lumberjack"), "profession_lumberjack", -8);
-        lumberjack:addXPBoost(Perks.Axe, 2);
-        lumberjack:addXPBoost(Perks.Strength, 1);
-        lumberjack:addFreeTrait("Axeman");
+        local lumberjack = ProfessionFactory.addProfession("lumberjack", getText("UI_prof_Lumberjack"), "profession_lumberjack", -10)
+        lumberjack:addXPBoost(Perks.Axe, 2)
+        lumberjack:addXPBoost(Perks.Maintenance, 1)
+        lumberjack:addXPBoost(Perks.Strength, 1)
+        lumberjack:addFreeTrait("Axeman")
     else
-        local lumberjack = ProfessionFactory.addProfession("lumberjack", getText("UI_prof_Lumberjack"), "profession_lumberjack", -6);
-        lumberjack:addXPBoost(Perks.Axe, 2);
-        lumberjack:addXPBoost(Perks.Strength, 1);
-        lumberjack:addFreeTrait("Axeman");
+        local lumberjack = ProfessionFactory.addProfession("lumberjack", getText("UI_prof_Lumberjack"), "profession_lumberjack", -8)
+        lumberjack:addXPBoost(Perks.Axe, 2)
+        lumberjack:addXPBoost(Perks.Maintenance, 1)
+        lumberjack:addXPBoost(Perks.Strength, 1)
+        lumberjack:addFreeTrait("Axeman")
     end
 
     -- FITNESS INSTRUCTOR PROFESSION REBALANCE
@@ -1172,9 +1182,9 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
         engineer:addXPBoost(Perks.MetalWelding, 1);
         engineer:addFreeTrait("Burglar");
         engineer:addFreeTrait("AmateurElectrician2");
-        engineer:getFreeRecipes():add("MakeAerosolbomb");
-        engineer:getFreeRecipes():add("MakeFlamebomb");
-        engineer:getFreeRecipes():add("MakePipebomb");
+        engineer:getFreeRecipes():add("MakeAerosolBomb");
+        engineer:getFreeRecipes():add("MakeFlameBomb");
+        engineer:getFreeRecipes():add("MakePipeBomb");
         engineer:getFreeRecipes():add("MakeNoisegenerator");
         engineer:getFreeRecipes():add("MakeSmokeBomb");
         engineer:getFreeRecipes():add("MakeFirecracker");
@@ -1185,8 +1195,8 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
         engineer:getFreeRecipes():add("RechargeFilters");
         engineer:getFreeRecipes():add("MakeImprovisedFlashlight");
         engineer:getFreeRecipes():add("MakeImprovisedLantern");
-    -- all things considered they should know how to
-    engineer:getFreeRecipes():add("Generator");
+        -- all things considered they should know how to
+        engineer:getFreeRecipes():add("Generator");
     elseif getActivatedMods():contains("WPA") or getActivatedMods():contains("AmmoMaker") then
         local engineer = ProfessionFactory.addProfession("engineer", getText("UI_prof_Engineer"), "profession_engineer", -6);
         engineer:addXPBoost(Perks.Electricity, 1);
@@ -1195,9 +1205,9 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
         engineer:addXPBoost(Perks.MetalWelding, 1);
         engineer:addFreeTrait("Burglar");
         engineer:addFreeTrait("AmateurElectrician2");
-        engineer:getFreeRecipes():add("MakeAerosolbomb");
-        engineer:getFreeRecipes():add("MakeFlamebomb");
-        engineer:getFreeRecipes():add("MakePipebomb");
+        engineer:getFreeRecipes():add("MakeAerosolBomb");
+        engineer:getFreeRecipes():add("MakeFlameBomb");
+        engineer:getFreeRecipes():add("MakePipeBomb");
         engineer:getFreeRecipes():add("MakeNoisegenerator");
         engineer:getFreeRecipes():add("MakeSmokeBomb");
         engineer:getFreeRecipes():add("MakeFirecracker");
@@ -1208,6 +1218,8 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
         engineer:getFreeRecipes():add("RechargeFilters");
         engineer:getFreeRecipes():add("MakeImprovisedFlashlight");
         engineer:getFreeRecipes():add("MakeImprovisedLantern");
+        -- all things considered they should know how to
+        engineer:getFreeRecipes():add("Generator");
     else
         local engineer = ProfessionFactory.addProfession("engineer", getText("UI_prof_Engineer"), "profession_engineer", -4);
         engineer:addXPBoost(Perks.Electricity, 1);
@@ -1216,9 +1228,9 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
         engineer:addXPBoost(Perks.MetalWelding, 1);
         engineer:addFreeTrait("Burglar");
         engineer:addFreeTrait("AmateurElectrician2");
-        engineer:getFreeRecipes():add("MakeAerosolbomb");
-        engineer:getFreeRecipes():add("MakeFlamebomb");
-        engineer:getFreeRecipes():add("MakePipebomb");
+        engineer:getFreeRecipes():add("MakeAerosolBomb");
+        engineer:getFreeRecipes():add("MakeFlameBomb");
+        engineer:getFreeRecipes():add("MakePipeBomb");
         engineer:getFreeRecipes():add("MakeNoisegenerator");
         engineer:getFreeRecipes():add("MakeSmokeBomb");
         engineer:getFreeRecipes():add("MakeFirecracker");
@@ -1229,6 +1241,8 @@ DTEMBaseGameCharacterDetails.DoProfessions = function()
         engineer:getFreeRecipes():add("RechargeFilters");
         engineer:getFreeRecipes():add("MakeImprovisedFlashlight");
         engineer:getFreeRecipes():add("MakeImprovisedLantern");
+        -- all things considered they should know how to
+        engineer:getFreeRecipes():add("Generator");
     end
 
     -- METALWORKER PROFESSION REBALANCE
