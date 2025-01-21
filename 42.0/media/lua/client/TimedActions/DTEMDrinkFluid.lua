@@ -25,7 +25,7 @@ require "TimedActions/ISDrinkFluidAction"
 local og_ISDrinkFluidAction_perform = ISDrinkFluidAction.perform
 function ISDrinkFluidAction:perform()
     og_ISDrinkFluidAction_perform(self)
-    print("DTEM: ISDrinkFluidAction:perform")
+    --print("DTEM: ISDrinkFluidAction:perform")
     local player = self.character
     local drink = self.item
     local fluidContainerProperties = drink:getFluidContainer():getProperties()
@@ -33,10 +33,10 @@ function ISDrinkFluidAction:perform()
     local fluidThirstChange = math.abs(fluidContainerProperties:getThirstChange() * 100)
     local fluidAlcohol = math.floor(fluidContainerProperties:getAlcohol() * 100)
     local fluidFatigueChange = math.abs(fluidContainerProperties:getFatigueChange() * 100)
-    print("DTEM: fluidHungerChange: " .. fluidHungerChange)
-    print("DTEM: fluidThirstChange: " .. fluidThirstChange)
-    print("DTEM: fluidAlcohol: " .. fluidAlcohol)
-    print("DTEM: fluidFatigueChange: " .. fluidFatigueChange)
+    --print("DTEM: fluidHungerChange: " .. fluidHungerChange)
+    --print("DTEM: fluidThirstChange: " .. fluidThirstChange)
+    --print("DTEM: fluidAlcohol: " .. fluidAlcohol)
+    --print("DTEM: fluidFatigueChange: " .. fluidFatigueChange)
     -- If the Drink has Alcohol: 
         -- The DTEMoverdoseIncrease function is called to update the Overdose value
         -- The Alcoholic Trait ModData values are updated
