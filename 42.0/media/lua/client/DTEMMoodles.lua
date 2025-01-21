@@ -6,7 +6,7 @@ MF.createMoodle("dtemallergy");
 
 -- OVERDOSE MOODLE
 function DTEMoverdoseMoodleUpdate(player)
-    --print("Player overdose: " .. player:getModData().DTEMoverdose)
+    print("Player overdose: " .. player:getModData().DTEMoverdose)
     local moodle = MF.getMoodle("dtemoverdose", player:getPlayerNum())
     if moodle ~= nil then
         if player:getModData().DTEMoverdose > 50 and player:getModData().DTEMoverdose <= 70 then
@@ -73,8 +73,8 @@ end
 
 -- CAFFEINE MOODLE
 function DTEMcaffeineMoodleUpdate(player)
-    print("Player caffeine: " .. player:getModData().DTEMcaffeineOnBody)
-    print("Player time since last caffeine: " .. player:getModData().DTEMtimeSinceLastCaffeine)
+    --print("Player caffeine: " .. player:getModData().DTEMcaffeineOnBody)
+    --print("Player time since last caffeine: " .. player:getModData().DTEMtimeSinceLastCaffeine)
     local moodle = MF.getMoodle("dtemcaffeine", player:getPlayerNum())
     if moodle ~= nil then
         if player:getModData().DTEMcaffeineOnBody > 0 and player:HasTrait("AddictedToCaffeine") then

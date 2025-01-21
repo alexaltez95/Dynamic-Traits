@@ -25,25 +25,32 @@ require "TimedActions/ISDrinkFluidAction"
 local og_ISDrinkFluidAction_perform = ISDrinkFluidAction.perform
 function ISDrinkFluidAction:perform()
     og_ISDrinkFluidAction_perform(self)
+    print("DTEM: ISDrinkFluidAction:perform")
     local player = self.character
     local drink = self.item
     local fluidContainerProperties = drink:getFluidContainer():getProperties()
-    local fluidHungerChange = math.abs(fluidContainerProperties:getHungerChange())
-    local fluidThirstChange = math.abs(fluidContainerProperties:getThirstChange())
+    local fluidHungerChange = math.abs(fluidContainerProperties:getHungerChange() * 100)
+    local fluidThirstChange = math.abs(fluidContainerProperties:getThirstChange() * 100)
     local fluidAlcohol = math.floor(fluidContainerProperties:getAlcohol() * 100)
-    local fluidFatigueChange = math.abs(fluidContainerProperties:getFatigueChange())
+    local fluidFatigueChange = math.abs(fluidContainerProperties:getFatigueChange() * 100)
+    print("DTEM: fluidHungerChange: " .. fluidHungerChange)
+    print("DTEM: fluidThirstChange: " .. fluidThirstChange)
+    print("DTEM: fluidAlcohol: " .. fluidAlcohol)
+    print("DTEM: fluidFatigueChange: " .. fluidFatigueChange)
     -- If the Drink has Alcohol: 
         -- The DTEMoverdoseIncrease function is called to update the Overdose value
         -- The Alcoholic Trait ModData values are updated
     if fluidAlcohol > 0 then
         -- OVERDOSE MECHANIC
         local overdoseIncrease = fluidAlcohol + (fluidHungerChange / 2) + (fluidThirstChange / 2)
+        --print("DTEM: overdoseIncrease: " .. overdoseIncrease)
         DTEMoverdoseIncrease(player, overdoseIncrease)
 
         -- ALCOHOLIC TRAIT
         local alcoholicIncrease = (fluidHungerChange * 10) + (fluidThirstChange * 10) + (fluidAlcohol * 10)
+        --print("DTEM: alcoholicIncrease: " .. alcoholicIncrease)
         player:getModData().DTEMalcoholicTrait = player:getModData().DTEMalcoholicTrait - alcoholicIncrease
-        player:getModData().DTEMtimeSinceLastDrink = 0;
+        player:getModData().DTEMtimeSinceLastDrink = 0
     end
     -- If the Drink has Caffeine:
         -- The Addicted to Caffeine Trait ModData values are updated
