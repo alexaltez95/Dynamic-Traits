@@ -2,60 +2,56 @@
 DTEMStudyPlants = {};
 
 DTEMStudyPlants.doMenu = function(player, context, items)
-	if getSpecificPlayer(player):HasTrait("Herbalist") or getSpecificPlayer(player):HasTrait("Herbalist2") then
-		return
-	end
-	local Plant = nil;
-	local itemsCrafting = {};
-    local c = 0;
-	for i,v in ipairs(items) do
-		local tempitem = v;
+    if getSpecificPlayer(player):HasTrait("Herbalist") or getSpecificPlayer(player):HasTrait("Herbalist2") then
+        return
+    end
+    local Plant = nil
+    for i, v in ipairs(items) do
+        local tempitem = v
         if not instanceof(v, "InventoryItem") then
-            tempitem = v.items[1];
+            tempitem = v.items[1]
         end
-		if tempitem:getType() ~= nil and StudyPlantsDefs[tempitem:getType()] then
-			Plant = tempitem;
-		end
-		itemsCrafting[c + 1] = tempitem;
-		c = c + 1;
-		if c > 1 then
-			Plant = nil;
-		end
-	end
-	if Plant == nil then
-		return
-	end
-	if Plant ~= nil then
-		local StudyPlantoption = context:addOption(getText("ContextMenu_StudyPlant"), items, nil, player);
-		local StudyPlantSubMenu = context:getNew(context);
-		context:addSubMenu(StudyPlantoption, StudyPlantSubMenu);
-		local tooltip = ISInventoryPaneContextMenu.addToolTip();
-		tooltip:setName(getText("ContextMenu_StudyPlant"));
-		tooltip.description = getText("ContextMenu_StudyPlantTT");
-		tooltip:setTexture(Plant:getTexture():getName());
-		
-		for i,k in pairs(items) do
-			if not instanceof(k, "InventoryItem") then
-				if #k.items > 2 then
-					local StudyPlantSubMenuOption1 = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 1);
-					StudyPlantSubMenuOption1.toolTip = tooltip;
-					local StudyPlantSubMenuOption2 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyHalf"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 2);
-					StudyPlantSubMenuOption2.toolTip = tooltip;
-					local StudyPlantSubMenuOption3 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyAll"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3);
-					StudyPlantSubMenuOption3.toolTip = tooltip;
-					break;
-				else
-					local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3);
-					StudyPlantSubMenuOption.toolTip = tooltip;
-					break;
-				end
-			else
-				local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3);
-				StudyPlantSubMenuOption.toolTip = tooltip;
-				break;
-			end
-		end
-	end
+        if tempitem:getType() ~= nil and StudyPlantsDefs[tempitem:getType()] then
+            Plant = tempitem
+        end
+        if i > 1 then
+            Plant = nil
+        end
+    end
+    if Plant == nil then
+        return
+    end
+    if Plant ~= nil then
+        local StudyPlantoption = context:addOption(getText("ContextMenu_StudyPlant"), items, nil, player)
+        local StudyPlantSubMenu = context:getNew(context)
+        context:addSubMenu(StudyPlantoption, StudyPlantSubMenu)
+        local tooltip = ISInventoryPaneContextMenu.addToolTip()
+        tooltip:setName(getText("ContextMenu_StudyPlant"))
+        tooltip.description = getText("ContextMenu_StudyPlantTT")
+        tooltip:setTexture(Plant:getTexture():getName())
+
+        for i, k in pairs(items) do
+            if not instanceof(k, "InventoryItem") then
+                if #k.items > 2 then
+                    local StudyPlantSubMenuOption1 = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 1)
+                    StudyPlantSubMenuOption1.toolTip = tooltip
+                    local StudyPlantSubMenuOption2 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyHalf"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 2)
+                    StudyPlantSubMenuOption2.toolTip = tooltip
+                    local StudyPlantSubMenuOption3 = StudyPlantSubMenu:addOption(getText("ContextMenu_IdentifyAll"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3)
+                    StudyPlantSubMenuOption3.toolTip = tooltip
+                    break
+                else
+                    local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3)
+                    StudyPlantSubMenuOption.toolTip = tooltip
+                    break
+                end
+            else
+                local StudyPlantSubMenuOption = StudyPlantSubMenu:addOption(getText("ContextMenu_One"), items, DTEMStudyPlants.StudyPlant_OnCreate, player, 3)
+                StudyPlantSubMenuOption.toolTip = tooltip
+                break
+            end
+        end
+    end
 end
 
 DTEMStudyPlants.StudyPlant_OnCreate = function(items, playernum, directive)
