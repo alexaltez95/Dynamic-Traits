@@ -40,6 +40,9 @@ DTEMsetItemParameter("Base.HotDrinkRed", "OnEat", "OnEat_HotDrinks");
 DTEMsetItemParameter("Base.HotDrinkSpiffo", "OnEat", "OnEat_HotDrinks");
 DTEMsetItemParameter("Base.HotDrinkTea", "OnEat", "OnEat_HotDrinks");
 
+-- Adds OnEat function to handle stressFromCigarettes to Gum
+DTEMsetItemParameter("Base.Gum", "OnEat", "OnEat_Gum");
+
 
 -- SALADS
 local salad = ScriptManager.instance:getItem("farming.Salad");
@@ -191,12 +194,6 @@ end
 local thistle = ScriptManager.instance:getItem("Base.Thistle");
 if thistle then
 	thistle:DoParam("OnEat = OnEat_Thistle");
-end
-
--- GUM
-local gum = ScriptManager.instance:getItem("Base.Gum");
-if gum then
-	gum:DoParam("OnEat = OnEat_Gum");
 end
 
 

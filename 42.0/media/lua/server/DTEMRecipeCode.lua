@@ -385,10 +385,14 @@ function OnEat_Thistle(food, player)
 end
 
 -- GUM
-function OnEat_Gum(food, player)
+function OnEat_Gum(food, player, percent)
     --print("DT Logger: running OnEat_Gum function")
+    local stats = player:getStats()
     if player:HasTrait("Smoker") then
-        player:getStats():setStressFromCigarettes(0);
+        stats:setStressFromCigarettes(0);
+        if stats:getStress() > 0 then
+            stats:setStress(stats:getStress() / 2)
+        end
     end
 end
 
