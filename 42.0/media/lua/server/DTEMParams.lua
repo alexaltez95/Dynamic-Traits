@@ -7,7 +7,8 @@ local function DTEMsetItemParameter(itemName, parameter, value)
 end
 
 -- Change to fatigue decrease by Vitamins due to new Overdose mechanic
-DTEMsetItemParameter("Base.PillsVitamins", "FatigueChange", "-7")
+DTEMsetItemParameter("Base.PillsVitamins", "FatigueChange", "-10")
+DTEMsetItemParameter("Base.PillsVitamins", "UseDelta", "0.1")
 
 -- Adds OnEat function to handle effects when Mushrooms are consumed
 DTEMsetItemParameter("Base.MushroomGeneric1", "OnEat", "OnEat_Mushroom");

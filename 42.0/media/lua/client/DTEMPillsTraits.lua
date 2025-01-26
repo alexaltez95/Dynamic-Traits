@@ -34,7 +34,7 @@ function ISTakePillAction:perform()
     end
     -- If too many pills are taken together an overdose can occur
     if pill:getType() == "PillsVitamins" then
-        DTEMoverdoseIncrease(player, 8);
+        DTEMoverdoseIncrease(player, 10);
         if player:HasTrait("PillsAllergy") then
             DTEMallergyIncrease(player, 15);
         end
