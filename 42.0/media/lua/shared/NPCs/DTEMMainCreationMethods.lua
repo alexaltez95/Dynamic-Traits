@@ -1554,26 +1554,32 @@ DTEMBaseGameCharacterDetails.DoNewCharacterInitializations = function(playernum,
         player:getModData().DTEMgenerateAColdChance = 0;
     end
     -- INITIALIZATION FOR NERVOUS WRECK
-    if player:getModData().DTEMisNervousWreckTrait == nil then
+    if player:getModData().DTEMisNervousWreck == nil then
         if player:HasTrait("NervousWreck") then
-            player:getModData().DTEMisNervousWreckTrait = true;
+            player:getModData().DTEMisNervousWreck = true
         else
-            player:getModData().DTEMisNervousWreckTrait = false;
+            player:getModData().DTEMisNervousWreck = false
         end
     end
-    if player:getModData().DTEMpillsBetaBlockers == nil then
-        player:getModData().DTEMpillsBetaBlockers = 0;
+    if player:getModData().DTEMnervousWreckTrait == nil then
+        player:getModData().DTEMnervousWreckTrait = 0
+    end
+    if player:getModData().DTEMrecentlyConsumedBetaBlockers == nil then
+        player:getModData().DTEMrecentlyConsumedBetaBlockers = 0
     end
     -- INITIALIZATION FOR MELANCHOLIC
-    if player:getModData().DTEMisMelancholicTrait == nil then
+    if player:getModData().DTEMisMelancholic == nil then
         if player:HasTrait("Melancholic") then
-            player:getModData().DTEMisMelancholicTrait = true;
+            player:getModData().DTEMisMelancholic = true
         else
-            player:getModData().DTEMisMelancholicTrait = false;
+            player:getModData().DTEMisMelancholic = false
         end
     end
-    if player:getModData().DTEMpillsAntidepressants == nil then
-        player:getModData().DTEMpillsAntidepressants = 0;
+    if player:getModData().DTEMmelancholicTrait == nil then
+        player:getModData().DTEMmelancholicTrait = 0
+    end
+    if player:getModData().DTEMrecentlyConsumedAntidepressants == nil then
+        player:getModData().DTEMrecentlyConsumedAntidepressants = 0
     end
     -- INITIALIZATION FOR OVERDOSE 
     if player:getModData().DTEMoverdose == nil then
@@ -1645,8 +1651,9 @@ DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations = function(playe
         player:getModData().DTEMtimeSinceLastDrink == nil or player:getModData().DTEManorexyTrait == nil or
         player:getModData().DTEMphysicallyActiveSedentaryTraits == nil or player:getModData().DTEMkeenHearingHardOfHearingTraits == nil or
         player:getModData().DTEMslowFastLearnerTraits == nil or player:getModData().DTEMgenerateAColdChance == nil or 
-        player:getModData().DTEMisNervousWreckTrait == nil or player:getModData().DTEMisMelancholicTrait == nil or 
-        player:getModData().DTEMpillsBetaBlockers == nil or player:getModData().DTEMpillsAntidepressants == nil or 
+        player:getModData().DTEMisNervousWreck == nil or player:getModData().DTEMisMelancholic == nil or 
+        player:getModData().DTEMnervousWreckTrait == nil or player:getModData().DTEMmelancholicTrait == nil or 
+        player:getModData().DTEMrecentlyConsumedBetaBlockers == nil or player:getModData().DTEMrecentlyConsumedAntidepressants == nil or 
         player:getModData().DTEMoverdose == nil or player:getModData().DTEMstressIntelligence == nil or 
         player:getModData().DTEMunhappynessIntelligence == nil or player:getModData().DTEMboredomIntelligence == nil or
         player:getModData().DTEMangerIntelligence == nil or player:getModData().DTEMplantsKnowledge == nil or
@@ -1892,26 +1899,32 @@ DTEMBaseGameCharacterDetails.DoExistingCharacterInitializations = function(playe
             player:getModData().DTEMgenerateAColdChance = 0;
         end
         -- INITIALIZATION FOR NERVOUS WRECK
-        if player:getModData().DTEMisNervousWreckTrait == nil then
+        if player:getModData().DTEMisNervousWreck == nil then
             if player:HasTrait("NervousWreck") then
-                player:getModData().DTEMisNervousWreckTrait = true;
+                player:getModData().DTEMisNervousWreck = true
             else
-                player:getModData().DTEMisNervousWreckTrait = false;
+                player:getModData().DTEMisNervousWreck = false
             end
         end
-        if player:getModData().DTEMpillsBetaBlockers == nil then
-            player:getModData().DTEMpillsBetaBlockers = 0;
+        if player:getModData().DTEMnervousWreckTrait == nil then
+            player:getModData().DTEMnervousWreckTrait = 0
+        end
+        if player:getModData().DTEMrecentlyConsumedBetaBlockers == nil then
+            player:getModData().DTEMrecentlyConsumedBetaBlockers = 0
         end
         -- INITIALIZATION FOR MELANCHOLIC
-        if player:getModData().DTEMisMelancholicTrait == nil then
+        if player:getModData().DTEMisMelancholic == nil then
             if player:HasTrait("Melancholic") then
-                player:getModData().DTEMisMelancholicTrait = true;
+                player:getModData().DTEMisMelancholic = true
             else
-                player:getModData().DTEMisMelancholicTrait = false;
+                player:getModData().DTEMisMelancholic = false
             end
         end
-        if player:getModData().DTEMpillsAntidepressants == nil then
-            player:getModData().DTEMpillsAntidepressants = 0;
+        if player:getModData().DTEMmelancholicTrait == nil then
+            player:getModData().DTEMmelancholicTrait = 0
+        end
+        if player:getModData().DTEMrecentlyConsumedAntidepressants == nil then
+            player:getModData().DTEMrecentlyConsumedAntidepressants = 0
         end
         -- INITIALIZATION FOR OVERDOSE 
         if player:getModData().DTEMoverdose == nil then

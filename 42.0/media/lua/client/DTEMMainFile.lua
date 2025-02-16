@@ -114,15 +114,11 @@ function DTEMEveryHoursMain()
         if player:HasTrait("Bloodlust") then
             DTEMbloodlustTrait(player);
         end
-        if player:getModData().DTEMisNervousWreckTrait == false or player:getModData().DTEMisMelancholicTrait == false then
-            DTEMpillsTraitsDevelopment(player);
-        end
-        if player:getModData().DTEMisNervousWreckTrait == true then
-            DTEMnervousWreckTrait(player);
-        end
-        if player:getModData().DTEMisMelancholicTrait == true then
-            DTEMmelancholicTrait(player);
-        end
+
+        DTEMmelancholicTrait(player)
+        DTEMnervousWreckTrait(player)
+        DTEMpillsTraitsDevelopment(player)
+        
         DTEMoverdoseDecrease(player);
     end
 end
