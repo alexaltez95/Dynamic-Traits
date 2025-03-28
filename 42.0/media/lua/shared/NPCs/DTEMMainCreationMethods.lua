@@ -103,38 +103,38 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     carenthusiast:getFreeRecipes():add("Intermediate Mechanics");
     carenthusiast:getFreeRecipes():add("Advanced Mechanics");
 
-    local cook = TraitFactory.addTrait("Cook", getText("UI_trait_Cook"), 3, getText("UI_trait_CookDesc"), false);
-    cook:addXPBoost(Perks.Cooking, 2);
-    cook:getFreeRecipes():add("MakeCakeBatter");
-    cook:getFreeRecipes():add("MakePieDough");
-    cook:getFreeRecipes():add("MakeBreadDough");
-    cook:getFreeRecipes():add("MakeBaguetteDough");
-    cook:getFreeRecipes():add("MakeBiscuits");
-    cook:getFreeRecipes():add("MakeCookieDough");
-    cook:getFreeRecipes():add("MakeChocolateChipCookieDough");
-    cook:getFreeRecipes():add("MakeOatmealCookieDough");
-    cook:getFreeRecipes():add("MakeShortbreadCookieDough");
-    cook:getFreeRecipes():add("MakeSugarCookieDough");
-    cook:getFreeRecipes():add("MakePizza");
-    cook:getFreeRecipes():add("MakeFriedOnionRings");
-    cook:getFreeRecipes():add("MakeFriedShrimp");
-    cook:getFreeRecipes():add("MakeCabbageRolls");
+    local cook = TraitFactory.addTrait("Cook", getText("UI_trait_Cook"), 3, getText("UI_trait_CookDesc"), false)
+    cook:addXPBoost(Perks.Cooking, 2)
+    cook:getFreeRecipes():add("MakeCakeBatter")
+    cook:getFreeRecipes():add("MakePieDough")
+    cook:getFreeRecipes():add("MakeBreadDough")
+    cook:getFreeRecipes():add("MakeBaguetteDough")
+    cook:getFreeRecipes():add("MakeBiscuits")
+    cook:getFreeRecipes():add("MakeCookieDough")
+    cook:getFreeRecipes():add("MakeChocolateChipCookieDough")
+    cook:getFreeRecipes():add("MakeOatmealCookieDough")
+    cook:getFreeRecipes():add("MakeShortbreadCookieDough")
+    cook:getFreeRecipes():add("MakeSugarCookieDough")
+    cook:getFreeRecipes():add("MakePizza")
+    cook:getFreeRecipes():add("MakeFriedOnionRings")
+    cook:getFreeRecipes():add("MakeFriedShrimp")
+    cook:getFreeRecipes():add("MakeCabbageRolls")
 
-    cook:getFreeRecipes():add("MakeJarofTomatoes");
-    cook:getFreeRecipes():add("MakeJarofCarrots");
-    cook:getFreeRecipes():add("MakeJarofPotatoes");
-    cook:getFreeRecipes():add("MakeJarofEggplant");
-    cook:getFreeRecipes():add("MakeJarofLeeks");
-    cook:getFreeRecipes():add("MakeJarofRedRadishes");
-    cook:getFreeRecipes():add("MakeJarofBellPeppers");
-    cook:getFreeRecipes():add("MakeJarofCabbage");
-    cook:getFreeRecipes():add("MakeJarofBroccoli");
+    cook:getFreeRecipes():add("MakeJarofTomatoes")
+    cook:getFreeRecipes():add("MakeJarofCarrots")
+    cook:getFreeRecipes():add("MakeJarofPotatoes")
+    cook:getFreeRecipes():add("MakeJarofEggplant")
+    cook:getFreeRecipes():add("MakeJarofLeeks")
+    cook:getFreeRecipes():add("MakeJarofRedRadishes")
+    cook:getFreeRecipes():add("MakeJarofBellPeppers")
+    cook:getFreeRecipes():add("MakeJarofCabbage")
+    cook:getFreeRecipes():add("MakeJarofBroccoli")
 
-    local fisher = TraitFactory.addTrait("Fishing", getText("UI_trait_Fishing"), 1, getText("UI_trait_FishingDesc"), false);
-    fisher:addXPBoost(Perks.Fishing, 1);
-    fisher:getFreeRecipes():add("MakeFishingRod");
-    fisher:getFreeRecipes():add("FixFishingRod");
-    fisher:getFreeRecipes():add("MakeChum");
+    local fisher = TraitFactory.addTrait("Fishing", getText("UI_trait_Fishing"), 1, getText("UI_trait_FishingDesc"), false)
+    fisher:addXPBoost(Perks.Fishing, 1)
+    fisher:getFreeRecipes():add("MakeFishingRod")
+    fisher:getFreeRecipes():add("FixFishingRod")
+    fisher:getFreeRecipes():add("MakeChum")
 
     local firstAid = TraitFactory.addTrait("FirstAid", getText("UI_trait_FirstAid"), 1, getText("UI_trait_FirstAidDesc"), false);
     firstAid:addXPBoost(Perks.Doctor, 2);
@@ -166,95 +166,102 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     handy:getFreeRecipes():add("MakeSawbladeWeapon")
     handy:getFreeRecipes():add("SheetMetalWeapon")
     handy:getFreeRecipes():add("MakeSpadeHeadCudgel")
-    handy:getFreeRecipes():add("MakeScrewdriver");
+    handy:getFreeRecipes():add("MakeScrewdriver")
     
-    local gardener = TraitFactory.addTrait("Gardener", getText("UI_trait_Gardener"), 2, getText("UI_trait_GardenerDesc"), false);
-    gardener:addXPBoost(Perks.Farming, 1);
-    gardener:getFreeRecipes():add("MakeFliesCureFromCigarettes");
-    gardener:getFreeRecipes():add("MakeFliesCureFromLooseTobacco");
-    gardener:getFreeRecipes():add("MakeFliesCureFromChewingTobacco");
-    gardener:getFreeRecipes():add("MakeMildewCure");
-    gardener:getFreeRecipes():add("MakeAphidsCure");
-    gardener:getFreeRecipes():add("MakeScarecrow");
+    local gardener = TraitFactory.addTrait("Gardener", getText("UI_trait_Gardener"), 2, getText("UI_trait_GardenerDesc"), false)
+    gardener:addXPBoost(Perks.Farming, 1)
+    gardener:getFreeRecipes():add("MakeFliesCureFromCigarettes")
+    gardener:getFreeRecipes():add("MakeFliesCureFromLooseTobacco")
+    gardener:getFreeRecipes():add("MakeFliesCureFromChewingTobacco")
+    gardener:getFreeRecipes():add("MakeMildewCure")
+    gardener:getFreeRecipes():add("MakeAphidsCure")
+    gardener:getFreeRecipes():add("MakeScarecrow")
 
-    gardener:getFreeRecipes():add("Carrot Growing Season");
-    gardener:getFreeRecipes():add("Broccoli Growing Season");
-    gardener:getFreeRecipes():add("Radish Growing Season");
-    gardener:getFreeRecipes():add("Strawberry Growing Season");
-    gardener:getFreeRecipes():add("Tomato Growing Season");
-    gardener:getFreeRecipes():add("Potato Growing Season");
-    gardener:getFreeRecipes():add("Cabbage Growing Season");
+    gardener:getFreeRecipes():add("Carrot Growing Season")
+    gardener:getFreeRecipes():add("Broccoli Growing Season")
+    gardener:getFreeRecipes():add("Radish Growing Season")
+    gardener:getFreeRecipes():add("Strawberry Growing Season")
+    gardener:getFreeRecipes():add("Tomato Growing Season")
+    gardener:getFreeRecipes():add("Potato Growing Season")
+    gardener:getFreeRecipes():add("Cabbage Growing Season")
 
-    gardener:getFreeRecipes():add("Corn Growing Season");
-    gardener:getFreeRecipes():add("Kale Growing Season");
-    gardener:getFreeRecipes():add("Sweet Potato Growing Season");
-    gardener:getFreeRecipes():add("Green Pea Growing Season");
-    gardener:getFreeRecipes():add("Onion Growing Season");
-    gardener:getFreeRecipes():add("Garlic Growing Season");
-    gardener:getFreeRecipes():add("Soybean Growing Season");
+    gardener:getFreeRecipes():add("Corn Growing Season")
+    gardener:getFreeRecipes():add("Kale Growing Season")
+    gardener:getFreeRecipes():add("Sweet Potato Growing Season")
+    gardener:getFreeRecipes():add("Green Pea Growing Season")
+    gardener:getFreeRecipes():add("Onion Growing Season")
+    gardener:getFreeRecipes():add("Garlic Growing Season")
+    gardener:getFreeRecipes():add("Soybean Growing Season")
 
-    gardener:getFreeRecipes():add("Basil Growing Season");
-    gardener:getFreeRecipes():add("Chives Growing Season");
-    gardener:getFreeRecipes():add("Cilantro Growing Season");
-    gardener:getFreeRecipes():add("Oregano Growing Season");
-    gardener:getFreeRecipes():add("Parsley Growing Season");
-    gardener:getFreeRecipes():add("Sage Growing Season");
-    gardener:getFreeRecipes():add("Rosemary Growing Season");
-    gardener:getFreeRecipes():add("Thyme Growing Season");
+    gardener:getFreeRecipes():add("Basil Growing Season")
+    gardener:getFreeRecipes():add("Chives Growing Season")
+    gardener:getFreeRecipes():add("Cilantro Growing Season")
+    gardener:getFreeRecipes():add("Oregano Growing Season")
+    gardener:getFreeRecipes():add("Parsley Growing Season")
+    gardener:getFreeRecipes():add("Sage Growing Season")
+    gardener:getFreeRecipes():add("Rosemary Growing Season")
+    gardener:getFreeRecipes():add("Thyme Growing Season")
 
-    gardener:getFreeRecipes():add("Hops Growing Season");
-    gardener:getFreeRecipes():add("Sugar Beet Growing Season");
+    gardener:getFreeRecipes():add("Hops Growing Season")
+    gardener:getFreeRecipes():add("Sugar Beet Growing Season")
 
-    gardener:getFreeRecipes():add("Bell Pepper Growing Season");
-    gardener:getFreeRecipes():add("Cauliflower Growing Season");
-    gardener:getFreeRecipes():add("Cucumber Growing Season");
-    gardener:getFreeRecipes():add("Habanero Growing Season");
-    gardener:getFreeRecipes():add("Jalapeno Growing Season");
-    gardener:getFreeRecipes():add("Leek Growing Season");
-    gardener:getFreeRecipes():add("Lettuce Growing Season");
-    gardener:getFreeRecipes():add("Pumpkin Growing Season");
-    gardener:getFreeRecipes():add("Spinach Growing Season");
-    gardener:getFreeRecipes():add("Sunflower Growing Season");
-    gardener:getFreeRecipes():add("Turnip Growing Season");
-    gardener:getFreeRecipes():add("Watermelon Growing Season");
-    gardener:getFreeRecipes():add("Zucchini Growing Season");
+    gardener:getFreeRecipes():add("Bell Pepper Growing Season")
+    gardener:getFreeRecipes():add("Cauliflower Growing Season")
+    gardener:getFreeRecipes():add("Cucumber Growing Season")
+    gardener:getFreeRecipes():add("Habanero Growing Season")
+    gardener:getFreeRecipes():add("Jalapeno Growing Season")
+    gardener:getFreeRecipes():add("Leek Growing Season")
+    gardener:getFreeRecipes():add("Lettuce Growing Season")
+    gardener:getFreeRecipes():add("Pumpkin Growing Season")
+    gardener:getFreeRecipes():add("Spinach Growing Season")
+    gardener:getFreeRecipes():add("Sunflower Growing Season")
+    gardener:getFreeRecipes():add("Turnip Growing Season")
+    gardener:getFreeRecipes():add("Watermelon Growing Season")
+    gardener:getFreeRecipes():add("Zucchini Growing Season")
 
-    gardener:getFreeRecipes():add("Chamomile Growing Season");
-    gardener:getFreeRecipes():add("Lemongrass Growing Season");
-    gardener:getFreeRecipes():add("Marigold Growing Season");
-    gardener:getFreeRecipes():add("Mint Growing Season");
+    gardener:getFreeRecipes():add("Chamomile Growing Season")
+    gardener:getFreeRecipes():add("Lemongrass Growing Season")
+    gardener:getFreeRecipes():add("Marigold Growing Season")
+    gardener:getFreeRecipes():add("Mint Growing Season")
 
-    gardener:getFreeRecipes():add("Black Sage Growing Season");
-    gardener:getFreeRecipes():add("Broadleaf Plantain Growing Season");
-    gardener:getFreeRecipes():add("Comfrey Growing Season");
-    gardener:getFreeRecipes():add("Common Mallow Growing Season");
-    gardener:getFreeRecipes():add("Wild Garlic Growing Season");
+    gardener:getFreeRecipes():add("Black Sage Growing Season")
+    gardener:getFreeRecipes():add("Broadleaf Plantain Growing Season")
+    gardener:getFreeRecipes():add("Comfrey Growing Season")
+    gardener:getFreeRecipes():add("Common Mallow Growing Season")
+    gardener:getFreeRecipes():add("Wild Garlic Growing Season")
 
-    gardener:getFreeRecipes():add("Rose Growing Season");
-    gardener:getFreeRecipes():add("Poppy Growing Season");
-    gardener:getFreeRecipes():add("Lavender Growing Season");
+    gardener:getFreeRecipes():add("Rose Growing Season")
+    gardener:getFreeRecipes():add("Poppy Growing Season")
+    gardener:getFreeRecipes():add("Lavender Growing Season")
 
-    gardener:getFreeRecipes():add("MakeJarofTomatoes");
-    gardener:getFreeRecipes():add("MakeJarofCarrots");
-    gardener:getFreeRecipes():add("MakeJarofPotatoes");
-    gardener:getFreeRecipes():add("MakeJarofEggplant");
-    gardener:getFreeRecipes():add("MakeJarofLeeks");
-    gardener:getFreeRecipes():add("MakeJarofRedRadishes");
-    gardener:getFreeRecipes():add("MakeJarofBellPeppers");
-    gardener:getFreeRecipes():add("MakeJarofCabbage");
-    gardener:getFreeRecipes():add("MakeJarofBroccoli");
+    gardener:getFreeRecipes():add("MakeJarofTomatoes")
+    gardener:getFreeRecipes():add("MakeJarofCarrots")
+    gardener:getFreeRecipes():add("MakeJarofPotatoes")
+    gardener:getFreeRecipes():add("MakeJarofEggplant")
+    gardener:getFreeRecipes():add("MakeJarofLeeks")
+    gardener:getFreeRecipes():add("MakeJarofRedRadishes")
+    gardener:getFreeRecipes():add("MakeJarofBellPeppers")
+    gardener:getFreeRecipes():add("MakeJarofCabbage")
+    gardener:getFreeRecipes():add("MakeJarofBroccoli")
 
-    local tailoring = TraitFactory.addTrait("Tailor", getText("UI_trait_Tailor"), 2, getText("UI_trait_TailorDesc"), false);
-    tailoring:addXPBoost(Perks.Tailoring, 1);
-    tailoring:getFreeRecipes():add("KnitBalaclavaFace");
-    tailoring:getFreeRecipes():add("KnitBalaclavaFull");
-    tailoring:getFreeRecipes():add("KnitBeany");
-    tailoring:getFreeRecipes():add("KnitDoily");
-    tailoring:getFreeRecipes():add("KnitLegwarmers");
-    tailoring:getFreeRecipes():add("KnitScarf");
-    tailoring:getFreeRecipes():add("KnitSocks");
-    tailoring:getFreeRecipes():add("KnitSweaterVest");
-    tailoring:getFreeRecipes():add("KnitWoolyHat");
+    local tailoring = TraitFactory.addTrait("Tailor", getText("UI_trait_Tailor"), 2, getText("UI_trait_TailorDesc"), false)
+    tailoring:addXPBoost(Perks.Tailoring, 2)
+    tailoring:getFreeRecipes():add("KnitBalaclavaFace")
+    tailoring:getFreeRecipes():add("KnitBalaclavaFull")
+    tailoring:getFreeRecipes():add("KnitBeany")
+    tailoring:getFreeRecipes():add("KnitDoily")
+    tailoring:getFreeRecipes():add("KnitLegwarmers")
+    tailoring:getFreeRecipes():add("KnitScarf")
+    tailoring:getFreeRecipes():add("KnitSocks")
+    tailoring:getFreeRecipes():add("KnitSweaterVest")
+    tailoring:getFreeRecipes():add("KnitWoolyHat")
+    tailoring:getFreeRecipes():add("SewCrudeLeatherBackpack")
+    tailoring:getFreeRecipes():add("SewHideBoots")
+    tailoring:getFreeRecipes():add("SewHidePants")
+    tailoring:getFreeRecipes():add("SewHideSleepingBag")
+    tailoring:getFreeRecipes():add("SewHideCoat")
+    tailoring:getFreeRecipes():add("SewHideHoodie")
+    tailoring:getFreeRecipes():add("SewHideJacket")
 
     -- SURVIVALIST
     local backpacker = TraitFactory.addTrait("Hiker", getText("UI_trait_Hiker"), 4, getText("UI_trait_HikerDesc"), false)
@@ -451,6 +458,30 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     handy2:addXPBoost(Perks.Maintenance, 1)
     handy2:addXPBoost(Perks.Woodwork, 1)
     handy2:addXPBoost(Perks.Carving, 1)
+    handy2:getFreeRecipes():add("BarbedWireWeapon")
+    handy2:getFreeRecipes():add("BoltBat")
+    handy2:getFreeRecipes():add("MakeBrakeWeapon")
+    handy2:getFreeRecipes():add("MakeBucketMaul")
+    handy2:getFreeRecipes():add("CanReinforceLongWeapon")
+    handy2:getFreeRecipes():add("CanReinforceShortWeapon")
+    handy2:getFreeRecipes():add("CanReinforceWeapon")
+    handy2:getFreeRecipes():add("MakeGardenForkHeadWeapon")
+    handy2:getFreeRecipes():add("MakeKettleMaul")
+    handy2:getFreeRecipes():add("RailspikeBaseballBat")
+    handy2:getFreeRecipes():add("MakeRailspikeCudgel")
+    handy2:getFreeRecipes():add("MakeRailspikeIronPipe")
+    handy2:getFreeRecipes():add("MakeRailspikeLongHandle")
+    handy2:getFreeRecipes():add("MakeRailspikeWeapon")
+    handy2:getFreeRecipes():add("MakeRakeHeadWeapon")
+    handy2:getFreeRecipes():add("MakeSawPlank")
+    handy2:getFreeRecipes():add("MakeSawbladeCudgel")
+    handy2:getFreeRecipes():add("MakeSawbladeLongHandle")
+    handy2:getFreeRecipes():add("MakeSawbladePlank")
+    handy2:getFreeRecipes():add("MakeSawbladeTableLeg")
+    handy2:getFreeRecipes():add("MakeSawbladeWeapon")
+    handy2:getFreeRecipes():add("SheetMetalWeapon")
+    handy2:getFreeRecipes():add("MakeSpadeHeadCudgel")
+    handy2:getFreeRecipes():add("MakeScrewdriver")
 
     local herbalist2 = TraitFactory.addTrait("Herbalist2", getText("UI_trait_Herbalist"), 0, getText("UI_trait_HerbalistDesc"), true);
     herbalist2:getFreeRecipes():add("Herbalist");
