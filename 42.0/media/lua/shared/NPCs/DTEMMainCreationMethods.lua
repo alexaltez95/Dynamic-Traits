@@ -257,164 +257,164 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     tailoring:getFreeRecipes():add("KnitWoolyHat");
 
     -- SURVIVALIST
-    local backpacker = TraitFactory.addTrait("Hiker", getText("UI_trait_Hiker"), 4, getText("UI_trait_HikerDesc"), false);
-    backpacker:addXPBoost(Perks.PlantScavenging, 2);
-    backpacker:addXPBoost(Perks.Trapping, 1);
-    backpacker:getFreeRecipes():add("MakeStickTrap");
-    backpacker:getFreeRecipes():add("MakeSnareTrap");
-    backpacker:getFreeRecipes():add("MakeWoodenBoxTrap");
+    local backpacker = TraitFactory.addTrait("Hiker", getText("UI_trait_Hiker"), 4, getText("UI_trait_HikerDesc"), false)
+    backpacker:addXPBoost(Perks.PlantScavenging, 2)
+    backpacker:addXPBoost(Perks.Trapping, 1)
+    backpacker:getFreeRecipes():add("MakeStickTrap")
+    backpacker:getFreeRecipes():add("MakeSnareTrap")
+    backpacker:getFreeRecipes():add("MakeWoodenBoxTrap")
 
-    local formerscout = TraitFactory.addTrait("Formerscout", getText("UI_trait_Scout"), 2, getText("UI_trait_ScoutDesc"), false);
-    formerscout:addXPBoost(Perks.Trapping, 1);
-    formerscout:addXPBoost(Perks.PlantScavenging, 1);
+    local formerscout = TraitFactory.addTrait("Formerscout", getText("UI_trait_Scout"), 2, getText("UI_trait_ScoutDesc"), false)
+    formerscout:addXPBoost(Perks.Trapping, 1)
+    formerscout:addXPBoost(Perks.PlantScavenging, 1)
 
-    local herbalist = TraitFactory.addTrait("Herbalist", getText("UI_trait_Herbalist"), 3, getText("UI_trait_HerbalistDesc"), false);
+    local herbalist = TraitFactory.addTrait("Herbalist", getText("UI_trait_Herbalist"), 3, getText("UI_trait_HerbalistDesc"), false)
     herbalist:addXPBoost(Perks.PlantScavenging, 1)
-    herbalist:getFreeRecipes():add("Herbalist");
-    herbalist:getFreeRecipes():add("MakePlantainPoultice");
-    herbalist:getFreeRecipes():add("MakeComfreyPoultice");
-    herbalist:getFreeRecipes():add("MakeWildGarlicPoultice");
+    herbalist:getFreeRecipes():add("Herbalist")
+    herbalist:getFreeRecipes():add("MakePlantainPoultice")
+    herbalist:getFreeRecipes():add("MakeComfreyPoultice")
+    herbalist:getFreeRecipes():add("MakeWildGarlicPoultice")
 
-    herbalist:getFreeRecipes():add("Black Sage Growing Season");
-    herbalist:getFreeRecipes():add("Broadleaf Plantain Growing Season");
-    herbalist:getFreeRecipes():add("Comfrey Growing Season");
-    herbalist:getFreeRecipes():add("Common Mallow Growing Season");
-    herbalist:getFreeRecipes():add("Wild Garlic Growing Season");
+    herbalist:getFreeRecipes():add("Black Sage Growing Season")
+    herbalist:getFreeRecipes():add("Broadleaf Plantain Growing Season")
+    herbalist:getFreeRecipes():add("Comfrey Growing Season")
+    herbalist:getFreeRecipes():add("Common Mallow Growing Season")
+    herbalist:getFreeRecipes():add("Wild Garlic Growing Season")
 
-    local hunter = TraitFactory.addTrait("Hunter", getText("UI_trait_Hunter"), 7, getText("UI_trait_HunterDesc"), false);
-    hunter:addXPBoost(Perks.Aiming, 1);
-    hunter:addXPBoost(Perks.Trapping, 1);
-    hunter:addXPBoost(Perks.Sneak, 1);
-    hunter:addXPBoost(Perks.SmallBlade, 1);
-    hunter:getFreeRecipes():add("MakeStickTrap");
-    hunter:getFreeRecipes():add("MakeSnareTrap");
-    hunter:getFreeRecipes():add("MakeWoodenBoxTrap");
-    hunter:getFreeRecipes():add("MakeTrapBox");
-    hunter:getFreeRecipes():add("MakeCageTrap");
+    local hunter = TraitFactory.addTrait("Hunter", getText("UI_trait_Hunter"), 7, getText("UI_trait_HunterDesc"), false)
+    hunter:addXPBoost(Perks.Aiming, 1)
+    hunter:addXPBoost(Perks.Trapping, 1)
+    hunter:addXPBoost(Perks.Sneak, 1)
+    hunter:addXPBoost(Perks.SmallBlade, 1)
+    hunter:getFreeRecipes():add("MakeStickTrap")
+    hunter:getFreeRecipes():add("MakeSnareTrap")
+    hunter:getFreeRecipes():add("MakeWoodenBoxTrap")
+    hunter:getFreeRecipes():add("MakeTrapBox")
+    hunter:getFreeRecipes():add("MakeCageTrap")
 
-    local whittler = TraitFactory.addTrait("Whittler", getText("UI_trait_Whittler"), 2, getText("UI_trait_WhittlerDesc"), false);
+    local whittler = TraitFactory.addTrait("Whittler", getText("UI_trait_Whittler"), 2, getText("UI_trait_WhittlerDesc"), false)
 	whittler:addXPBoost(Perks.Carving, 2)
-    whittler:getFreeRecipes():add("SharpenBone");
-    whittler:getFreeRecipes():add("MakeBoneFishingHook");
-    whittler:getFreeRecipes():add("MakeBoneSewingNeedle");
+    whittler:getFreeRecipes():add("SharpenBone")
+    whittler:getFreeRecipes():add("MakeBoneFishingHook")
+    whittler:getFreeRecipes():add("MakeBoneSewingNeedle")
 
-    local wilderness = TraitFactory.addTrait("WildernessKnowledge", getText("UI_trait_WildernessKnowledge"), 8, getText("UI_trait_WildernessKnowledgeDesc"), false);
+    local wilderness = TraitFactory.addTrait("WildernessKnowledge", getText("UI_trait_WildernessKnowledge"), 8, getText("UI_trait_WildernessKnowledgeDesc"), false)
     wilderness:addXPBoost(Perks.PlantScavenging, 1)
     wilderness:addXPBoost(Perks.FlintKnapping, 1)
 	wilderness:addXPBoost(Perks.Maintenance, 1)
     wilderness:addXPBoost(Perks.Carving, 1)
-    wilderness:getFreeRecipes():add("Herbalist");
-    wilderness:getFreeRecipes():add("MakeStoneBlade");
-    wilderness:getFreeRecipes():add("MakeLongStoneBlade");
-    wilderness:getFreeRecipes():add("MakeStoneBladeScythe");
-    wilderness:getFreeRecipes():add("FireHardenSpear");
-    wilderness:getFreeRecipes():add("MakeCrudeWhetstone");
-    wilderness:getFreeRecipes():add("MakePlantainPoultice");
-    wilderness:getFreeRecipes():add("MakeComfreyPoultice");
-    wilderness:getFreeRecipes():add("MakeWildGarlicPoultice");
+    wilderness:getFreeRecipes():add("Herbalist")
+    wilderness:getFreeRecipes():add("MakeStoneBlade")
+    wilderness:getFreeRecipes():add("MakeLongStoneBlade")
+    wilderness:getFreeRecipes():add("MakeStoneBladeScythe")
+    wilderness:getFreeRecipes():add("FireHardenSpear")
+    wilderness:getFreeRecipes():add("MakeCrudeWhetstone")
+    wilderness:getFreeRecipes():add("MakePlantainPoultice")
+    wilderness:getFreeRecipes():add("MakeComfreyPoultice")
+    wilderness:getFreeRecipes():add("MakeWildGarlicPoultice")
 
-    wilderness:getFreeRecipes():add("Black Sage Growing Season");
-    wilderness:getFreeRecipes():add("Broadleaf Plantain Growing Season");
-    wilderness:getFreeRecipes():add("Comfrey Growing Season");
-    wilderness:getFreeRecipes():add("Common Mallow Growing Season");
-    wilderness:getFreeRecipes():add("Wild Garlic Growing Season");
+    wilderness:getFreeRecipes():add("Black Sage Growing Season")
+    wilderness:getFreeRecipes():add("Broadleaf Plantain Growing Season")
+    wilderness:getFreeRecipes():add("Comfrey Growing Season")
+    wilderness:getFreeRecipes():add("Common Mallow Growing Season")
+    wilderness:getFreeRecipes():add("Wild Garlic Growing Season")
 
-    wilderness:getFreeRecipes():add("BindSpear");
-    wilderness:getFreeRecipes():add("WireSpear");
-    wilderness:getFreeRecipes():add("SharpenBone");
-    wilderness:getFreeRecipes():add("MakeBoneFishingHook");
-    wilderness:getFreeRecipes():add("MakeBoneSewingNeedle");
-    wilderness:getFreeRecipes():add("MakeBoneAwl");
-    wilderness:getFreeRecipes():add("MakeStoneAwl");
-    wilderness:getFreeRecipes():add("MakeStoneChisel");
-    wilderness:getFreeRecipes():add("MakeStoneDrill");
-    wilderness:getFreeRecipes():add("MakeLargeStoneAxeHead");
-    wilderness:getFreeRecipes():add("MakeStoneMaulHead");
+    wilderness:getFreeRecipes():add("BindSpear")
+    wilderness:getFreeRecipes():add("WireSpear")
+    wilderness:getFreeRecipes():add("SharpenBone")
+    wilderness:getFreeRecipes():add("MakeBoneFishingHook")
+    wilderness:getFreeRecipes():add("MakeBoneSewingNeedle")
+    wilderness:getFreeRecipes():add("MakeBoneAwl")
+    wilderness:getFreeRecipes():add("MakeStoneAwl")
+    wilderness:getFreeRecipes():add("MakeStoneChisel")
+    wilderness:getFreeRecipes():add("MakeStoneDrill")
+    wilderness:getFreeRecipes():add("MakeLargeStoneAxeHead")
+    wilderness:getFreeRecipes():add("MakeStoneMaulHead")
 
-    wilderness:getFreeRecipes():add("MakeBoneClub");
-    wilderness:getFreeRecipes():add("MakeBoneHatchetHead");
-    wilderness:getFreeRecipes():add("MakeJawboneAxe");
-    wilderness:getFreeRecipes():add("MakeFishingRod");
-    wilderness:getFreeRecipes():add("MakeSnareTrap");
+    wilderness:getFreeRecipes():add("MakeBoneClub")
+    wilderness:getFreeRecipes():add("MakeBoneHatchetHead")
+    wilderness:getFreeRecipes():add("MakeJawboneAxe")
+    wilderness:getFreeRecipes():add("MakeFishingRod")
+    wilderness:getFreeRecipes():add("MakeSnareTrap")
 
     -- PANIC TRAITS
-    TraitFactory.addTrait("Brave", getText("UI_trait_brave"), 4, getText("UI_trait_bravedesc"), false);
-    TraitFactory.addTrait("Cowardly", getText("UI_trait_cowardly"), -2, getText("UI_trait_cowardlydesc"), false);
-    TraitFactory.addTrait("Hemophobic", getText("UI_trait_Hemophobic"), -8, getText("UI_trait_HemophobicDesc"), false);
-    TraitFactory.addTrait("AdrenalineJunkie", getText("UI_trait_AdrenalineJunkie"), 3, getText("UI_trait_AdrenalineJunkieDesc"), false);
-    TraitFactory.addTrait("Agoraphobic", getText("UI_trait_agoraphobic"), -4, getText("UI_trait_agoraphobicdesc"), false);
-    TraitFactory.addTrait("Claustophobic", getText("UI_trait_claustro"), -4, getText("UI_trait_claustrodesc"), false);
+    TraitFactory.addTrait("Brave", getText("UI_trait_brave"), 4, getText("UI_trait_bravedesc"), false)
+    TraitFactory.addTrait("Cowardly", getText("UI_trait_cowardly"), -2, getText("UI_trait_cowardlydesc"), false)
+    TraitFactory.addTrait("Hemophobic", getText("UI_trait_Hemophobic"), -8, getText("UI_trait_HemophobicDesc"), false)
+    TraitFactory.addTrait("AdrenalineJunkie", getText("UI_trait_AdrenalineJunkie"), 3, getText("UI_trait_AdrenalineJunkieDesc"), false)
+    TraitFactory.addTrait("Agoraphobic", getText("UI_trait_agoraphobic"), -4, getText("UI_trait_agoraphobicdesc"), false)
+    TraitFactory.addTrait("Claustophobic", getText("UI_trait_claustro"), -4, getText("UI_trait_claustrodesc"), false)
 
     -- SNEAK & LIGHTFOOT
-    TraitFactory.addTrait("Clumsy", getText("UI_trait_clumsy"), -4, getText("UI_trait_clumsydesc"), false);
-    TraitFactory.addTrait("Graceful", getText("UI_trait_graceful"), 4, getText("UI_trait_gracefuldesc"), false);
-    TraitFactory.addTrait("Inconspicuous", getText("UI_trait_Inconspicuous"), 4, getText("UI_trait_InconspicuousDesc"), false);
-    TraitFactory.addTrait("Conspicuous", getText("UI_trait_Conspicuous"), -4, getText("UI_trait_ConspicuousDesc"), false);
+    TraitFactory.addTrait("Clumsy", getText("UI_trait_clumsy"), -4, getText("UI_trait_clumsydesc"), false)
+    TraitFactory.addTrait("Graceful", getText("UI_trait_graceful"), 4, getText("UI_trait_gracefuldesc"), false)
+    TraitFactory.addTrait("Inconspicuous", getText("UI_trait_Inconspicuous"), 4, getText("UI_trait_InconspicuousDesc"), false)
+    TraitFactory.addTrait("Conspicuous", getText("UI_trait_Conspicuous"), -4, getText("UI_trait_ConspicuousDesc"), false)
 
     -- SIGHT & HEARING
-    TraitFactory.addTrait("ShortSighted", getText("UI_trait_shortsigh"), -2, getText("UI_trait_shortsighdesc"), false);
-    TraitFactory.addTrait("HardOfHearing", getText("UI_trait_hardhear"), -6, getText("UI_trait_hardheardesc"), false);
-    TraitFactory.addTrait("Deaf", getText("UI_trait_deaf"), -12, getText("UI_trait_deafdesc"), false);
-    TraitFactory.addTrait("KeenHearing", getText("UI_trait_keenhearing"), 6, getText("UI_trait_keenhearingdesc"), false);
-    TraitFactory.addTrait("EagleEyed", getText("UI_trait_eagleeyed"), 4, getText("UI_trait_eagleeyeddesc"), false);
+    TraitFactory.addTrait("ShortSighted", getText("UI_trait_shortsigh"), -2, getText("UI_trait_shortsighdesc"), false)
+    TraitFactory.addTrait("HardOfHearing", getText("UI_trait_hardhear"), -6, getText("UI_trait_hardheardesc"), false)
+    TraitFactory.addTrait("Deaf", getText("UI_trait_deaf"), -12, getText("UI_trait_deafdesc"), false)
+    TraitFactory.addTrait("KeenHearing", getText("UI_trait_keenhearing"), 6, getText("UI_trait_keenhearingdesc"), false)
+    TraitFactory.addTrait("EagleEyed", getText("UI_trait_eagleeyed"), 4, getText("UI_trait_eagleeyeddesc"), false)
 
     -- LUCKY 
-    TraitFactory.addTrait("Lucky", getText("UI_trait_lucky"), 3, getText("UI_trait_luckydesc"), false);
-    TraitFactory.addTrait("Unlucky", getText("UI_trait_unlucky"), -3, getText("UI_trait_unluckydesc"), false);
+    TraitFactory.addTrait("Lucky", getText("UI_trait_lucky"), 3, getText("UI_trait_luckydesc"), false)
+    TraitFactory.addTrait("Unlucky", getText("UI_trait_unlucky"), -3, getText("UI_trait_unluckydesc"), false)
 
     -- READING 
-    TraitFactory.addTrait("FastReader", getText("UI_trait_FastReader"), 1, getText("UI_trait_FastReaderDesc"), false);
-    TraitFactory.addTrait("SlowReader", getText("UI_trait_SlowReader"), -1, getText("UI_trait_SlowReaderDesc"), false);
-    TraitFactory.addTrait("Illiterate", getText("UI_trait_Illiterate"), -12, getText("UI_trait_IlliterateDesc"), false);
+    TraitFactory.addTrait("FastReader", getText("UI_trait_FastReader"), 1, getText("UI_trait_FastReaderDesc"), false)
+    TraitFactory.addTrait("SlowReader", getText("UI_trait_SlowReader"), -1, getText("UI_trait_SlowReaderDesc"), false)
+    TraitFactory.addTrait("Illiterate", getText("UI_trait_Illiterate"), -12, getText("UI_trait_IlliterateDesc"), false)
 
     -- LEARNING 
-    TraitFactory.addTrait("FastLearner", getText("UI_trait_FastLearner"), 6, getText("UI_trait_FastLearnerDesc"), false);
-    TraitFactory.addTrait("SlowLearner", getText("UI_trait_SlowLearner"), -6, getText("UI_trait_SlowLearnerDesc"), false);
-    TraitFactory.addTrait("Pacifist", getText("UI_trait_Pacifist"), -4, getText("UI_trait_PacifistDesc"), false);
+    TraitFactory.addTrait("FastLearner", getText("UI_trait_FastLearner"), 6, getText("UI_trait_FastLearnerDesc"), false)
+    TraitFactory.addTrait("SlowLearner", getText("UI_trait_SlowLearner"), -6, getText("UI_trait_SlowLearnerDesc"), false)
+    TraitFactory.addTrait("Pacifist", getText("UI_trait_Pacifist"), -4, getText("UI_trait_PacifistDesc"), false)
 
     -- ITEMS MOVEMENTS & ORGANIZATION
-    TraitFactory.addTrait("Organized", getText("UI_trait_Packmule"), 6, getText("UI_trait_PackmuleDesc"), false);
-    TraitFactory.addTrait("Disorganized", getText("UI_trait_Disorganized"), -6, getText("UI_trait_DisorganizedDesc"), false);
-    TraitFactory.addTrait("Dextrous", getText("UI_trait_Dexterous"), 6, getText("UI_trait_DexterousDesc"), false);
-    TraitFactory.addTrait("AllThumbs", getText("UI_trait_AllThumbs"), -8, getText("UI_trait_AllThumbsDesc"), false);
+    TraitFactory.addTrait("Organized", getText("UI_trait_Packmule"), 6, getText("UI_trait_PackmuleDesc"), false)
+    TraitFactory.addTrait("Disorganized", getText("UI_trait_Disorganized"), -6, getText("UI_trait_DisorganizedDesc"), false)
+    TraitFactory.addTrait("Dextrous", getText("UI_trait_Dexterous"), 6, getText("UI_trait_DexterousDesc"), false)
+    TraitFactory.addTrait("AllThumbs", getText("UI_trait_AllThumbs"), -8, getText("UI_trait_AllThumbsDesc"), false)
 
     -- OTHER TRAITS
-    TraitFactory.addTrait("SpeedDemon", getText("UI_trait_SpeedDemon"), 1, getText("UI_trait_SpeedDemonDesc"), false);
-    TraitFactory.addTrait("SundayDriver", getText("UI_trait_SundayDriver"), -1, getText("UI_trait_SundayDriverDesc"), false);
-    TraitFactory.addTrait("PoorPassenger", getText("UI_trait_PoorPassenger"), -1, getText("UI_trait_PoorPassengerDesc"), false, not isMP);
+    TraitFactory.addTrait("SpeedDemon", getText("UI_trait_SpeedDemon"), 1, getText("UI_trait_SpeedDemonDesc"), false)
+    TraitFactory.addTrait("SundayDriver", getText("UI_trait_SundayDriver"), -1, getText("UI_trait_SundayDriverDesc"), false)
+    TraitFactory.addTrait("PoorPassenger", getText("UI_trait_PoorPassenger"), -1, getText("UI_trait_PoorPassengerDesc"), false, not isMP)
 
-    TraitFactory.addTrait("Nutritionist", getText("UI_trait_nutritionist"), 4, getText("UI_trait_nutritionistdesc"), false);
-    TraitFactory.addTrait("Nutritionist2", getText("UI_trait_nutritionist"), 0, getText("UI_trait_nutritionistdesc"), true);
+    TraitFactory.addTrait("Nutritionist", getText("UI_trait_nutritionist"), 4, getText("UI_trait_nutritionistdesc"), false)
+    TraitFactory.addTrait("Nutritionist2", getText("UI_trait_nutritionist"), 0, getText("UI_trait_nutritionistdesc"), true)
 
-    TraitFactory.addTrait("Outdoorsman", getText("UI_trait_outdoorsman"), 8, getText("UI_trait_outdoorsmandesc"), false);
-    TraitFactory.addTrait("NightVision", getText("UI_trait_NightVision"), 4, getText("UI_trait_NightVisionDesc"), false);
-    TraitFactory.addTrait("Smoker", getText("UI_trait_Smoker"), -4, getText("UI_trait_SmokerDesc"), false);
-    TraitFactory.addTrait("WeakStomach", getText("UI_trait_WeakStomach"), -5, getText("UI_trait_WeakStomachDesc"), false);
-    TraitFactory.addTrait("IronGut", getText("UI_trait_IronGut"), 5, getText("UI_trait_IronGutDesc"), false);
+    TraitFactory.addTrait("Outdoorsman", getText("UI_trait_outdoorsman"), 8, getText("UI_trait_outdoorsmandesc"), false)
+    TraitFactory.addTrait("NightVision", getText("UI_trait_NightVision"), 4, getText("UI_trait_NightVisionDesc"), false)
+    TraitFactory.addTrait("Smoker", getText("UI_trait_Smoker"), -4, getText("UI_trait_SmokerDesc"), false)
+    TraitFactory.addTrait("WeakStomach", getText("UI_trait_WeakStomach"), -5, getText("UI_trait_WeakStomachDesc"), false)
+    TraitFactory.addTrait("IronGut", getText("UI_trait_IronGut"), 5, getText("UI_trait_IronGutDesc"), false)
 
     -- TODO: Check new addFreeTrait option for this.
     -- VANILLA TRAITS REMOVED FROM THE CHARACTER CREATION.
     local sleepOK = (isClient() or isServer()) and getServerOptions():getBoolean("SleepAllowed") and getServerOptions():getBoolean("SleepNeeded")
 
     -- EATING
-    TraitFactory.addTrait("LightEater", getText("UI_trait_lighteater"), 0, getText("UI_trait_lighteaterdesc"), true);
-    TraitFactory.addTrait("HeartyAppitite", getText("UI_trait_heartyappetite"), 0, getText("UI_trait_heartyappetitedesc"), true);
-    TraitFactory.addTrait("LowThirst", getText("UI_trait_LowThirst"), 0, getText("UI_trait_LowThirstDesc"), true);
-    TraitFactory.addTrait("HighThirst", getText("UI_trait_HighThirst"), 0, getText("UI_trait_HighThirstDesc"), true);
+    TraitFactory.addTrait("LightEater", getText("UI_trait_lighteater"), 0, getText("UI_trait_lighteaterdesc"), true)
+    TraitFactory.addTrait("HeartyAppitite", getText("UI_trait_heartyappetite"), 0, getText("UI_trait_heartyappetitedesc"), true)
+    TraitFactory.addTrait("LowThirst", getText("UI_trait_LowThirst"), 0, getText("UI_trait_LowThirstDesc"), true)
+    TraitFactory.addTrait("HighThirst", getText("UI_trait_HighThirst"), 0, getText("UI_trait_HighThirstDesc"), true)
 
     -- SLEEP
-    TraitFactory.addTrait("NeedsLessSleep", getText("UI_trait_LessSleep"), 0, getText("UI_trait_LessSleepDesc"), true, not sleepOK);
-    TraitFactory.addTrait("NeedsMoreSleep", getText("UI_trait_MoreSleep"), 0, getText("UI_trait_MoreSleepDesc"), true, not sleepOK);
-    TraitFactory.addTrait("Insomniac", getText("UI_trait_Insomniac"), 0, getText("UI_trait_InsomniacDesc"), true, not sleepOK);
+    TraitFactory.addTrait("NeedsLessSleep", getText("UI_trait_LessSleep"), 0, getText("UI_trait_LessSleepDesc"), true, not sleepOK)
+    TraitFactory.addTrait("NeedsMoreSleep", getText("UI_trait_MoreSleep"), 0, getText("UI_trait_MoreSleepDesc"), true, not sleepOK)
+    TraitFactory.addTrait("Insomniac", getText("UI_trait_Insomniac"), 0, getText("UI_trait_InsomniacDesc"), true, not sleepOK)
 
     -- HEALTH
-    TraitFactory.addTrait("Resilient", getText("UI_trait_resilient"), 0, getText("UI_trait_resilientdesc"), true);
-    TraitFactory.addTrait("ProneToIllness", getText("UI_trait_pronetoillness"), 0, getText("UI_trait_pronetoillnessdesc"), true);
-    TraitFactory.addTrait("SlowHealer", getText("UI_trait_SlowHealer"), 0, getText("UI_trait_SlowHealerDesc"), true);
-    TraitFactory.addTrait("FastHealer", getText("UI_trait_FastHealer"), 0, getText("UI_trait_FastHealerDesc"), true);
-    TraitFactory.addTrait("Asthmatic", getText("UI_trait_Asthmatic"), 0, getText("UI_trait_AsthmaticDesc"), true);
-    TraitFactory.addTrait("ThickSkinned", getText("UI_trait_thickskinned"), 0, getText("UI_trait_thickskinneddesc"), true);
-    TraitFactory.addTrait("Thinskinned", getText("UI_trait_ThinSkinned"), 0, getText("UI_trait_ThinSkinnedDesc"), true);
+    TraitFactory.addTrait("Resilient", getText("UI_trait_resilient"), 0, getText("UI_trait_resilientdesc"), true)
+    TraitFactory.addTrait("ProneToIllness", getText("UI_trait_pronetoillness"), 0, getText("UI_trait_pronetoillnessdesc"), true)
+    TraitFactory.addTrait("SlowHealer", getText("UI_trait_SlowHealer"), 0, getText("UI_trait_SlowHealerDesc"), true)
+    TraitFactory.addTrait("FastHealer", getText("UI_trait_FastHealer"), 0, getText("UI_trait_FastHealerDesc"), true)
+    TraitFactory.addTrait("Asthmatic", getText("UI_trait_Asthmatic"), 0, getText("UI_trait_AsthmaticDesc"), true)
+    TraitFactory.addTrait("ThickSkinned", getText("UI_trait_thickskinned"), 0, getText("UI_trait_thickskinneddesc"), true)
+    TraitFactory.addTrait("ThinSkinned", getText("UI_trait_ThinSkinned"), 0, getText("UI_trait_ThinSkinnedDesc"), true)
     
 
     -- NEW TRAITS
