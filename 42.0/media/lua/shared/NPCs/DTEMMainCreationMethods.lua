@@ -139,10 +139,34 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     local firstAid = TraitFactory.addTrait("FirstAid", getText("UI_trait_FirstAid"), 1, getText("UI_trait_FirstAidDesc"), false);
     firstAid:addXPBoost(Perks.Doctor, 2);
 
-    local handy = TraitFactory.addTrait("Handy", getText("UI_trait_handy"), 5, getText("UI_trait_handydesc"), false)
+    local handy = TraitFactory.addTrait("Handy", getText("UI_trait_handy"), 6, getText("UI_trait_handydesc"), false)
     handy:addXPBoost(Perks.Maintenance, 1)
     handy:addXPBoost(Perks.Woodwork, 1)
     handy:addXPBoost(Perks.Carving, 1)
+    handy:getFreeRecipes():add("BarbedWireWeapon")
+    handy:getFreeRecipes():add("BoltBat")
+    handy:getFreeRecipes():add("MakeBrakeWeapon")
+    handy:getFreeRecipes():add("MakeBucketMaul")
+    handy:getFreeRecipes():add("CanReinforceLongWeapon")
+    handy:getFreeRecipes():add("CanReinforceShortWeapon")
+    handy:getFreeRecipes():add("CanReinforceWeapon")
+    handy:getFreeRecipes():add("MakeGardenForkHeadWeapon")
+    handy:getFreeRecipes():add("MakeKettleMaul")
+    handy:getFreeRecipes():add("RailspikeBaseballBat")
+    handy:getFreeRecipes():add("MakeRailspikeCudgel")
+    handy:getFreeRecipes():add("MakeRailspikeIronPipe")
+    handy:getFreeRecipes():add("MakeRailspikeLongHandle")
+    handy:getFreeRecipes():add("MakeRailspikeWeapon")
+    handy:getFreeRecipes():add("MakeRakeHeadWeapon")
+    handy:getFreeRecipes():add("MakeSawPlank")
+    handy:getFreeRecipes():add("MakeSawbladeCudgel")
+    handy:getFreeRecipes():add("MakeSawbladeLongHandle")
+    handy:getFreeRecipes():add("MakeSawbladePlank")
+    handy:getFreeRecipes():add("MakeSawbladeTableLeg")
+    handy:getFreeRecipes():add("MakeSawbladeWeapon")
+    handy:getFreeRecipes():add("SheetMetalWeapon")
+    handy:getFreeRecipes():add("MakeSpadeHeadCudgel")
+    handy:getFreeRecipes():add("MakeScrewdriver");
     
     local gardener = TraitFactory.addTrait("Gardener", getText("UI_trait_Gardener"), 2, getText("UI_trait_GardenerDesc"), false);
     gardener:addXPBoost(Perks.Farming, 1);
