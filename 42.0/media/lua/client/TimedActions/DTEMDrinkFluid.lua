@@ -43,6 +43,11 @@ function ISDrinkFluidAction:perform()
     if fluidAlcohol > 0 then
         -- OVERDOSE MECHANIC
         local overdoseIncrease = fluidAlcohol + (fluidHungerChange / 2) + (fluidThirstChange / 2)
+        if overdoseIncrease > 85 then
+            overdoseIncrease = 85
+            --print("DTEM: overdoseIncrease capped at 85")
+        end
+    
         --print("DTEM: overdoseIncrease: " .. overdoseIncrease)
         DTEMoverdoseIncrease(player, overdoseIncrease)
 
