@@ -78,17 +78,18 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     jogger:addXPBoost(Perks.Sprinting, 1);
 
     -- COMBAT
-    local barfighter = TraitFactory.addTrait("Brawler", getText("UI_trait_BarFighter"), 5, getText("UI_trait_BarFighterDesc"), false);
-    barfighter:addXPBoost(Perks.Axe, 1);
-    barfighter:addXPBoost(Perks.Blunt, 1);
-    barfighter:getFreeRecipes():add("BarbedWireWeapon");
-	barfighter:getFreeRecipes():add("CanReinforceLongWeapon");
-	barfighter:getFreeRecipes():add("CanReinforceShortWeapon");
-	barfighter:getFreeRecipes():add("CanReinforceWeapon");
-	barfighter:getFreeRecipes():add("SheetMetalWeapon");
+    local barfighter = TraitFactory.addTrait("Brawler", getText("UI_trait_BarFighter"), 5, getText("UI_trait_BarFighterDesc"), false)
+    barfighter:addXPBoost(Perks.Axe, 1)
+    barfighter:addXPBoost(Perks.Blunt, 1)
+    barfighter:getFreeRecipes():add("BarbedWireWeapon")
+	barfighter:getFreeRecipes():add("CanReinforceLongWeapon")
+	barfighter:getFreeRecipes():add("CanReinforceShortWeapon")
+	barfighter:getFreeRecipes():add("CanReinforceWeapon")
+	barfighter:getFreeRecipes():add("SheetMetalWeapon")
 
-    local baseball = TraitFactory.addTrait("BaseballPlayer", getText("UI_trait_PlaysBaseball"), 3, getText("UI_trait_PlaysBaseballDesc"), false);
-    baseball:addXPBoost(Perks.Blunt, 1);
+    local baseball = TraitFactory.addTrait("BaseballPlayer", getText("UI_trait_PlaysBaseball"), 3, getText("UI_trait_PlaysBaseballDesc"), false)
+    baseball:addXPBoost(Perks.Blunt, 1)
+    baseball:getFreeRecipes():add("CarveBat")
 
     -- CRAFTING
     local blacksmith = TraitFactory.addTrait("Blacksmith", getText("UI_trait_Blacksmith"), 3, getText("UI_trait_BlacksmithDesc"), false);
