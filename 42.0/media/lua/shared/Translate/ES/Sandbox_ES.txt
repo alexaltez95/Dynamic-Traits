@@ -1,0 +1,5 @@
+Sandbox_ES = {
+    Sandbox_DTEM = "Dynamic Traits and Expanded Moodles",
+	
+	Sandbox_DTEM_EnableOverdoseMechanic = "Habilitar la mecánica de sobredosis.",
+}

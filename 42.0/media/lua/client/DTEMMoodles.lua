@@ -6,6 +6,7 @@ MF.createMoodle("dtemallergy");
 
 -- OVERDOSE MOODLE
 function DTEMoverdoseMoodleUpdate(player)
+    --print("DT Logger: running DTEMoverdoseMoodleUpdate function")
     --print("Player overdose: " .. player:getModData().DTEMoverdose)
     local moodle = MF.getMoodle("dtemoverdose", player:getPlayerNum())
     if moodle ~= nil then

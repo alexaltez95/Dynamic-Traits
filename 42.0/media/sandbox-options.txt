@@ -1,0 +1,11 @@
+VERSION = 1,
+
+option DTEM.EnableOverdoseMechanic
+{
+	type = boolean,
+	default = true,
+
+	page = DTEM,
+	translation = DTEM_EnableOverdoseMechanic,
+}
+

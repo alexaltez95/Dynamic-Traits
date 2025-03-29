@@ -14,8 +14,14 @@ function DTEMEveryOneMinuteMain()
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryOneMinute EVENT
 
+        -- Overdose Sandbox
+        local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
+        
         -- MOODLE DISPLAY MANAGEMENT
-        DTEMoverdoseMoodleUpdate(player);
+        if overdoseMechanic then 
+            --print("Overdose Sandbox is enabled")
+            DTEMoverdoseMoodleUpdate(player)
+        end
         DTEMbloodlustMoodleUpdate(player);
         DTEMcaffeineMoodleUpdate(player);
         DTEMallergyMoodleUpdate(player);
@@ -77,9 +83,13 @@ function DTEMEveryTenMinutesMain()
         DTEMexpandedHasAColdMoodle(player);
         DTEMexpandedSicknessMoodle(player);
 
-        DTEMoverdoseMoodleLv2Effects(player);
-        DTEMoverdoseMoodleLv3Effects(player);
-        DTEMoverdoseMoodleLv4Effects(player);
+        -- Overdose Sandbox
+        local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
+
+        if overdoseMechanic then 
+            --print("Overdose Sandbox is enabled")
+            DTEMoverdoseMoodleEffects(player)
+        end
 
         if player:HasTrait("Smoker") then
             DTEMsmokerCough(player);
@@ -119,7 +129,13 @@ function DTEMEveryHoursMain()
         DTEMnervousWreckTrait(player)
         DTEMpillsTraitsDevelopment(player)
         
-        DTEMoverdoseDecrease(player);
+        -- Overdose Sandbox
+        local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
+
+        if overdoseMechanic then 
+            --print("Overdose Sandbox is enabled")
+            DTEMoverdoseDecrease(player)
+        end
     end
 end
 Events.EveryHours.Add(DTEMEveryHoursMain);

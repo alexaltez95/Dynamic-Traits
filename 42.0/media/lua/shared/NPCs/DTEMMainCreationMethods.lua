@@ -48,10 +48,10 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
 
     -- WEIGHT TRAITS
     TraitFactory.addTrait("Emaciated", getText("UI_trait_emaciated"), 0, getText("UI_trait_emaciateddesc"), true);
-    local weightgain = TraitFactory.addTrait("Weight Gain", getText("UI_trait_weightgain"), -2, getText("UI_trait_weightgaindesc"), false);
+    local weightgain = TraitFactory.addTrait("WeightGain", getText("UI_trait_weightgain"), -2, getText("UI_trait_weightgaindesc"), false);
 	weightgain:addFreeTrait("Overweight");
 
-	local weightloss = TraitFactory.addTrait("Weight Loss", getText("UI_trait_weightloss"), -2, getText("UI_trait_weightlossdesc"), false);
+	local weightloss = TraitFactory.addTrait("WeightLoss", getText("UI_trait_weightloss"), -2, getText("UI_trait_weightlossdesc"), false);
 	weightloss:addFreeTrait("Underweight");
 
     local veryUnderweight = TraitFactory.addTrait("Very Underweight", getText("UI_trait_veryunderweight"), 0, getText("UI_trait_veryunderweightdesc"), true);
@@ -585,7 +585,7 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
     TraitFactory.setMutualExclusive("Illiterate", "SlowReader");
     TraitFactory.setMutualExclusive("Illiterate", "FastReader");
 	TraitFactory.setMutualExclusive("NeedsLessSleep", "NeedsMoreSleep");
-	TraitFactory.setMutualExclusive("ThickSkinned", "Thinskinned");
+	TraitFactory.setMutualExclusive("ThickSkinned", "ThinSkinned");
 	TraitFactory.setMutualExclusive("LowThirst", "HighThirst");
 	TraitFactory.setMutualExclusive("Conspicuous", "Inconspicuous");
 	TraitFactory.setMutualExclusive("Weak", "Strong");
@@ -594,7 +594,7 @@ DTEMBaseGameCharacterDetails.DoTraits = function()
 	TraitFactory.setMutualExclusive("Stout", "Feeble");
 	TraitFactory.setMutualExclusive("Strong", "Feeble");
     TraitFactory.setMutualExclusive("Strong", "Stout");
-    TraitFactory.setMutualExclusive("Weight Gain", "Weight Loss");
+    TraitFactory.setMutualExclusive("WeightGain", "WeightLoss");
     TraitFactory.setMutualExclusive("Overweight", "Obese");
     TraitFactory.setMutualExclusive("Overweight", "Underweight");
     TraitFactory.setMutualExclusive("Very Underweight", "Underweight");

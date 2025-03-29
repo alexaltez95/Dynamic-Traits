@@ -41,16 +41,17 @@ function ISDrinkFluidAction:perform()
         -- The DTEMoverdoseIncrease function is called to update the Overdose value
         -- The Alcoholic Trait ModData values are updated
     if fluidAlcohol > 0 then
+
         -- OVERDOSE MECHANIC
         local overdoseIncrease = fluidAlcohol + (fluidHungerChange / 2) + (fluidThirstChange / 2)
         if overdoseIncrease > 85 then
             overdoseIncrease = 85
             --print("DTEM: overdoseIncrease capped at 85")
         end
-    
+
         --print("DTEM: overdoseIncrease: " .. overdoseIncrease)
         DTEMoverdoseIncrease(player, overdoseIncrease)
-
+        
         -- ALCOHOLIC TRAIT
         local alcoholicIncrease = (fluidHungerChange * 10) + (fluidThirstChange * 10) + (fluidAlcohol * 10)
         --print("DTEM: alcoholicIncrease: " .. alcoholicIncrease)
