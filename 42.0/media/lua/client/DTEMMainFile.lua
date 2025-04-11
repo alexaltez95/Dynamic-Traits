@@ -10,13 +10,13 @@ Events.OnPlayerUpdate.Add(DTEMOnPlayerUpdateMain);
 -- EveryOneMinutes Main Method to call others
 function DTEMEveryOneMinuteMain()
 
+    -- SANDBOX
+    local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
+
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryOneMinute EVENT
 
-        -- Overdose Sandbox
-        local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
-        
         -- MOODLE DISPLAY MANAGEMENT
         if overdoseMechanic then 
             --print("Overdose Sandbox is enabled")
@@ -67,6 +67,9 @@ Events.EveryOneMinute.Add(DTEMEveryOneMinuteMain);
 -- EveryTenMinutes Main Method to call others
 function DTEMEveryTenMinutesMain()
 
+    -- SANDBOX
+    local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
+
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
         -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryTenMinutes EVENT
@@ -82,9 +85,6 @@ function DTEMEveryTenMinutesMain()
         DTEMexpandedWetnessMoodle(player);
         DTEMexpandedHasAColdMoodle(player);
         DTEMexpandedSicknessMoodle(player);
-
-        -- Overdose Sandbox
-        local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
 
         if overdoseMechanic then 
             --print("Overdose Sandbox is enabled")
@@ -104,6 +104,10 @@ Events.EveryTenMinutes.Add(DTEMEveryTenMinutesMain);
 
 -- EveryHours Main Method to call others
 function DTEMEveryHoursMain()
+
+    -- SANDBOX
+    local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
+    local pillsTraitsDevelopment = SandboxVars.DTEM.EnablePillsTraitsDevelopmentInGame
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex);
@@ -127,10 +131,10 @@ function DTEMEveryHoursMain()
 
         DTEMmelancholicTrait(player)
         DTEMnervousWreckTrait(player)
-        DTEMpillsTraitsDevelopment(player)
         
-        -- Overdose Sandbox
-        local overdoseMechanic = SandboxVars.DTEM.EnableOverdoseMechanic
+        if pillsTraitsDevelopment then
+            DTEMpillsTraitsDevelopment(player)
+        end
 
         if overdoseMechanic then 
             --print("Overdose Sandbox is enabled")

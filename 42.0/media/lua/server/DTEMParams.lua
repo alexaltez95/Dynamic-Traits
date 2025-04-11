@@ -33,13 +33,17 @@ DTEMsetItemParameter("Base.HollyBerry", "OnEat", "OnEat_Berry");
 DTEMsetItemParameter("Base.WinterBerry", "OnEat", "OnEat_Berry");
 
 -- Adds OnEat function to handle effects when Caffeine is consumed
-DTEMsetItemParameter("Base.Coffee2", "OnEat", "OnEat_Coffee");
-DTEMsetItemParameter("Base.ChocolateCoveredCoffeeBeans", "OnEat", "OnEat_Coffee");
-DTEMsetItemParameter("Base.HotDrink", "OnEat", "OnEat_HotDrinks");
-DTEMsetItemParameter("Base.HotDrinkWhite", "OnEat", "OnEat_HotDrinks");
-DTEMsetItemParameter("Base.HotDrinkRed", "OnEat", "OnEat_HotDrinks");
-DTEMsetItemParameter("Base.HotDrinkSpiffo", "OnEat", "OnEat_HotDrinks");
-DTEMsetItemParameter("Base.HotDrinkTea", "OnEat", "OnEat_HotDrinks");
+DTEMsetItemParameter("Base.Coffee2", "OnEat", "OnEat_Coffee")
+DTEMsetItemParameter("Base.ChocolateCoveredCoffeeBeans", "OnEat", "OnEat_Coffee")
+DTEMsetItemParameter("Base.HotDrink", "OnEat", "OnEat_HotDrinks")
+DTEMsetItemParameter("Base.HotDrinkClay", "OnEat", "OnEat_HotDrinks")
+DTEMsetItemParameter("Base.HotDrinkTea", "OnEat", "OnEat_HotDrinks")
+DTEMsetItemParameter("Base.HotDrinkTeaCeramic", "OnEat", "OnEat_HotDrinks")
+DTEMsetItemParameter("Base.HotDrinkSpiffo", "OnEat", "OnEat_HotDrinks")
+DTEMsetItemParameter("Base.HotDrinkWhite", "OnEat", "OnEat_HotDrinks")
+--DTEMsetItemParameter("Base.HotDrinkRed", "OnEat", "OnEat_HotDrinks")
+
+
 
 -- Adds OnEat function to handle stressFromCigarettes to Gum
 DTEMsetItemParameter("Base.Gum", "OnEat", "OnEat_Gum");

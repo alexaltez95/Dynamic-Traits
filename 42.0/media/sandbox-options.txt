@@ -9,3 +9,12 @@ option DTEM.EnableOverdoseMechanic
 	translation = DTEM_EnableOverdoseMechanic,
 }
 
+option DTEM.EnablePillsTraitsDevelopmentInGame
+{
+	type = boolean,
+	default = true,
+
+	page = DTEM,
+	translation = DTEM_EnablePillsTraitsDevelopmentInGame,
+}
+
